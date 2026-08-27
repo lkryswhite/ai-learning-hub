@@ -7,212 +7,115 @@
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
   <style>
     :root {
-      --cream:       #F5EFE0;
-      --cream-dark:  #EDE4CE;
-      --navy:        #1E2B4A;
-      --navy-mid:    #2D3F6B;
-      --lavender:    #9B8EC4;
-      --lavender-lt: #C8C0E2;
-      --lavender-bg: #EAE6F5;
-      --teal:        #7BBFB0;
-      --teal-lt:     #A8D5CC;
-      --teal-bg:     #E2F2EF;
-      --peach:       #E8A882;
-      --peach-lt:    #F2C9AE;
-      --peach-bg:    #FAF0E8;
-      --gold:        #D4A843;
-      --gold-lt:     #E8C87A;
-      --gold-bg:     #FBF3DC;
-      --text:        #1E2B4A;
-      --text-mid:    #4A5568;
-      --text-light:  #8896A8;
-      --border:      #D8CEBC;
-      --white:       #FFFFFF;
-      --shadow-sm:   0 1px 4px rgba(30,43,74,0.08);
-      --shadow-md:   0 6px 24px rgba(30,43,74,0.13);
-      --radius:      14px;
-      --radius-sm:   8px;
+      --cream:        #F5EFE0;
+      --cream-dark:   #EDE4CE;
+      --navy:         #1E2B4A;
+      --navy-mid:     #2D3F6B;
+      --lavender:     #9B8EC4;
+      --lavender-lt:  #C8C0E2;
+      --lavender-bg:  #EAE6F5;
+      --teal:         #7BBFB0;
+      --teal-lt:      #A8D5CC;
+      --teal-bg:      #E2F2EF;
+      --peach:        #E8A882;
+      --peach-lt:     #F2C9AE;
+      --peach-bg:     #FAF0E8;
+      --gold:         #D4A843;
+      --gold-lt:      #E8C87A;
+      --gold-bg:      #FBF3DC;
+      --text:         #1E2B4A;
+      --text-mid:     #4A5568;
+      --text-light:   #8896A8;
+      --border:       #D8CEBC;
+      --white:        #FFFFFF;
+      --shadow-sm:    0 1px 4px rgba(30,43,74,0.08);
+      --shadow-md:    0 6px 24px rgba(30,43,74,0.13);
+      --radius:       14px;
+      --radius-sm:    8px;
     }
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     body { font-family: 'DM Sans', system-ui, sans-serif; background: var(--cream); color: var(--text); line-height: 1.6; }
     a { text-decoration: none; color: inherit; }
 
     /* ── HEADER ── */
-    .site-header {
-      background: var(--navy);
-      padding: 64px 40px 60px;
-      position: relative;
-      overflow: hidden;
-    }
-    .site-header::before {
-      content: ''; position: absolute; top: -80px; right: -80px;
-      width: 380px; height: 380px; border-radius: 50%;
-      background: var(--lavender); opacity: 0.13;
-    }
-    .site-header::after {
-      content: ''; position: absolute; bottom: -50px; right: 220px;
-      width: 180px; height: 180px; border-radius: 50%;
-      background: var(--peach); opacity: 0.16;
-    }
+    .site-header { background: var(--navy); padding: 64px 40px 56px; position: relative; overflow: hidden; }
+    .site-header::before { content: ''; position: absolute; top: -80px; right: -80px; width: 380px; height: 380px; border-radius: 50%; background: var(--lavender); opacity: 0.13; }
+    .site-header::after { content: ''; position: absolute; bottom: -50px; right: 220px; width: 180px; height: 180px; border-radius: 50%; background: var(--peach); opacity: 0.16; }
+    .header-shape { position: absolute; bottom: -20px; left: -20px; width: 120px; height: 120px; border-radius: 50%; background: var(--teal); opacity: 0.12; }
     .header-inner { max-width: 980px; margin: 0 auto; position: relative; }
-    .header-tag {
-      font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase;
-      color: var(--teal); margin-bottom: 18px; font-weight: 600;
-    }
-    .site-title {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: clamp(40px, 6vw, 68px);
-      font-weight: 900; color: var(--white);
-      line-height: 1.0; margin-bottom: 16px;
-      letter-spacing: -0.02em;
-    }
+    .header-tag { font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--teal); margin-bottom: 18px; font-weight: 600; }
+    .site-title { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(38px, 5.5vw, 60px); font-weight: 900; color: var(--white); line-height: 1.05; margin-bottom: 14px; letter-spacing: -0.02em; }
     .site-title span { color: var(--peach); }
-    .site-desc {
-      font-size: 17px; color: rgba(255,255,255,0.5);
-      max-width: 520px; line-height: 1.6;
-      font-style: italic;
-    }
-    .header-shape {
-      position: absolute; bottom: -20px; left: -20px;
-      width: 120px; height: 120px; border-radius: 50%;
-      background: var(--teal); opacity: 0.12;
-    }
+    .site-desc { font-size: 16px; color: rgba(255,255,255,0.5); max-width: 560px; line-height: 1.6; font-style: italic; }
+
+    /* ── TOPIC NAV ── */
+    .topic-nav { position: sticky; top: 0; z-index: 100; background: rgba(245,239,224,0.96); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); box-shadow: var(--shadow-sm); }
+    .nav-inner { max-width: 980px; margin: 0 auto; padding: 0 32px; display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+    .nav-inner::-webkit-scrollbar { display: none; }
+    .nav-link { display: flex; align-items: center; gap: 8px; padding: 14px 16px; font-size: 13px; font-weight: 500; color: var(--text-mid); white-space: nowrap; border-bottom: 2px solid transparent; transition: all 0.2s; }
+    .nav-link:hover { color: var(--text); }
+    .nav-link.active { border-bottom-color: var(--nav-accent, var(--navy)); color: var(--text); font-weight: 600; }
+    .nav-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--nav-accent, var(--navy)); flex-shrink: 0; }
 
     /* ── MAIN ── */
-    main { max-width: 980px; margin: 0 auto; padding: 64px 24px 96px; }
+    main { max-width: 980px; margin: 0 auto; padding: 56px 24px 40px; }
+    .topic-section { margin-bottom: 72px; scroll-margin-top: 66px; }
 
-    /* ── SECTION LABEL ── */
-    .section-label {
-      font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase;
-      color: var(--text-light); margin-bottom: 28px; font-weight: 600;
-      display: flex; align-items: center; gap: 10px;
+    .topic-header { display: flex; align-items: flex-start; gap: 18px; margin-bottom: 28px; }
+    .topic-icon { width: 46px; height: 46px; border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; background: var(--accent-bg); color: var(--accent); }
+    .topic-title-row { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 4px; }
+    .topic-title { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(20px, 2.6vw, 25px); font-weight: 700; color: var(--navy); }
+    .topic-count { font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); background: var(--accent-bg); border-radius: 20px; padding: 3px 11px; }
+    .topic-desc { font-size: 13.5px; color: var(--text-mid); max-width: 640px; }
+
+    /* ── PROGRESS PATH (multi-part series) ── */
+    .path-track { display: flex; align-items: stretch; margin-bottom: 18px; }
+    .path-node {
+      flex: 1; background: var(--white); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 20px 18px 18px; box-shadow: var(--shadow-sm); transition: box-shadow 0.2s, transform 0.2s, border-color 0.2s;
+      display: flex; flex-direction: column; position: relative;
     }
-    .section-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+    .path-node:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); border-color: var(--accent); }
+    .path-num { width: 30px; height: 30px; border-radius: 50%; background: var(--accent); color: var(--white); font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-bottom: 12px; flex-shrink: 0; }
+    .path-node-title { font-size: 14.5px; font-weight: 600; color: var(--navy); line-height: 1.3; margin-bottom: 5px; }
+    .path-node-sub { font-size: 12px; color: var(--text-light); line-height: 1.45; flex: 1; }
+    .path-node-arrow { align-self: flex-end; color: var(--text-light); font-size: 15px; margin-top: 10px; transition: transform 0.15s, color 0.15s; }
+    .path-node:hover .path-node-arrow { transform: translateX(3px); color: var(--accent); }
+    .path-connector { flex: 0 0 28px; display: flex; align-items: center; justify-content: center; padding-top: 15px; }
+    .path-connector::after { content: ''; width: 100%; height: 2px; background: var(--border); }
 
-    /* ── SESSION CARDS ── */
-    .sessions { display: flex; flex-direction: column; gap: 32px; margin-bottom: 80px; }
-
-    .session-card {
-      background: var(--white);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
-      box-shadow: var(--shadow-sm);
-      transition: box-shadow 0.2s, transform 0.2s;
-    }
-    .session-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
-
-    .session-header {
-      padding: 28px 32px 24px;
-      display: flex; align-items: flex-start;
-      justify-content: space-between; gap: 20px;
-      position: relative; overflow: hidden;
-      background: var(--navy);
-    }
-
-    .session-card:nth-child(1) .session-header::after { content: ''; position: absolute; top: -40px; right: -40px; width: 180px; height: 180px; border-radius: 50%; background: var(--teal);     opacity: 0.18; }
-    .session-card:nth-child(2) .session-header::after { content: ''; position: absolute; top: -40px; right: -40px; width: 180px; height: 180px; border-radius: 50%; background: var(--lavender); opacity: 0.20; }
-    .session-card:nth-child(3) .session-header::after { content: ''; position: absolute; top: -40px; right: -40px; width: 180px; height: 180px; border-radius: 50%; background: var(--peach);    opacity: 0.20; }
-    .session-card:nth-child(4) .session-header::after { content: ''; position: absolute; top: -40px; right: -40px; width: 180px; height: 180px; border-radius: 50%; background: var(--gold);     opacity: 0.22; }
-
-    .session-header-left { position: relative; flex: 1; }
-
-    .session-eyebrow {
-      font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase;
-      font-weight: 600; margin-bottom: 8px;
-    }
-    .session-card:nth-child(1) .session-eyebrow { color: var(--teal-lt); }
-    .session-card:nth-child(2) .session-eyebrow { color: var(--lavender-lt); }
-    .session-card:nth-child(3) .session-eyebrow { color: var(--peach-lt); }
-    .session-card:nth-child(4) .session-eyebrow { color: var(--gold-lt); }
-
-    .session-title {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: clamp(20px, 2.5vw, 26px);
-      color: var(--white); font-weight: 700;
-      line-height: 1.2; margin-bottom: 6px;
-    }
-    .session-subtitle { font-size: 13px; color: rgba(255,255,255,0.45); font-style: italic; }
-
-    .recording-btn {
-      display: inline-flex; align-items: center; gap: 7px;
-      background: rgba(255,255,255,0.12);
-      border: 1px solid rgba(255,255,255,0.2);
-      color: var(--white); border-radius: 40px;
-      padding: 9px 18px;
-      font-size: 12.5px; font-weight: 600;
-      white-space: nowrap;
-      transition: background 0.18s;
-      flex-shrink: 0; margin-top: 4px;
-      position: relative;
-    }
-    .recording-btn:hover { background: rgba(255,255,255,0.22); }
-    .recording-btn.coming-soon { opacity: 0.45; cursor: default; pointer-events: none; }
-    .recording-links { display: flex; flex-direction: column; gap: 6px; flex-shrink: 0; }
-    .recording-links .recording-btn { font-size: 11.5px; padding: 7px 14px; }
-
-    /* ── HANDOUTS ── */
-    .session-body { padding: 24px 32px 28px; }
-    .handouts-label {
-      font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase;
-      color: var(--text-light); font-weight: 600; margin-bottom: 14px;
-    }
-    .handouts-grid { display: grid; gap: 10px; }
-    .handouts-grid.single { grid-template-columns: 1fr; }
-    .handouts-grid.double { grid-template-columns: repeat(2, 1fr); }
-    .handouts-grid.triple { grid-template-columns: repeat(3, 1fr); }
-
-    @media (max-width: 640px) {
-      .handouts-grid.double,
-      .handouts-grid.triple { grid-template-columns: 1fr; }
-      .session-header { flex-direction: column; }
-      .site-header { padding: 40px 24px; }
+    @media (max-width: 720px) {
+      .path-track { flex-direction: column; }
+      .path-connector { flex: 0 0 20px; padding-top: 0; }
+      .path-connector::after { width: 2px; height: 100%; margin-left: 34px; }
     }
 
-    .handout-link {
-      display: flex; align-items: center; gap: 12px;
-      background: var(--cream);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 13px 16px;
-      color: var(--text);
-      transition: background 0.15s, border-color 0.15s, transform 0.15s;
-    }
-    .handout-link:hover { background: var(--white); border-color: var(--lavender-lt); transform: translateY(-1px); }
+    .recordings-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+    .rec-pill { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: var(--text-mid); background: var(--white); border: 1px solid var(--border); border-radius: 20px; padding: 6px 13px; transition: border-color 0.15s, color 0.15s; }
+    .rec-pill:hover { border-color: var(--accent); color: var(--accent); }
+    .rec-pill svg { flex-shrink: 0; }
 
-    .handout-icon {
-      width: 30px; height: 30px; border-radius: 6px;
-      display: flex; align-items: center; justify-content: center;
-      flex-shrink: 0;
-    }
-    .session-card:nth-child(1) .handout-icon { background: var(--teal-bg);     color: var(--teal); }
-    .session-card:nth-child(2) .handout-icon { background: var(--lavender-bg); color: var(--lavender); }
-    .session-card:nth-child(3) .handout-icon { background: var(--peach-bg);    color: var(--peach); }
-    .session-card:nth-child(4) .handout-icon { background: var(--gold-bg);     color: var(--gold); }
+    /* ── STANDALONE CARD GRID (non-series topics) ── */
+    .topic-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .topic-grid.single { grid-template-columns: 1fr; }
+    @media (max-width: 640px) { .topic-grid { grid-template-columns: 1fr; } }
 
-    .handout-text { flex: 1; line-height: 1.3; }
-    .handout-title { font-weight: 600; font-size: 13px; color: var(--text); }
-    .handout-meta  { font-size: 11.5px; color: var(--text-light); margin-top: 1px; font-style: italic; }
-
-    .handout-arrow { color: var(--text-light); font-size: 16px; transition: transform 0.15s; }
-    .handout-link:hover .handout-arrow { transform: translateX(3px); color: var(--lavender); }
+    .standalone-card { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow-sm); overflow: hidden; transition: box-shadow 0.2s, transform 0.2s; }
+    .standalone-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+    .standalone-top { border-top: 3px solid var(--accent); padding: 20px 22px 16px; }
+    .standalone-title { font-size: 15.5px; font-weight: 700; color: var(--navy); margin-bottom: 6px; line-height: 1.3; }
+    .standalone-desc { font-size: 13px; color: var(--text-mid); line-height: 1.55; }
+    .standalone-actions { display: flex; gap: 8px; padding: 0 22px 20px; flex-wrap: wrap; }
+    .btn-handout { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 7px; background: var(--accent); color: var(--white); border-radius: var(--radius-sm); padding: 10px 14px; font-size: 13px; font-weight: 600; white-space: nowrap; transition: opacity 0.15s; }
+    .btn-handout:hover { opacity: 0.88; }
+    .btn-recording { display: inline-flex; align-items: center; gap: 6px; background: var(--cream); border: 1px solid var(--border); color: var(--text-mid); border-radius: var(--radius-sm); padding: 10px 14px; font-size: 13px; font-weight: 600; white-space: nowrap; transition: border-color 0.15s, color 0.15s; }
+    .btn-recording:hover { border-color: var(--accent); color: var(--accent); }
 
     /* ── COMING SOON ── */
-    .coming-soon-card {
-      background: var(--white);
-      border: 1px dashed var(--border);
-      border-radius: var(--radius);
-      padding: 36px 32px;
-      display: flex; align-items: center; gap: 20px;
-    }
-    .coming-soon-icon {
-      width: 44px; height: 44px; border-radius: 50%;
-      background: var(--cream-dark);
-      display: flex; align-items: center; justify-content: center;
-      flex-shrink: 0; color: var(--text-light);
-    }
+    .coming-soon-card { background: var(--white); border: 1px dashed var(--border); border-radius: var(--radius); padding: 30px 32px; display: flex; align-items: center; gap: 20px; margin-top: 8px; }
+    .coming-soon-icon { width: 42px; height: 42px; border-radius: 50%; background: var(--cream-dark); display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: var(--text-light); }
     .coming-soon-title { font-size: 14px; font-weight: 600; color: var(--text-light); margin-bottom: 2px; }
-    .coming-soon-desc  { font-size: 13px; font-style: italic; color: var(--text-light); }
+    .coming-soon-desc { font-size: 13px; font-style: italic; color: var(--text-light); }
 
     /* ── FOOTER ── */
     .site-footer { background: var(--navy); padding: 32px 40px; text-align: center; }
@@ -227,175 +130,225 @@
   <div class="header-inner">
     <div class="header-tag">Blueprint · Internal Resource</div>
     <h1 class="site-title">AI <span>Workshops.</span></h1>
-    <p class="site-desc">Post-session handouts, prompt templates, and recordings for every workshop in the series.</p>
+    <p class="site-desc">Browse by topic to find the handout, prompt library, or recording you need — new sessions get added under the topic they belong to.</p>
   </div>
 </header>
 
+<nav class="topic-nav">
+  <div class="nav-inner">
+    <a href="#prompting" class="nav-link active" style="--nav-accent: #9B8EC4;"><span class="nav-dot"></span>How to Prompt</a>
+    <a href="#projects" class="nav-link" style="--nav-accent: #7BBFB0;"><span class="nav-dot"></span>Using Projects</a>
+    <a href="#automating" class="nav-link" style="--nav-accent: #E8A882;"><span class="nav-dot"></span>Automating Your Work</a>
+    <a href="#building" class="nav-link" style="--nav-accent: #D4A843;"><span class="nav-dot"></span>Building with AI</a>
+  </div>
+</nav>
+
 <main>
 
-  <div class="section-label">Live sessions</div>
-  <div class="sessions">
-
-    <!-- SESSION 1: HOW TO PROMPT -->
-    <div class="session-card">
-      <div class="session-header">
-        <div class="session-header-left">
-          <div class="session-eyebrow">3-Part Series</div>
-          <div class="session-title">How to Prompt</div>
-          <div class="session-subtitle">Foundation · Four Moves · Advanced</div>
+  <!-- ══════════════ TOPIC 1: PROMPTING FUNDAMENTALS ══════════════ -->
+  <section class="topic-section" id="prompting" style="--accent: #9B8EC4; --accent-bg: #EAE6F5;">
+    <div class="topic-header">
+      <div class="topic-icon">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+      </div>
+      <div>
+        <div class="topic-title-row">
+          <span class="topic-title">How to Prompt</span>
+          <span class="topic-count">3 parts</span>
         </div>
-        <div class="recording-links">
-          <a href="https://drive.google.com/file/d/1pYmVGhh6Lt9XG87NtU7OvI0piREQS3Vv/view?usp=drive_link" class="recording-btn" target="_blank">
-            <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8" fill="currentColor" stroke="none"/></svg>
-            Part I recording
-          </a>
-          <a href="https://drive.google.com/file/d/1VTZ5iVXaPzn3IwskPJq9SCD8mafyn38d/view?usp=drive_link" class="recording-btn" target="_blank">
-            <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8" fill="currentColor" stroke="none"/></svg>
-            Part II recording
-          </a>
-          <a href="https://drive.google.com/file/d/1-uI0uEjcrrshMI58l2UYWKsWtWrG2C0s/view?usp=drive_link" class="recording-btn" target="_blank">
-            <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8" fill="currentColor" stroke="none"/></svg>
-            Part III recording
+        <p class="topic-desc">How to brief AI like a contractor, not a search engine — from the core anatomy of a good prompt through the advanced moves that raise your ceiling.</p>
+      </div>
+    </div>
+
+    <div class="path-track">
+      <a href="how-to-prompt-v1-foundation.html" class="path-node">
+        <span class="path-num">1</span>
+        <span class="path-node-title">The Foundation</span>
+        <span class="path-node-sub">Reframe · Anatomy · Iteration</span>
+        <span class="path-node-arrow">→</span>
+      </a>
+      <div class="path-connector"></div>
+      <a href="how-to-prompt-v2-four-moves.html" class="path-node">
+        <span class="path-num">2</span>
+        <span class="path-node-title">Four Moves That Change Your Output</span>
+        <span class="path-node-sub">Audience · Examples · Options · Critique</span>
+        <span class="path-node-arrow">→</span>
+      </a>
+      <div class="path-connector"></div>
+      <a href="how-to-prompt-v3-advanced.html" class="path-node">
+        <span class="path-num">3</span>
+        <span class="path-node-title">Raise the Ceiling</span>
+        <span class="path-node-sub">Push Back · Interview First · Chaining · Rewrite</span>
+        <span class="path-node-arrow">→</span>
+      </a>
+    </div>
+
+    <div class="recordings-row">
+      <a href="https://drive.google.com/file/d/1pYmVGhh6Lt9XG87NtU7OvI0piREQS3Vv/view?usp=drive_link" class="rec-pill" target="_blank">
+        <svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8" fill="currentColor" stroke="none"/></svg>
+        Part 1 recording
+      </a>
+      <a href="https://drive.google.com/file/d/1VTZ5iVXaPzn3IwskPJq9SCD8mafyn38d/view?usp=drive_link" class="rec-pill" target="_blank">
+        <svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8" fill="currentColor" stroke="none"/></svg>
+        Part 2 recording
+      </a>
+      <a href="https://drive.google.com/file/d/1-uI0uEjcrrshMI58l2UYWKsWtWrG2C0s/view?usp=drive_link" class="rec-pill" target="_blank">
+        <svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8" fill="currentColor" stroke="none"/></svg>
+        Part 3 recording
+      </a>
+    </div>
+  </section>
+
+  <!-- ══════════════ TOPIC 2: PROJECTS & CONTEXT ══════════════ -->
+  <section class="topic-section" id="projects" style="--accent: #7BBFB0; --accent-bg: #E2F2EF;">
+    <div class="topic-header">
+      <div class="topic-icon">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"/></svg>
+      </div>
+      <div>
+        <div class="topic-title-row">
+          <span class="topic-title">Using Projects</span>
+          <span class="topic-count">4 parts</span>
+        </div>
+        <p class="topic-desc">Turn a one-off chat into a standing desk: building a Project, keeping it calibrated, and scaling it into a repeatable process.</p>
+      </div>
+    </div>
+
+    <div class="path-track">
+      <a href="using-projects-v1-foundation.html" class="path-node">
+        <span class="path-num">1</span>
+        <span class="path-node-title">The Desk</span>
+        <span class="path-node-sub">Chat vs. Project · Make the Call</span>
+        <span class="path-node-arrow">→</span>
+      </a>
+      <div class="path-connector"></div>
+      <a href="using-projects-v2-build.html" class="path-node">
+        <span class="path-num">2</span>
+        <span class="path-node-title">The Build</span>
+        <span class="path-node-sub">Setup in Three Moves · The Instruction Trick</span>
+        <span class="path-node-arrow">→</span>
+      </a>
+      <div class="path-connector"></div>
+      <a href="using-projects-v3-maintenance.html" class="path-node">
+        <span class="path-num">3</span>
+        <span class="path-node-title">The Tune-Up</span>
+        <span class="path-node-sub">What Drifts · The Calibration Test</span>
+        <span class="path-node-arrow">→</span>
+      </a>
+      <div class="path-connector"></div>
+      <a href="using-projects-v4-scale.html" class="path-node">
+        <span class="path-num">4</span>
+        <span class="path-node-title">The Scale-Up</span>
+        <span class="path-node-sub">Project Brief · Prompt Library · Sharing</span>
+        <span class="path-node-arrow">→</span>
+      </a>
+    </div>
+
+    <div class="recordings-row">
+      <a href="https://drive.google.com/file/d/1guWXazSMOOfPl9EW2tFvibyNYvjr77dB/view?usp=drive_link" class="rec-pill" target="_blank">
+        <svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8" fill="currentColor" stroke="none"/></svg>
+        Part 1 recording
+      </a>
+      <a href="https://drive.google.com/file/d/113bG4R-NGxtUaAwI0szYPUN0kcUoT79C/view?usp=drive_link" class="rec-pill" target="_blank">
+        <svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8" fill="currentColor" stroke="none"/></svg>
+        Part 2 recording
+      </a>
+      <a href="https://drive.google.com/file/d/1aXrPGbxF8D6hbkbGryWjHjLPx37omI6Q/view?usp=drive_link" class="rec-pill" target="_blank">
+        <svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8" fill="currentColor" stroke="none"/></svg>
+        Part 3 recording
+      </a>
+      <a href="https://drive.google.com/file/d/1Mz1uQW6UtlZkTErGGkVbkdh39_y35XhY/view?usp=drive_link" class="rec-pill" target="_blank">
+        <svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8" fill="currentColor" stroke="none"/></svg>
+        Part 4 recording
+      </a>
+    </div>
+  </section>
+
+  <!-- ══════════════ TOPIC 3: AUTOMATING YOUR WORK ══════════════ -->
+  <section class="topic-section" id="automating" style="--accent: #E8A882; --accent-bg: #FAF0E8;">
+    <div class="topic-header">
+      <div class="topic-icon">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+      </div>
+      <div>
+        <div class="topic-title-row">
+          <span class="topic-title">Automating Your Work</span>
+          <span class="topic-count">2 workshops</span>
+        </div>
+        <p class="topic-desc">Offload the recurring, rule-based parts of your job — from reformatting and classifying to full trigger-based workflows and daily task prioritization.</p>
+      </div>
+    </div>
+
+    <div class="topic-grid">
+      <div class="standalone-card">
+        <div class="standalone-top">
+          <div class="standalone-title">Automating Repetitive Tasks</div>
+          <div class="standalone-desc">The Automation Ladder: Format Transformer → Classifier → Trigger → Action → Output. Includes a "should I automate this?" quiz.</div>
+        </div>
+        <div class="standalone-actions">
+          <a href="automating-repetitive-tasks-post-session.html" class="btn-handout">Open handout <span>→</span></a>
+          <a href="https://drive.google.com/file/d/1I2rHa7uU9cKIMBTzTaW2Z0NBKy70pJn0/view?usp=drive_link" class="btn-recording" target="_blank">
+            <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8" fill="currentColor" stroke="none"/></svg>
+            Recording
           </a>
         </div>
       </div>
-      <div class="session-body">
-        <div class="handouts-label">Handouts</div>
-        <div class="handouts-grid triple">
-          <a href="how-to-prompt-v1-foundation.html" class="handout-link">
-            <div class="handout-icon">
-              <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-            </div>
-            <div class="handout-text">
-              <div class="handout-title">Video 1: The Foundation</div>
-              <div class="handout-meta">Reframe · Anatomy · Iteration</div>
-            </div>
-            <span class="handout-arrow">→</span>
-          </a>
-          <a href="how-to-prompt-v2-four-moves.html" class="handout-link">
-            <div class="handout-icon">
-              <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-            </div>
-            <div class="handout-text">
-              <div class="handout-title">Video 2: Four Moves</div>
-              <div class="handout-meta">Audience · Examples · Options · Critique</div>
-            </div>
-            <span class="handout-arrow">→</span>
-          </a>
-          <a href="how-to-prompt-v3-advanced.html" class="handout-link">
-            <div class="handout-icon">
-              <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-            </div>
-            <div class="handout-text">
-              <div class="handout-title">Video 3: Advanced Moves</div>
-              <div class="handout-meta">Push Back · Chain · Rewrite</div>
-            </div>
-            <span class="handout-arrow">→</span>
+
+      <div class="standalone-card">
+        <div class="standalone-top">
+          <div class="standalone-title">AI for Task Management</div>
+          <div class="standalone-desc">10 ready-to-use prompt templates, a when-to-use-AI framework, and Lauren's persistent "Taskmaster" prompt.</div>
+        </div>
+        <div class="standalone-actions">
+          <a href="ai-task-management.html" class="btn-handout">Open handout <span>→</span></a>
+          <a href="https://drive.google.com/file/d/1R3Zn1Oi01RWV6OY1YEv8ZCxa3H8VzaJC/view?usp=drive_link" class="btn-recording" target="_blank">
+            <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8" fill="currentColor" stroke="none"/></svg>
+            Recording
           </a>
         </div>
       </div>
     </div>
+  </section>
 
-    <!-- SESSION 2: AUTOMATING REPETITIVE TASKS -->
-    <div class="session-card">
-      <div class="session-header">
-        <div class="session-header-left">
-          <div class="session-eyebrow">Workshop</div>
-          <div class="session-title">Automating Repetitive Tasks</div>
-          <div class="session-subtitle">The Automation Ladder · Reduce · Remove</div>
-        </div>
-        <a href="https://drive.google.com/file/d/1I2rHa7uU9cKIMBTzTaW2Z0NBKy70pJn0/view?usp=drive_link" class="recording-btn" target="_blank">
-          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8" fill="currentColor" stroke="none"/></svg>
-          Watch recording
-        </a>
+  <!-- ══════════════ TOPIC 4: BUILDING WITH AI ══════════════ -->
+  <section class="topic-section" id="building" style="--accent: #D4A843; --accent-bg: #FBF3DC;">
+    <div class="topic-header">
+      <div class="topic-icon">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
       </div>
-      <div class="session-body">
-        <div class="handouts-label">Handout</div>
-        <div class="handouts-grid single">
-          <a href="automating-repetitive-tasks-post-session.html" class="handout-link">
-            <div class="handout-icon">
-              <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-            </div>
-            <div class="handout-text">
-              <div class="handout-title">Post-Session Handout</div>
-              <div class="handout-meta">Automation Ladder · Prompt templates · Reflection</div>
-            </div>
-            <span class="handout-arrow">→</span>
+      <div>
+        <div class="topic-title-row">
+          <span class="topic-title">Building with AI</span>
+          <span class="topic-count">1 workshop</span>
+        </div>
+        <p class="topic-desc">Go from idea to working prototype without waiting on engineering — write the spec first, then pick the right build mode.</p>
+      </div>
+    </div>
+
+    <div class="topic-grid single">
+      <div class="standalone-card">
+        <div class="standalone-top">
+          <div class="standalone-title">Vibe Coding 101</div>
+          <div class="standalone-desc">The PRD-first process, the three build modes (Build to Use / Build to Show / AI as Coding Partner), and a decision flow for picking the right one.</div>
+        </div>
+        <div class="standalone-actions">
+          <a href="vibe-coding-101-post-session.html" class="btn-handout">Open handout <span>→</span></a>
+          <a href="https://drive.google.com/file/d/1PpUQ4danfg0Zdh1CN6-u02x6Mhqci7xm/view?usp=drive_link" class="btn-recording" target="_blank">
+            <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8" fill="currentColor" stroke="none"/></svg>
+            Recording
           </a>
         </div>
       </div>
     </div>
+  </section>
 
-    <!-- SESSION 3: AI FOR TASK MANAGEMENT -->
-    <div class="session-card">
-      <div class="session-header">
-        <div class="session-header-left">
-          <div class="session-eyebrow">Workshop</div>
-          <div class="session-title">AI for Task Management</div>
-          <div class="session-subtitle">Prioritization · Decision Fatigue · Prompts That Stick</div>
-        </div>
-        <a href="https://drive.google.com/file/d/1R3Zn1Oi01RWV6OY1YEv8ZCxa3H8VzaJC/view?usp=drive_link" class="recording-btn" target="_blank">
-          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8" fill="currentColor" stroke="none"/></svg>
-          Watch recording
-        </a>
-      </div>
-      <div class="session-body">
-        <div class="handouts-label">Handout</div>
-        <div class="handouts-grid single">
-          <a href="ai-task-management.html" class="handout-link">
-            <div class="handout-icon">
-              <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-            </div>
-            <div class="handout-text">
-              <div class="handout-title">Take-Home Handout</div>
-              <div class="handout-meta">When to use AI · Task frameworks · Taskmaster prompt</div>
-            </div>
-            <span class="handout-arrow">→</span>
-          </a>
-        </div>
-      </div>
-    </div>
-
-    <!-- SESSION 4: VIBE CODING 101 -->
-    <div class="session-card">
-      <div class="session-header">
-        <div class="session-header-left">
-          <div class="session-eyebrow">Workshop</div>
-          <div class="session-title">Vibe Coding 101</div>
-          <div class="session-subtitle">Building with AI · PRDs · No-Code Workflows</div>
-        </div>
-        <a href="https://drive.google.com/file/d/1PpUQ4danfg0Zdh1CN6-u02x6Mhqci7xm/view?usp=drive_link" class="recording-btn" target="_blank">
-          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8" fill="currentColor" stroke="none"/></svg>
-          Watch recording
-        </a>
-      </div>
-      <div class="session-body">
-        <div class="handouts-label">Handout</div>
-        <div class="handouts-grid single">
-          <a href="vibe-coding-101-post-session.html" class="handout-link">
-            <div class="handout-icon">
-              <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-            </div>
-            <div class="handout-text">
-              <div class="handout-title">Post-Session Handout</div>
-              <div class="handout-meta">PRD Writer setup · Prompt templates · Try It prompts</div>
-            </div>
-            <span class="handout-arrow">→</span>
-          </a>
-        </div>
-      </div>
-    </div>
-
-  </div>
-
-  <div class="section-label">Up next</div>
   <div class="coming-soon-card">
     <div class="coming-soon-icon">
       <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
     </div>
     <div>
       <div class="coming-soon-title">More sessions on the way</div>
-      <div class="coming-soon-desc">New workshops will appear here as they're released.</div>
+      <div class="coming-soon-desc">New handouts get slotted into the topic above, or into a new one as the series grows.</div>
     </div>
   </div>
 
@@ -404,6 +357,21 @@
 <footer class="site-footer">
   <p>Blueprint AI Workshops &nbsp;·&nbsp; <span>Internal use only</span></p>
 </footer>
+
+<script>
+  const sections = document.querySelectorAll('.topic-section');
+  const navLinks = document.querySelectorAll('.nav-link');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navLinks.forEach(l => l.classList.remove('active'));
+        const active = document.querySelector(`.nav-link[href="#${entry.target.id}"]`);
+        if (active) active.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-20% 0px -60% 0px' });
+  sections.forEach(s => observer.observe(s));
+</script>
 
 </body>
 </html>
