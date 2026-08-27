@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Using Projects · Video 2 · The Build</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream:        #F5EFE0;
+      --cream-dark:   #EDE4CE;
+      --navy:         #1E2B4A;
+      --navy-mid:     #2D3F6B;
+      --lavender:     #9B8EC4;
+      --lavender-lt:  #C8C0E2;
+      --lavender-bg:  #EAE6F5;
+      --teal:         #7BBFB0;
+      --teal-lt:      #A8D5CC;
+      --teal-bg:      #E2F2EF;
+      --peach:        #E8A882;
+      --peach-lt:     #F2C9AE;
+      --peach-bg:     #FAF0E8;
+      --gold:         #D4A843;
+      --gold-lt:      #E8C87A;
+      --gold-bg:      #FBF3DC;
+      --text:         #1E2B4A;
+      --text-mid:     #4A5568;
+      --text-light:   #8896A8;
+      --border:       #D8CEBC;
+      --white:        #FFFFFF;
+      --shadow-sm:    0 1px 4px rgba(30,43,74,0.08);
+      --shadow-md:    0 4px 20px rgba(30,43,74,0.12);
+      --radius:       12px;
+      --radius-sm:    8px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'DM Sans', system-ui, sans-serif; background: var(--cream); color: var(--text); line-height: 1.6; }
+    button { cursor: pointer; font-family: inherit; border: none; }
+
+    .site-header { background: var(--navy); padding: 48px 40px 44px; position: relative; overflow: hidden; }
+    .site-header::before { content: ''; position: absolute; top: -60px; right: -60px; width: 280px; height: 280px; border-radius: 50%; background: var(--teal); opacity: 0.16; }
+    .site-header::after { content: ''; position: absolute; bottom: -30px; right: 160px; width: 120px; height: 120px; border-radius: 50%; background: var(--gold); opacity: 0.2; }
+    .header-inner { max-width: 960px; margin: 0 auto; position: relative; }
+    .back-link { display:inline-flex; align-items:center; gap:5px; font-size:11px; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; color:rgba(255,255,255,0.4); text-decoration:none; margin-bottom:18px; transition:color 0.15s; }
+    .back-link:hover { color:rgba(255,255,255,0.85); }
+    .series-tag { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--teal-lt); margin-bottom: 16px; font-weight: 600; }
+    .site-title { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(38px, 5.5vw, 60px); font-weight: 900; color: var(--white); line-height: 1.05; margin-bottom: 10px; letter-spacing: -0.02em; }
+    .site-title span { color: var(--gold-lt); }
+    .site-subtitle { font-size: 15px; color: rgba(255,255,255,0.4); font-style: italic; }
+
+    .intro-strip { background: var(--teal-bg); border-bottom: 2px solid var(--teal-lt); padding: 16px 40px; }
+    .intro-strip p { max-width: 960px; margin: 0 auto; font-size: 14px; color: var(--text-mid); }
+
+    main { max-width: 960px; margin: 0 auto; padding: 56px 24px 80px; }
+
+    .section-label { font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--text-light); margin-bottom: 8px; font-weight: 600; display: flex; align-items: center; gap: 10px; }
+    .section-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+    .section-sub { font-size: 13px; color: var(--text-light); font-style: italic; margin-bottom: 22px; }
+
+    /* PROCESS ROW — the setup */
+    .process-section { margin-bottom: 60px; }
+    .process-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    @media (max-width: 640px) { .process-row { grid-template-columns: 1fr; } }
+    .process-step { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px 20px 20px; box-shadow: var(--shadow-sm); position: relative; }
+    .step-num { width: 28px; height: 28px; border-radius: 50%; background: var(--teal); color: var(--white); font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-bottom: 12px; }
+    .step-title { font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+    .step-body { font-size: 13.5px; color: var(--text-mid); line-height: 1.55; }
+
+    /* NAMING — negation style */
+    .naming-section { margin-bottom: 60px; }
+    .negation-box { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px 28px; box-shadow: var(--shadow-sm); }
+    .negation-title { font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--text-light); margin-bottom: 14px; font-weight: 600; }
+    .negation-row { display: grid; grid-template-columns: 1fr 32px 1fr; gap: 10px; align-items: center; }
+    @media (max-width: 520px) { .negation-row { grid-template-columns: 1fr; } }
+    .neg-pill { padding: 12px 16px; border-radius: var(--radius-sm); font-size: 13.5px; line-height: 1.4; }
+    .neg-pill.bad { background: #FEF2F2; border: 1px solid #FECACA; color: #991B1B; text-decoration: line-through; }
+    .neg-pill.good { background: var(--teal-bg); border: 1px solid var(--teal-lt); color: #1A5C52; font-weight: 600; }
+    .neg-arrow { text-align: center; color: var(--text-light); font-size: 18px; font-weight: bold; }
+    .negation-note { font-size: 12.5px; color: var(--text-light); margin-top: 14px; font-style: italic; }
+
+    /* STEAL CARD — the trick */
+    .steal-section { margin-bottom: 60px; }
+    .steal-card { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow-md); overflow: hidden; }
+    .steal-card-header { background: var(--navy); padding: 22px 26px; position: relative; overflow: hidden; }
+    .steal-card-header::after { content: ''; position: absolute; top: -20px; right: -20px; width: 100px; height: 100px; border-radius: 50%; background: var(--gold); opacity: 0.18; }
+    .steal-eyebrow { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold-lt); font-weight: 600; margin-bottom: 8px; position: relative; }
+    .steal-headline { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(18px, 2.3vw, 23px); color: var(--white); font-weight: 700; line-height: 1.3; position: relative; }
+    .steal-card-body { padding: 26px; }
+    .steal-intro { font-size: 13.5px; color: var(--text-mid); line-height: 1.6; margin-bottom: 18px; }
+    .prompt-wrap { background: var(--cream); border: 1px solid var(--border); border-radius: var(--radius-sm); overflow: hidden; }
+    .prompt-header { background: var(--navy); padding: 10px 16px; }
+    .prompt-label { font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.45); font-weight: 600; }
+    .prompt-body { padding: 18px; }
+    .prompt-text { font-family: 'Courier New', monospace; font-size: 13.5px; line-height: 1.7; color: var(--text); white-space: pre-wrap; word-break: break-word; }
+    .copy-btn { background: var(--teal); color: var(--white); border: none; padding: 9px 16px; border-radius: var(--radius-sm); font-size: 12px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; transition: background 0.18s; margin-top: 14px; }
+    .copy-btn:hover { background: var(--navy-mid); }
+    .copy-btn.copied { background: #4A9C8C; }
+    .steal-note { font-size: 12.5px; color: var(--text-light); font-style: italic; margin-top: 16px; line-height: 1.55; }
+
+    /* QUESTIONS GRID */
+    .questions-section { margin-bottom: 60px; }
+    .qcards-note { font-size: 13px; color: var(--text-mid); line-height: 1.6; background: var(--white); border: 1px solid var(--border); border-left: 3px solid var(--gold); border-radius: var(--radius-sm); padding: 12px 14px; margin-top: 14px; }
+    .qcards-note strong { color: var(--text); }
+    .qcards-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    @media (max-width: 780px) { .qcards-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 460px) { .qcards-grid { grid-template-columns: 1fr; } }
+    .qcard { border-radius: var(--radius); padding: 18px; }
+    .qcard:nth-child(1) { background: var(--teal-bg); }
+    .qcard:nth-child(2) { background: var(--lavender-bg); }
+    .qcard:nth-child(3) { background: var(--peach-bg); }
+    .qcard:nth-child(4) { background: var(--gold-bg); }
+    .qcard-label { font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 700; margin-bottom: 8px; }
+    .qcard:nth-child(1) .qcard-label { color: var(--teal); }
+    .qcard:nth-child(2) .qcard-label { color: var(--lavender); }
+    .qcard:nth-child(3) .qcard-label { color: var(--peach); }
+    .qcard:nth-child(4) .qcard-label { color: var(--gold); }
+    .qcard-desc { font-size: 13px; color: var(--text-mid); line-height: 1.5; }
+
+    /* CONTEXT BOX */
+    .context-section { margin-bottom: 60px; }
+    .context-box { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px 26px; box-shadow: var(--shadow-sm); }
+    .context-intro { font-size: 13.5px; color: var(--text-mid); line-height: 1.6; margin-bottom: 16px; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
+    .context-example-label { font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-light); font-weight: 700; margin-bottom: 10px; }
+    .context-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 18px; }
+    .context-item { font-size: 14px; color: var(--text); line-height: 1.55; display: flex; gap: 10px; }
+    .context-item::before { content: '→'; color: var(--teal); flex-shrink: 0; font-weight: 700; }
+    .context-item strong { color: var(--text); }
+    .context-varies { font-size: 13px; color: var(--text-mid); line-height: 1.6; background: var(--cream); border-radius: var(--radius-sm); padding: 12px 14px; border-left: 3px solid var(--gold); }
+    .context-varies strong { color: var(--text); }
+
+    /* DECISION — day to day (shared pattern with Part 1) */
+    .decision-section { margin-bottom: 60px; }
+    .decision-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    @media (max-width: 640px) { .decision-grid { grid-template-columns: 1fr; } }
+    .decision-card { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 26px; box-shadow: var(--shadow-sm); transition: box-shadow 0.2s; }
+    .decision-card:hover { box-shadow: var(--shadow-md); }
+    .decision-icon { width: 42px; height: 42px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 20px; margin-bottom: 16px; background: var(--teal-bg); }
+    .decision-card.alt .decision-icon { background: var(--cream-dark); }
+    .decision-title { font-family: 'Playfair Display', Georgia, serif; font-size: 18px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+    .decision-sub { font-size: 12px; color: var(--text-light); font-style: italic; margin-bottom: 16px; }
+    .decision-list { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+    .decision-list li { font-size: 13.5px; color: var(--text-mid); line-height: 1.5; padding-left: 20px; position: relative; }
+    .decision-list li::before { content: '✓'; position: absolute; left: 0; top: 1px; color: var(--teal); font-weight: 700; font-size: 12px; }
+    .decision-card.alt .decision-list li::before { content: '·'; color: var(--text-light); font-size: 20px; line-height: 0.8; top: 3px; }
+
+    /* GUARDRAILS — watch out for */
+    .guardrails-section { margin-bottom: 60px; }
+    .guardrails-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    @media (max-width: 640px) { .guardrails-grid { grid-template-columns: 1fr; } }
+    .guardrail-card { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px 22px; box-shadow: var(--shadow-sm); }
+    .guardrail-card.warn { border-left: 3px solid var(--peach); }
+    .guardrail-card.tip  { border-left: 3px solid var(--lavender); }
+    .guardrail-icon { font-size: 20px; margin-bottom: 8px; }
+    .guardrail-title { font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+    .guardrail-body { font-size: 13.5px; color: var(--text-mid); line-height: 1.55; }
+
+    /* REFLECTION */
+    .reflection-section { margin-bottom: 60px; }
+    .reflection-card { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px; box-shadow: var(--shadow-sm); }
+    .reflection-nudge { font-size: 15px; color: var(--text-mid); font-style: italic; line-height: 1.65; margin-bottom: 16px; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
+    .reflection-area { width: 100%; min-height: 96px; border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 12px 14px; font-family: 'DM Sans', sans-serif; font-size: 14px; color: var(--text); background: var(--cream); resize: vertical; line-height: 1.55; outline: none; transition: border-color 0.2s; }
+    .reflection-area:focus { border-color: var(--teal); }
+    .reflection-area::placeholder { color: var(--text-light); font-style: italic; }
+    .reflect-note { font-size: 11.5px; color: var(--text-light); margin-top: 8px; font-style: italic; }
+
+    /* HERO CLOSER */
+    .hero-closer { background: var(--navy); border-radius: var(--radius); padding: 52px 44px; text-align: center; position: relative; overflow: hidden; }
+    .hero-closer::before { content: ''; position: absolute; bottom: -60px; left: -60px; width: 260px; height: 260px; border-radius: 50%; background: var(--teal); opacity: 0.15; }
+    .hero-closer::after { content: ''; position: absolute; top: -30px; right: -30px; width: 160px; height: 160px; border-radius: 50%; background: var(--gold); opacity: 0.16; }
+    .hero-closer-eyebrow { font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-bottom: 14px; font-weight: 600; position: relative; }
+    .hero-closer-text { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(28px, 4.5vw, 44px); color: var(--white); line-height: 1.2; font-weight: 900; position: relative; }
+    .hero-closer-text em { color: var(--gold-lt); font-style: italic; }
+
+    /* FOOTER */
+    .site-footer { background: var(--navy); color: rgba(255,255,255,0.35); padding: 28px 40px; font-size: 12px; letter-spacing: 0.04em; text-align: center; }
+    .site-footer span { color: var(--teal-lt); }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="index.html" class="back-link">← Workshop Hub</a>
+    <div class="series-tag">Blueprint AI Workshop · Using Projects · Video 2 of 4</div>
+    <h1 class="site-title">The <span>Build.</span></h1>
+    <p class="site-subtitle">Setup in Three Moves · The Instruction Trick · Day-to-Day Discipline</p>
+  </div>
+</header>
+
+<div class="intro-strip">
+  <p>Use this after watching Part 2. It walks through building a Project end to end — steal the setup prompt, then keep this open for the day-to-day rules once yours is running.</p>
+</div>
+
+<main>
+
+  <div class="process-section">
+    <div class="section-label">Setup, in three moves</div>
+    <div class="section-sub">Running example throughout: MCAT Explanation Writer — you decided this task deserves a Project. Here's how to build it.</div>
+    <div class="process-row">
+      <div class="process-step">
+        <div class="step-num">1</div>
+        <div class="step-title">Create it</div>
+        <div class="step-body">Click new. Name the job, not the topic.</div>
+      </div>
+      <div class="process-step">
+        <div class="step-num">2</div>
+        <div class="step-title">Write instructions</div>
+        <div class="step-body">Let the AI draft them for you — don't write them from scratch.</div>
+      </div>
+      <div class="process-step">
+        <div class="step-num">3</div>
+        <div class="step-title">Choose context</div>
+        <div class="step-body">Load-bearing docs only. Nothing that's just "might be useful."</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="naming-section">
+    <div class="section-label">Step 1 · Naming</div>
+    <div class="section-sub">Name the job, not the topic.</div>
+    <div class="negation-box">
+      <div class="negation-title">Vague vs. the job</div>
+      <div class="negation-row">
+        <div class="neg-pill bad">✗ "MCAT Stuff"</div>
+        <div class="neg-arrow">→</div>
+        <div class="neg-pill good">✓ "MCAT Explanation Writer"</div>
+      </div>
+      <div class="negation-note">A topic tells you what it's about. A job tells you what it does.</div>
+    </div>
+  </div>
+
+  <div class="steal-section">
+    <div class="section-label">Step 2 · The trick</div>
+    <div class="steal-card">
+      <div class="steal-card-header">
+        <div class="steal-eyebrow">Highest-leverage move in this video</div>
+        <div class="steal-headline">Don't write the instructions. Let it write its own.</div>
+      </div>
+      <div class="steal-card-body">
+        <p class="steal-intro">Paste this into a new Project. It should ask you clarifying questions before it writes anything — that exchange is where the real instructions come from.</p>
+        <div class="prompt-wrap">
+          <div class="prompt-header"><span class="prompt-label">Paste this</span></div>
+          <div class="prompt-body">
+            <pre class="prompt-text" id="p-instructions">Help me write system instructions for a Project that will write MCAT question explanations based on a style guide that will be provided. Ask me clarifying questions first.</pre>
+            <button class="copy-btn" id="cb-instructions" onclick="copyPrompt('p-instructions','cb-instructions')">
+              <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+              Copy prompt
+            </button>
+          </div>
+        </div>
+        <p class="steal-note">This is the MCAT example verbatim — swap in your own task, subject, and deliverable. What matters is the shape: describe the job, then ask it to ask you clarifying questions first.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="questions-section">
+    <div class="section-label">What it should ask back</div>
+    <div class="section-sub">For the MCAT Explanation Writer, the AI's clarifying questions looked like this:</div>
+    <div class="qcards-grid">
+      <div class="qcard">
+        <div class="qcard-label">Input</div>
+        <div class="qcard-desc">What goes in — the question plus the answer key?</div>
+      </div>
+      <div class="qcard">
+        <div class="qcard-label">Output</div>
+        <div class="qcard-desc">What format should the explanation take?</div>
+      </div>
+      <div class="qcard">
+        <div class="qcard-label">Never Do</div>
+        <div class="qcard-desc">Never invent a rationale or contradict the answer key.</div>
+      </div>
+      <div class="qcard">
+        <div class="qcard-label">Audience</div>
+        <div class="qcard-desc">Students who need to learn from it — not just be told the answer.</div>
+      </div>
+    </div>
+    <div class="qcards-note"><strong>Yours will surface different specifics.</strong> But expect it to hit these same four categories: what goes in, what comes out, any hard boundaries, and who it's actually for.</div>
+  </div>
+
+  <div class="context-section">
+    <div class="section-label">Step 3 · Context</div>
+    <div class="section-sub">Load-bearing only — not "might be useful."</div>
+    <div class="context-box">
+      <div class="context-intro">Needed for every output this Project will ever produce. Everything else is clutter on the desk.</div>
+      <div class="context-example-label">For the MCAT Explanation Writer, that looked like:</div>
+      <div class="context-list">
+        <div class="context-item"><span><strong>The style guide</strong> — how every explanation should read and be structured.</span></div>
+        <div class="context-item"><span><strong>2–3 solid examples</strong> — real explanations that already hit the mark. That's it.</span></div>
+      </div>
+      <div class="context-varies"><strong>Yours will look different.</strong> What's load-bearing depends on the job — a database schema, a brand voice doc, a set of past decisions. The test doesn't change: would this Project break or drift without it? If yes, it belongs in the binder. If it's just "might come in handy," leave it out.</div>
+    </div>
+  </div>
+
+  <div class="decision-section">
+    <div class="section-label">Day to day</div>
+    <div class="section-sub">One folder per piece of work.</div>
+    <div class="decision-grid">
+      <div class="decision-card">
+        <div class="decision-icon">🧵</div>
+        <div class="decision-title">New thread</div>
+        <div class="decision-sub">Each new piece of work</div>
+        <ul class="decision-list">
+          <li>Fresh start, clean context</li>
+          <li>Nothing bleeds in from the last one</li>
+        </ul>
+      </div>
+      <div class="decision-card alt">
+        <div class="decision-icon">🔁</div>
+        <div class="decision-title">Continue</div>
+        <div class="decision-sub">Only when iterating</div>
+        <ul class="decision-list">
+          <li>Stay in the thread only while refining the same piece of work</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="guardrails-section">
+    <div class="section-label">Watch out for</div>
+    <div class="guardrails-grid">
+      <div class="guardrail-card warn">
+        <div class="guardrail-icon">⚠️</div>
+        <div class="guardrail-title">The junk-drawer thread</div>
+        <div class="guardrail-body">One endless chat of unrelated tasks. Quality drifts as irrelevant context piles up. Don't do this.</div>
+      </div>
+      <div class="guardrail-card tip">
+        <div class="guardrail-icon">💡</div>
+        <div class="guardrail-title">Don't count on cross-thread memory</div>
+        <div class="guardrail-body">Cross-thread memory is limited and tool-dependent. Anything that should carry forward belongs in instructions or knowledge — not "the AI will remember."</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="reflection-section">
+    <div class="section-label">Reflect</div>
+    <div class="reflection-card">
+      <div class="reflection-nudge">Think of a task you've handed to AI before — was your instruction the actual job, or just the topic? What would the real version have specified that yours didn't?</div>
+      <textarea class="reflection-area" id="reflectArea" placeholder="Write here — your notes stay in this tab..." oninput="saveReflection()"></textarea>
+      <p class="reflect-note">Nothing is saved anywhere except this browser tab.</p>
+    </div>
+  </div>
+
+  <div class="hero-closer">
+    <div class="hero-closer-eyebrow">If you remember nothing else from this video</div>
+    <div class="hero-closer-text">Let it draft.<br><em>You load. Done.</em></div>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  Blueprint AI Workshops &nbsp;&middot;&nbsp; <span>Using Projects</span> &nbsp;&middot;&nbsp; Video 2 of 4
+</footer>
+
+<script>
+  function copyPrompt(preId, btnId) {
+    var text = document.getElementById(preId).textContent;
+    navigator.clipboard.writeText(text).then(function() {
+      var btn = document.getElementById(btnId), orig = btn.innerHTML;
+      btn.innerHTML = '<svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg> Copied!';
+      btn.classList.add('copied');
+      setTimeout(function() { btn.innerHTML = orig; btn.classList.remove('copied'); }, 2000);
+    }).catch(function() {
+      var ta = document.createElement('textarea'); ta.value = text; ta.style.cssText = 'position:fixed;opacity:0';
+      document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
+    });
+  }
+  function saveReflection() { try { localStorage.setItem('bp-proj-p2-reflect', document.getElementById('reflectArea').value); } catch(e) {} }
+  (function() { try { var s = localStorage.getItem('bp-proj-p2-reflect'); if (s) document.getElementById('reflectArea').value = s; } catch(e) {} })();
+</script>
+</body>
+</html>

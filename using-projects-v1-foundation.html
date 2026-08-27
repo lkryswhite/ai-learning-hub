@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Using Projects · Video 1 · The Desk</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream:        #F5EFE0;
+      --cream-dark:   #EDE4CE;
+      --navy:         #1E2B4A;
+      --navy-mid:     #2D3F6B;
+      --lavender:     #9B8EC4;
+      --lavender-lt:  #C8C0E2;
+      --lavender-bg:  #EAE6F5;
+      --teal:         #7BBFB0;
+      --teal-lt:      #A8D5CC;
+      --teal-bg:      #E2F2EF;
+      --peach:        #E8A882;
+      --peach-lt:     #F2C9AE;
+      --peach-bg:     #FAF0E8;
+      --gold:         #D4A843;
+      --gold-lt:      #E8C87A;
+      --gold-bg:      #FBF3DC;
+      --text:         #1E2B4A;
+      --text-mid:     #4A5568;
+      --text-light:   #8896A8;
+      --border:       #D8CEBC;
+      --white:        #FFFFFF;
+      --shadow-sm:    0 1px 4px rgba(30,43,74,0.08);
+      --shadow-md:    0 4px 20px rgba(30,43,74,0.12);
+      --radius:       12px;
+      --radius-sm:    8px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'DM Sans', system-ui, sans-serif; background: var(--cream); color: var(--text); line-height: 1.6; }
+    button { cursor: pointer; font-family: inherit; border: none; }
+
+    .site-header { background: var(--navy); padding: 48px 40px 44px; position: relative; overflow: hidden; }
+    .site-header::before { content: ''; position: absolute; top: -60px; right: -60px; width: 280px; height: 280px; border-radius: 50%; background: var(--teal); opacity: 0.16; }
+    .site-header::after { content: ''; position: absolute; bottom: -30px; right: 160px; width: 120px; height: 120px; border-radius: 50%; background: var(--gold); opacity: 0.2; }
+    .header-inner { max-width: 960px; margin: 0 auto; position: relative; }
+    .back-link { display:inline-flex; align-items:center; gap:5px; font-size:11px; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; color:rgba(255,255,255,0.4); text-decoration:none; margin-bottom:18px; transition:color 0.15s; }
+    .back-link:hover { color:rgba(255,255,255,0.85); }
+    .series-tag { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--teal-lt); margin-bottom: 16px; font-weight: 600; }
+    .site-title { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(38px, 5.5vw, 60px); font-weight: 900; color: var(--white); line-height: 1.05; margin-bottom: 10px; letter-spacing: -0.02em; }
+    .site-title span { color: var(--gold-lt); }
+    .site-subtitle { font-size: 15px; color: rgba(255,255,255,0.4); font-style: italic; }
+
+    .intro-strip { background: var(--teal-bg); border-bottom: 2px solid var(--teal-lt); padding: 16px 40px; }
+    .intro-strip p { max-width: 960px; margin: 0 auto; font-size: 14px; color: var(--text-mid); }
+
+    main { max-width: 960px; margin: 0 auto; padding: 56px 24px 80px; }
+
+    .section-label { font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--text-light); margin-bottom: 22px; font-weight: 600; display: flex; align-items: center; gap: 10px; }
+    .section-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+    /* REFRAME */
+    .reframe-block { background: var(--navy); border-radius: var(--radius); padding: 44px 48px; margin-bottom: 64px; position: relative; overflow: hidden; }
+    .reframe-block::before { content: ''; position: absolute; top: -50px; right: -50px; width: 240px; height: 240px; border-radius: 50%; background: var(--teal); opacity: 0.15; }
+    .reframe-block::after { content: ''; position: absolute; bottom: -20px; right: 100px; width: 100px; height: 100px; border-radius: 50%; background: var(--gold); opacity: 0.18; }
+    .reframe-eyebrow { font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold-lt); margin-bottom: 14px; font-weight: 600; position: relative; }
+    .reframe-headline { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(22px, 3vw, 32px); color: var(--white); line-height: 1.25; margin-bottom: 28px; font-weight: 700; position: relative; }
+    .reframe-headline em { color: var(--gold-lt); font-style: normal; }
+    .reframe-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; position: relative; }
+    @media (max-width: 560px) { .reframe-cols { grid-template-columns: 1fr; } }
+    .reframe-col { border-radius: var(--radius-sm); padding: 18px 20px; }
+    .reframe-col.left { background: rgba(255,255,255,0.07); }
+    .reframe-col.right { background: rgba(123,191,176,0.2); }
+    .reframe-col-label { font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-bottom: 8px; font-weight: 600; }
+    .reframe-col.right .reframe-col-label { color: var(--teal-lt); }
+    .reframe-col-text { font-size: 14px; color: rgba(255,255,255,0.75); line-height: 1.55; }
+    .reframe-col.right .reframe-col-text { color: rgba(255,255,255,0.9); }
+
+    /* ANATOMY (what's on the desk) */
+    .anatomy-section { margin-bottom: 64px; }
+    .anatomy-table { width: 100%; border-collapse: separate; border-spacing: 0; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-sm); }
+    .anatomy-table thead tr { background: var(--navy); }
+    .anatomy-table thead th { padding: 14px 20px; text-align: left; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.45); font-weight: 600; }
+    .anatomy-table thead th:first-child { color: var(--gold-lt); }
+    .anatomy-table tbody tr { background: var(--white); }
+    .anatomy-table tbody tr:nth-child(even) { background: #FAFAF8; }
+    .anatomy-table tbody tr:hover { background: var(--teal-bg); }
+    .anatomy-table td { padding: 16px 20px; font-size: 13.5px; vertical-align: top; line-height: 1.55; border-top: 1px solid var(--border); }
+    .anatomy-table td:first-child { font-weight: 700; color: var(--teal); font-size: 12px; letter-spacing: 0.04em; white-space: nowrap; }
+    .anatomy-table td:nth-child(2) { color: var(--text-mid); }
+    .anatomy-table td:nth-child(3) { font-style: italic; color: var(--text-light); font-size: 13px; }
+
+    /* DECISION — make the call */
+    .decision-section { margin-bottom: 64px; }
+    .decision-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    @media (max-width: 640px) { .decision-grid { grid-template-columns: 1fr; } }
+    .decision-card { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 26px; box-shadow: var(--shadow-sm); transition: box-shadow 0.2s; }
+    .decision-card:hover { box-shadow: var(--shadow-md); }
+    .decision-icon { width: 42px; height: 42px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 20px; margin-bottom: 16px; background: var(--teal-bg); }
+    .decision-card.alt .decision-icon { background: var(--cream-dark); }
+    .decision-title { font-family: 'Playfair Display', Georgia, serif; font-size: 18px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+    .decision-sub { font-size: 12px; color: var(--text-light); font-style: italic; margin-bottom: 16px; }
+    .decision-list { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+    .decision-list li { font-size: 13.5px; color: var(--text-mid); line-height: 1.5; padding-left: 20px; position: relative; }
+    .decision-list li::before { content: '✓'; position: absolute; left: 0; top: 1px; color: var(--teal); font-weight: 700; font-size: 12px; }
+    .decision-card.alt .decision-list li::before { content: '·'; color: var(--text-light); font-size: 20px; line-height: 0.8; top: 3px; }
+
+    /* QUOTE BANNER */
+    .quote-section { margin-bottom: 64px; }
+    .quote-banner { background: var(--navy); border-radius: var(--radius); padding: 44px 48px; text-align: center; position: relative; overflow: hidden; }
+    .quote-banner::before { content: ''; position: absolute; top: -40px; left: -40px; width: 180px; height: 180px; border-radius: 50%; background: var(--gold); opacity: 0.14; }
+    .quote-banner::after { content: ''; position: absolute; bottom: -30px; right: -20px; width: 140px; height: 140px; border-radius: 50%; background: var(--teal); opacity: 0.16; }
+    .quote-text { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(19px, 2.6vw, 26px); color: var(--white); line-height: 1.4; font-weight: 700; position: relative; max-width: 640px; margin: 0 auto; }
+    .quote-text em { color: var(--gold-lt); font-style: italic; }
+    .quote-attr { font-size: 12px; color: rgba(255,255,255,0.4); font-style: italic; margin-top: 16px; position: relative; }
+
+    /* REFLECTION */
+    .reflection-section { margin-bottom: 64px; }
+    .reflection-card { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px; box-shadow: var(--shadow-sm); }
+    .reflection-nudge { font-size: 15px; color: var(--text-mid); font-style: italic; line-height: 1.65; margin-bottom: 16px; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
+    .reflection-area { width: 100%; min-height: 96px; border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 12px 14px; font-family: 'DM Sans', sans-serif; font-size: 14px; color: var(--text); background: var(--cream); resize: vertical; line-height: 1.55; outline: none; transition: border-color 0.2s; }
+    .reflection-area:focus { border-color: var(--teal); }
+    .reflection-area::placeholder { color: var(--text-light); font-style: italic; }
+    .reflect-note { font-size: 11.5px; color: var(--text-light); margin-top: 8px; font-style: italic; }
+
+    /* HERO CLOSER */
+    .hero-closer { background: var(--navy); border-radius: var(--radius); padding: 52px 44px; text-align: center; position: relative; overflow: hidden; }
+    .hero-closer::before { content: ''; position: absolute; bottom: -60px; left: -60px; width: 260px; height: 260px; border-radius: 50%; background: var(--teal); opacity: 0.15; }
+    .hero-closer::after { content: ''; position: absolute; top: -30px; right: -30px; width: 160px; height: 160px; border-radius: 50%; background: var(--gold); opacity: 0.16; }
+    .hero-closer-eyebrow { font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-bottom: 14px; font-weight: 600; position: relative; }
+    .hero-closer-text { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(28px, 4.5vw, 44px); color: var(--white); line-height: 1.2; font-weight: 900; position: relative; }
+    .hero-closer-text em { color: var(--gold-lt); font-style: italic; }
+
+    /* FOOTER */
+    .site-footer { background: var(--navy); color: rgba(255,255,255,0.35); padding: 28px 40px; font-size: 12px; letter-spacing: 0.04em; text-align: center; }
+    .site-footer span { color: var(--teal-lt); }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="index.html" class="back-link">← Workshop Hub</a>
+    <div class="series-tag">Blueprint AI Workshop · Using Projects · Video 1 of 4</div>
+    <h1 class="site-title">The <span>Desk.</span></h1>
+    <p class="site-subtitle">Chat vs. Project · What's On It · Make the Call</p>
+  </div>
+</header>
+
+<div class="intro-strip">
+  <p>Use this after watching Part 1. It covers the core distinction between a chat and a Project and how to decide which one you need — reference it any time you're about to start something you've done before.</p>
+</div>
+
+<main>
+
+  <div class="section-label">The reframe</div>
+  <div class="reframe-block">
+    <div class="reframe-eyebrow">The core idea</div>
+    <div class="reframe-headline">A chat is a single work file.<br>A Project is <em>a desk.</em></div>
+    <div class="reframe-cols">
+      <div class="reframe-col left">
+        <div class="reframe-col-label">A chat</div>
+        <div class="reframe-col-text">Open. Do. Gone. One work file — you open it, do the thing, close it, and everything you set up vanishes.</div>
+      </div>
+      <div class="reframe-col right">
+        <div class="reframe-col-label">A project</div>
+        <div class="reframe-col-text">Always set up. A desk: reference binder, sticky notes, and folders for each active piece of work — all sitting there every time you sit down.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="anatomy-section">
+    <div class="section-label">What sits on the desk</div>
+    <table class="anatomy-table">
+      <thead>
+        <tr><th>Piece</th><th>What it does</th><th>Think of it as</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Instructions</td>
+          <td>Standing rules for how it behaves. Do it this way — every time.</td>
+          <td>The sticky notes</td>
+        </tr>
+        <tr>
+          <td>Knowledge</td>
+          <td>The docs it can reference — style guides, examples, source material.</td>
+          <td>The reference binder</td>
+        </tr>
+        <tr>
+          <td>Threads</td>
+          <td>Individual conversations inside the Project — one per active piece of work.</td>
+          <td>The folders</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="decision-section">
+    <div class="section-label">Make the call</div>
+    <div class="decision-grid">
+      <div class="decision-card">
+        <div class="decision-icon">🗂️</div>
+        <div class="decision-title">Make it a Project</div>
+        <div class="decision-sub">You'll be back</div>
+        <ul class="decision-list">
+          <li>You'll do this again</li>
+          <li>Same reference docs every time</li>
+          <li>You want a consistent tone or format</li>
+        </ul>
+      </div>
+      <div class="decision-card alt">
+        <div class="decision-icon">💬</div>
+        <div class="decision-title">Just open a chat</div>
+        <div class="decision-sub">One and done</div>
+        <ul class="decision-list">
+          <li>A single quick question</li>
+          <li>Exploratory or throwaway</li>
+          <li>You'll never repeat the setup</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="quote-section">
+    <div class="quote-banner">
+      <div class="quote-text">"If you'd copy-paste the same instructions or files into a new chat more than twice, it should've been <em>a Project the first time.</em>"</div>
+      <div class="quote-attr">The rule of thumb</div>
+    </div>
+  </div>
+
+  <div class="reflection-section">
+    <div class="section-label">Reflect</div>
+    <div class="reflection-card">
+      <div class="reflection-nudge">What's one task where you keep re-explaining the same background or re-pasting the same files into a new chat?</div>
+      <textarea class="reflection-area" id="reflectArea" placeholder="Write here — your notes stay in this tab..." oninput="saveReflection()"></textarea>
+      <p class="reflect-note">Nothing is saved anywhere except this browser tab.</p>
+    </div>
+  </div>
+
+  <div class="hero-closer">
+    <div class="hero-closer-eyebrow">If you remember nothing else from this video</div>
+    <div class="hero-closer-text">Repeat setup?<br><em>Build a desk.</em></div>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  Blueprint AI Workshops &nbsp;&middot;&nbsp; <span>Using Projects</span> &nbsp;&middot;&nbsp; Video 1 of 4
+</footer>
+
+<script>
+  function saveReflection() { try { localStorage.setItem('bp-proj-p1-reflect', document.getElementById('reflectArea').value); } catch(e) {} }
+  (function() { try { var s = localStorage.getItem('bp-proj-p1-reflect'); if (s) document.getElementById('reflectArea').value = s; } catch(e) {} })();
+</script>
+</body>
+</html>

@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Using Projects · Video 3 · The Tune-Up</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream:        #F5EFE0;
+      --cream-dark:   #EDE4CE;
+      --navy:         #1E2B4A;
+      --navy-mid:     #2D3F6B;
+      --lavender:     #9B8EC4;
+      --lavender-lt:  #C8C0E2;
+      --lavender-bg:  #EAE6F5;
+      --teal:         #7BBFB0;
+      --teal-lt:      #A8D5CC;
+      --teal-bg:      #E2F2EF;
+      --peach:        #E8A882;
+      --peach-lt:     #F2C9AE;
+      --peach-bg:     #FAF0E8;
+      --gold:         #D4A843;
+      --gold-lt:      #E8C87A;
+      --gold-bg:      #FBF3DC;
+      --text:         #1E2B4A;
+      --text-mid:     #4A5568;
+      --text-light:   #8896A8;
+      --border:       #D8CEBC;
+      --white:        #FFFFFF;
+      --shadow-sm:    0 1px 4px rgba(30,43,74,0.08);
+      --shadow-md:    0 4px 20px rgba(30,43,74,0.12);
+      --radius:       12px;
+      --radius-sm:    8px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'DM Sans', system-ui, sans-serif; background: var(--cream); color: var(--text); line-height: 1.6; }
+    button { cursor: pointer; font-family: inherit; border: none; }
+
+    .site-header { background: var(--navy); padding: 48px 40px 44px; position: relative; overflow: hidden; }
+    .site-header::before { content: ''; position: absolute; top: -60px; right: -60px; width: 280px; height: 280px; border-radius: 50%; background: var(--teal); opacity: 0.16; }
+    .site-header::after { content: ''; position: absolute; bottom: -30px; right: 160px; width: 120px; height: 120px; border-radius: 50%; background: var(--gold); opacity: 0.2; }
+    .header-inner { max-width: 960px; margin: 0 auto; position: relative; }
+    .back-link { display:inline-flex; align-items:center; gap:5px; font-size:11px; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; color:rgba(255,255,255,0.4); text-decoration:none; margin-bottom:18px; transition:color 0.15s; }
+    .back-link:hover { color:rgba(255,255,255,0.85); }
+    .series-tag { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--teal-lt); margin-bottom: 16px; font-weight: 600; }
+    .site-title { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(38px, 5.5vw, 60px); font-weight: 900; color: var(--white); line-height: 1.05; margin-bottom: 10px; letter-spacing: -0.02em; }
+    .site-title span { color: var(--gold-lt); }
+    .site-subtitle { font-size: 15px; color: rgba(255,255,255,0.4); font-style: italic; }
+
+    .intro-strip { background: var(--teal-bg); border-bottom: 2px solid var(--teal-lt); padding: 16px 40px; }
+    .intro-strip p { max-width: 960px; margin: 0 auto; font-size: 14px; color: var(--text-mid); }
+
+    main { max-width: 960px; margin: 0 auto; padding: 56px 24px 80px; }
+
+    .section-label { font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--text-light); margin-bottom: 8px; font-weight: 600; display: flex; align-items: center; gap: 10px; }
+    .section-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+    .section-sub { font-size: 13px; color: var(--text-light); font-style: italic; margin-bottom: 22px; }
+
+    /* QUOTE BANNER (reframe) */
+    .quote-section { margin-bottom: 60px; }
+    .quote-banner { background: var(--navy); border-radius: var(--radius); padding: 44px 48px; text-align: center; position: relative; overflow: hidden; }
+    .quote-banner::before { content: ''; position: absolute; top: -40px; left: -40px; width: 180px; height: 180px; border-radius: 50%; background: var(--gold); opacity: 0.14; }
+    .quote-banner::after { content: ''; position: absolute; bottom: -30px; right: -20px; width: 140px; height: 140px; border-radius: 50%; background: var(--teal); opacity: 0.16; }
+    .quote-text { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(19px, 2.6vw, 26px); color: var(--white); line-height: 1.4; font-weight: 700; position: relative; max-width: 640px; margin: 0 auto; }
+    .quote-text em { color: var(--gold-lt); font-style: italic; }
+    .quote-attr { font-size: 12px; color: rgba(255,255,255,0.4); font-style: italic; margin-top: 16px; position: relative; }
+
+    /* DECISION — what drifts (shared pattern from Parts 1–2) */
+    .decision-section { margin-bottom: 60px; }
+    .decision-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    @media (max-width: 640px) { .decision-grid { grid-template-columns: 1fr; } }
+    .decision-card { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 26px; box-shadow: var(--shadow-sm); transition: box-shadow 0.2s; }
+    .decision-card:hover { box-shadow: var(--shadow-md); }
+    .decision-icon { width: 42px; height: 42px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 20px; margin-bottom: 16px; background: var(--teal-bg); }
+    .decision-card.alt .decision-icon { background: var(--lavender-bg); }
+    .decision-title { font-family: 'Playfair Display', Georgia, serif; font-size: 18px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+    .decision-sub { font-size: 12px; color: var(--text-light); font-style: italic; margin-bottom: 16px; }
+    .decision-list { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+    .decision-list li { font-size: 13.5px; color: var(--text-mid); line-height: 1.5; padding-left: 20px; position: relative; }
+    .decision-list li::before { content: '⟳'; position: absolute; left: 0; top: 0; color: var(--teal); font-weight: 700; font-size: 13px; }
+    .decision-card.alt .decision-list li::before { color: var(--lavender); }
+
+    /* CADENCE NOTE */
+    .cadence-section { margin-bottom: 60px; }
+    .cadence-box { background: var(--gold-bg); border: 1px solid var(--gold-lt); border-left: 3px solid var(--gold); border-radius: var(--radius-sm); padding: 16px 20px; font-size: 14px; color: var(--text-mid); line-height: 1.6; }
+    .cadence-box strong { color: var(--text); }
+
+    /* CALIBRATION CHECKLIST */
+    .checklist-section { margin-bottom: 60px; }
+    .checklist-card { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow-sm); overflow: hidden; }
+    .checklist-card-header { background: var(--navy); padding: 20px 26px; }
+    .checklist-card-title { font-family: 'Playfair Display', Georgia, serif; font-size: 18px; color: var(--white); font-weight: 700; margin-bottom: 4px; }
+    .checklist-card-sub { font-size: 12.5px; color: rgba(255,255,255,0.45); font-style: italic; }
+    .checklist-card-body { padding: 22px 26px 26px; }
+    .checklist { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    .checklist li { display: flex; align-items: flex-start; gap: 12px; }
+    .checklist label { display: flex; align-items: flex-start; gap: 12px; cursor: pointer; font-size: 14.5px; color: var(--text); line-height: 1.5; width: 100%; }
+    .checklist .cl-num { font-size: 11px; font-weight: 700; color: var(--text-light); flex-shrink: 0; margin-top: 3px; min-width: 16px; }
+    .checklist input[type="checkbox"] {
+      appearance: none; -webkit-appearance: none;
+      width: 18px; height: 18px; border: 2px solid var(--border); border-radius: 5px;
+      flex-shrink: 0; margin-top: 1px; cursor: pointer; position: relative;
+      background: var(--white); transition: border-color 0.15s, background 0.15s;
+    }
+    .checklist input[type="checkbox"]:checked { background: var(--teal); border-color: var(--teal); }
+    .checklist input[type="checkbox"]:checked::after {
+      content: ''; position: absolute; left: 4px; top: 2px;
+      width: 7px; height: 4px;
+      border-left: 2px solid var(--white); border-bottom: 2px solid var(--white);
+      transform: rotate(-45deg);
+    }
+    .checklist label:has(input:checked) span { text-decoration: line-through; color: var(--text-light); }
+    .checklist-note { margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--border); font-size: 12.5px; color: var(--text-light); font-style: italic; }
+
+    /* ITERATE-FAST NOTE */
+    .iterate-section { margin-bottom: 60px; }
+    .iterate-note { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px 26px; box-shadow: var(--shadow-sm); font-size: 13.5px; color: var(--text-mid); line-height: 1.6; }
+    .iterate-note strong { color: var(--text); }
+
+    /* FORMULA — transferable model */
+    .formula-section { margin-bottom: 60px; }
+    .formula-block { background: var(--navy); border-radius: var(--radius); padding: 34px 40px; position: relative; overflow: hidden; }
+    .formula-block::before { content: ''; position: absolute; top: -40px; right: -40px; width: 180px; height: 180px; border-radius: 50%; background: var(--teal); opacity: 0.14; }
+    .formula-row { display: flex; align-items: center; justify-content: center; gap: 16px; flex-wrap: wrap; position: relative; }
+    .formula-chip { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); border-radius: var(--radius-sm); padding: 14px 22px; font-family: 'Playfair Display', Georgia, serif; font-size: 17px; font-weight: 700; color: var(--white); }
+    .formula-chip:nth-child(1) { border-color: var(--teal-lt); }
+    .formula-chip:nth-child(3) { border-color: var(--lavender-lt); }
+    .formula-chip:nth-child(5) { border-color: var(--peach-lt); }
+    .formula-plus { font-size: 20px; color: rgba(255,255,255,0.35); font-weight: 700; }
+    .formula-caption { text-align: center; font-size: 13px; color: rgba(255,255,255,0.5); font-style: italic; margin-top: 20px; position: relative; }
+
+    /* REFLECTION */
+    .reflection-section { margin-bottom: 60px; }
+    .reflection-card { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px; box-shadow: var(--shadow-sm); }
+    .reflection-nudge { font-size: 15px; color: var(--text-mid); font-style: italic; line-height: 1.65; margin-bottom: 16px; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
+    .reflection-area { width: 100%; min-height: 96px; border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 12px 14px; font-family: 'DM Sans', sans-serif; font-size: 14px; color: var(--text); background: var(--cream); resize: vertical; line-height: 1.55; outline: none; transition: border-color 0.2s; }
+    .reflection-area:focus { border-color: var(--teal); }
+    .reflection-area::placeholder { color: var(--text-light); font-style: italic; }
+    .reflect-note { font-size: 11.5px; color: var(--text-light); margin-top: 8px; font-style: italic; }
+
+    /* HERO CLOSER */
+    .hero-closer { background: var(--navy); border-radius: var(--radius); padding: 52px 44px; text-align: center; position: relative; overflow: hidden; }
+    .hero-closer::before { content: ''; position: absolute; bottom: -60px; left: -60px; width: 260px; height: 260px; border-radius: 50%; background: var(--teal); opacity: 0.15; }
+    .hero-closer::after { content: ''; position: absolute; top: -30px; right: -30px; width: 160px; height: 160px; border-radius: 50%; background: var(--gold); opacity: 0.16; }
+    .hero-closer-eyebrow { font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-bottom: 14px; font-weight: 600; position: relative; }
+    .hero-closer-text { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(28px, 4.5vw, 44px); color: var(--white); line-height: 1.2; font-weight: 900; position: relative; }
+    .hero-closer-text em { color: var(--gold-lt); font-style: italic; }
+
+    /* FOOTER */
+    .site-footer { background: var(--navy); color: rgba(255,255,255,0.35); padding: 28px 40px; font-size: 12px; letter-spacing: 0.04em; text-align: center; }
+    .site-footer span { color: var(--teal-lt); }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="index.html" class="back-link">← Workshop Hub</a>
+    <div class="series-tag">Blueprint AI Workshop · Using Projects · Video 3 of 4</div>
+    <h1 class="site-title">The <span>Tune-Up.</span></h1>
+    <p class="site-subtitle">What Drifts · The Calibration Test · Same Model, Any Tool</p>
+  </div>
+</header>
+
+<div class="intro-strip">
+  <p>Use this after watching Part 3. It's short by design — a Project doesn't need much upkeep, just the right five-minute check on a regular cadence.</p>
+</div>
+
+<main>
+
+  <div class="quote-section">
+    <div class="quote-banner">
+      <div class="quote-text">A Project stays useful — or it goes stale in <em>a few weeks.</em></div>
+      <div class="quote-attr">The reality check</div>
+    </div>
+  </div>
+
+  <div class="decision-section">
+    <div class="section-label">What drifts, and when to catch it</div>
+    <div class="section-sub">Two things go stale. Watch for these signals.</div>
+    <div class="decision-grid">
+      <div class="decision-card">
+        <div class="decision-icon">📝</div>
+        <div class="decision-title">Instructions</div>
+        <div class="decision-sub">Update when</div>
+        <ul class="decision-list">
+          <li>The job itself changes</li>
+          <li>The same correction keeps happening — that's the signal to bake it in permanently</li>
+        </ul>
+      </div>
+      <div class="decision-card alt">
+        <div class="decision-icon">📚</div>
+        <div class="decision-title">Context</div>
+        <div class="decision-sub">Update when</div>
+        <ul class="decision-list">
+          <li>A source goes stale</li>
+          <li>Scope expands past what's in the binder today</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="cadence-section">
+    <div class="cadence-box"><strong>Cadence:</strong> a monthly gut-check — "does this still reflect how we do the job?"</div>
+  </div>
+
+  <div class="checklist-section">
+    <div class="section-label">The calibration test</div>
+    <div class="section-sub">Run these five against any Project you already have open. If you can't answer one cleanly, that's this month's fix.</div>
+    <div class="checklist-card">
+      <div class="checklist-card-header">
+        <div class="checklist-card-title">Five questions, one Project</div>
+        <div class="checklist-card-sub">Check each one off as you answer it — for real, not from memory</div>
+      </div>
+      <div class="checklist-card-body">
+        <ul class="checklist">
+          <li><label><span class="cl-num">01</span><input type="checkbox" /><span>In one sentence, what is this Project trying to accomplish?</span></label></li>
+          <li><label><span class="cl-num">02</span><input type="checkbox" /><span>Who is the audience?</span></label></li>
+          <li><label><span class="cl-num">03</span><input type="checkbox" /><span>What sources should you treat as authoritative?</span></label></li>
+          <li><label><span class="cl-num">04</span><input type="checkbox" /><span>What should it do when information is missing?</span></label></li>
+          <li><label><span class="cl-num">05</span><input type="checkbox" /><span>Is there any conflicting or outdated material sitting in there right now?</span></label></li>
+        </ul>
+        <div class="checklist-note">Nothing here is saved — this is meant to be answered live, against whatever Project you have open.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="iterate-section">
+    <div class="section-label">Same model, any tool</div>
+    <div class="iterate-note"><strong>Whichever tool you're using — Claude, ChatGPT, or whatever comes next — check its current settings and docs before assuming a feature does or doesn't exist.</strong> Feature parity between AI tools shifts constantly. Any comparison you read (including ones in past sessions) is a snapshot of that day, not a spec you can rely on going forward.</div>
+  </div>
+
+  <div class="formula-section">
+    <div class="section-label">The real takeaway</div>
+    <div class="formula-block">
+      <div class="formula-row">
+        <div class="formula-chip">Instructions</div>
+        <div class="formula-plus">+</div>
+        <div class="formula-chip">Context</div>
+        <div class="formula-plus">+</div>
+        <div class="formula-chip">Threads</div>
+      </div>
+      <div class="formula-caption">This model transfers, whatever tool you're handed.</div>
+    </div>
+  </div>
+
+  <div class="reflection-section">
+    <div class="section-label">Reflect</div>
+    <div class="reflection-card">
+      <div class="reflection-nudge">Think about any AI setup you rely on regularly — a saved prompt, a custom GPT, a Project, a template. When's the last time you checked whether it still reflects how you actually work?</div>
+      <textarea class="reflection-area" id="reflectArea" placeholder="Write here — your notes stay in this tab..." oninput="saveReflection()"></textarea>
+      <p class="reflect-note">Nothing is saved anywhere except this browser tab.</p>
+    </div>
+  </div>
+
+  <div class="hero-closer">
+    <div class="hero-closer-eyebrow">If you remember nothing else from this video</div>
+    <div class="hero-closer-text">Gut-check it <em>monthly.</em></div>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  Blueprint AI Workshops &nbsp;&middot;&nbsp; <span>Using Projects</span> &nbsp;&middot;&nbsp; Video 3 of 4
+</footer>
+
+<script>
+  function saveReflection() { try { localStorage.setItem('bp-proj-p3-reflect', document.getElementById('reflectArea').value); } catch(e) {} }
+  (function() { try { var s = localStorage.getItem('bp-proj-p3-reflect'); if (s) document.getElementById('reflectArea').value = s; } catch(e) {} })();
+</script>
+</body>
+</html>

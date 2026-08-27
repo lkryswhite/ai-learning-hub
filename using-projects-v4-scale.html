@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Using Projects · Video 4 · The Scale-Up</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream:        #F5EFE0;
+      --cream-dark:   #EDE4CE;
+      --navy:         #1E2B4A;
+      --navy-mid:     #2D3F6B;
+      --lavender:     #9B8EC4;
+      --lavender-lt:  #C8C0E2;
+      --lavender-bg:  #EAE6F5;
+      --teal:         #7BBFB0;
+      --teal-lt:      #A8D5CC;
+      --teal-bg:      #E2F2EF;
+      --peach:        #E8A882;
+      --peach-lt:     #F2C9AE;
+      --peach-bg:     #FAF0E8;
+      --gold:         #D4A843;
+      --gold-lt:      #E8C87A;
+      --gold-bg:      #FBF3DC;
+      --text:         #1E2B4A;
+      --text-mid:     #4A5568;
+      --text-light:   #8896A8;
+      --border:       #D8CEBC;
+      --white:        #FFFFFF;
+      --shadow-sm:    0 1px 4px rgba(30,43,74,0.08);
+      --shadow-md:    0 4px 20px rgba(30,43,74,0.12);
+      --shadow-lg:    0 8px 40px rgba(30,43,74,0.18);
+      --radius:       12px;
+      --radius-sm:    8px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'DM Sans', system-ui, sans-serif; background: var(--cream); color: var(--text); line-height: 1.6; }
+    button { cursor: pointer; font-family: inherit; border: none; }
+
+    .site-header { background: var(--navy); padding: 48px 40px 44px; position: relative; overflow: hidden; }
+    .site-header::before { content: ''; position: absolute; top: -60px; right: -60px; width: 280px; height: 280px; border-radius: 50%; background: var(--teal); opacity: 0.16; }
+    .site-header::after { content: ''; position: absolute; bottom: -30px; right: 160px; width: 120px; height: 120px; border-radius: 50%; background: var(--gold); opacity: 0.2; }
+    .header-inner { max-width: 960px; margin: 0 auto; position: relative; }
+    .back-link { display:inline-flex; align-items:center; gap:5px; font-size:11px; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; color:rgba(255,255,255,0.4); text-decoration:none; margin-bottom:18px; transition:color 0.15s; }
+    .back-link:hover { color:rgba(255,255,255,0.85); }
+    .series-tag { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--teal-lt); margin-bottom: 16px; font-weight: 600; }
+    .site-title { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(38px, 5.5vw, 60px); font-weight: 900; color: var(--white); line-height: 1.05; margin-bottom: 10px; letter-spacing: -0.02em; }
+    .site-title span { color: var(--gold-lt); }
+    .site-subtitle { font-size: 15px; color: rgba(255,255,255,0.4); font-style: italic; }
+
+    .intro-strip { background: var(--teal-bg); border-bottom: 2px solid var(--teal-lt); padding: 16px 40px; }
+    .intro-strip p { max-width: 960px; margin: 0 auto; font-size: 14px; color: var(--text-mid); }
+
+    main { max-width: 960px; margin: 0 auto; padding: 56px 24px 80px; }
+
+    .section-label { font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--text-light); margin-bottom: 8px; font-weight: 600; display: flex; align-items: center; gap: 10px; }
+    .section-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+    .section-sub { font-size: 13px; color: var(--text-light); font-style: italic; margin-bottom: 22px; }
+
+    /* MOVES MAP */
+    .moves-section { margin-bottom: 56px; }
+    .moves-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .move-pill { background: var(--white); border: 1px solid var(--border); border-radius: 20px; padding: 8px 16px; font-size: 13px; color: var(--text-mid); display: flex; align-items: center; gap: 8px; box-shadow: var(--shadow-sm); }
+    .move-pill-num { width: 20px; height: 20px; border-radius: 50%; background: var(--teal); color: var(--white); font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .move-pill strong { color: var(--text); font-weight: 600; }
+
+    /* LEVERAGE CARD — project brief */
+    .leverage-section { margin-bottom: 60px; }
+    .leverage-card { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow-md); overflow: hidden; }
+    .leverage-header { background: var(--navy); padding: 22px 26px; position: relative; overflow: hidden; }
+    .leverage-header::after { content: ''; position: absolute; top: -20px; right: -20px; width: 100px; height: 100px; border-radius: 50%; background: var(--gold); opacity: 0.18; }
+    .leverage-eyebrow { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold-lt); font-weight: 600; margin-bottom: 8px; position: relative; }
+    .leverage-headline { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(18px, 2.3vw, 23px); color: var(--white); font-weight: 700; line-height: 1.3; position: relative; }
+    .leverage-body { padding: 26px; }
+    .leverage-intro { font-size: 13.5px; color: var(--text-mid); line-height: 1.6; margin-bottom: 20px; }
+    .leverage-fields { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+    @media (max-width: 700px) { .leverage-fields { grid-template-columns: repeat(2, 1fr); } }
+    .leverage-field { background: var(--teal-bg); border: 1px solid var(--teal-lt); border-radius: var(--radius-sm); padding: 12px 10px; text-align: center; font-size: 12.5px; font-weight: 600; color: var(--text); }
+    .leverage-note { margin-top: 18px; font-size: 12.5px; color: var(--text-light); font-style: italic; }
+
+    /* STARTER PROMPT LIBRARY — card grid */
+    .library-section { margin-bottom: 60px; }
+    .cards-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    @media (max-width: 780px) { .cards-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 520px) { .cards-grid { grid-template-columns: 1fr; } }
+    .level-card { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow-sm); overflow: hidden; display: flex; flex-direction: column; transition: box-shadow 0.2s, transform 0.2s; }
+    .level-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+    .card-header { background: var(--navy); padding: 18px 18px 14px; position: relative; overflow: hidden; }
+    .card-header::after { content: ''; position: absolute; top: -20px; right: -20px; width: 80px; height: 80px; border-radius: 50%; background: var(--teal); opacity: 0.2; }
+    .level-badge { display: inline-flex; align-items: center; gap: 7px; margin-bottom: 10px; position: relative; }
+    .level-num { width: 22px; height: 22px; border-radius: 50%; background: var(--teal); color: var(--white); font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+    .level-tag { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--teal-lt); font-weight: 600; }
+    .card-title { font-family: 'Playfair Display', Georgia, serif; font-size: 16px; color: var(--white); font-weight: 700; line-height: 1.25; position: relative; }
+    .card-body { padding: 16px 18px; flex: 1; display: flex; flex-direction: column; }
+    .card-desc { font-size: 13px; color: var(--text-mid); line-height: 1.5; margin-bottom: 16px; flex: 1; }
+    .card-when { font-size: 12px; color: var(--text-light); background: var(--cream); border-radius: var(--radius-sm); padding: 8px 10px; margin-bottom: 14px; border-left: 3px solid var(--teal); line-height: 1.45; }
+    .steal-btn { background: var(--teal); color: var(--white); border: none; padding: 10px 16px; border-radius: var(--radius-sm); font-size: 13px; font-weight: 600; width: 100%; display: flex; align-items: center; justify-content: center; gap: 7px; transition: background 0.18s; }
+    .steal-btn:hover { background: var(--navy-mid); }
+
+    /* SOURCE DISCIPLINE CHIPS */
+    .discipline-section { margin-bottom: 60px; }
+    .chips-col { display: flex; flex-direction: column; gap: 10px; }
+    .chip-quote { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; box-shadow: var(--shadow-sm); }
+    .chip-quote-text { font-family: 'Courier New', monospace; font-size: 13.5px; color: var(--text); }
+    .chip-copy-btn { background: var(--cream); border: 1px solid var(--border); color: var(--text-mid); font-size: 11px; font-weight: 600; padding: 6px 12px; border-radius: 16px; flex-shrink: 0; transition: all 0.15s; }
+    .chip-copy-btn:hover { border-color: var(--teal); color: var(--teal); }
+    .chip-copy-btn.copied { background: var(--teal-bg); border-color: var(--teal); color: #1A5C52; }
+
+    /* HUB & SPOKE */
+    .hub-section { margin-bottom: 60px; }
+    .hub-diagram {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-areas: ". research ." "drafting brief critique" ". review .";
+      gap: 12px; max-width: 620px; margin: 0 auto;
+    }
+    @media (max-width: 560px) { .hub-diagram { grid-template-columns: 1fr; grid-template-areas: "research" "drafting" "brief" "critique" "review"; max-width: 320px; } }
+    .hub-node { border-radius: var(--radius-sm); padding: 14px 12px; text-align: center; font-size: 13px; font-weight: 600; box-shadow: var(--shadow-sm); }
+    .hub-node.brief { grid-area: brief; background: var(--navy); color: var(--white); font-family: 'Playfair Display', Georgia, serif; font-size: 15px; padding: 20px 12px; }
+    .hub-node.research { grid-area: research; background: var(--teal-bg); border: 1px solid var(--teal-lt); color: var(--text); }
+    .hub-node.drafting { grid-area: drafting; background: var(--lavender-bg); border: 1px solid var(--lavender-lt); color: var(--text); }
+    .hub-node.critique { grid-area: critique; background: var(--peach-bg); border: 1px solid var(--peach-lt); color: var(--text); }
+    .hub-node.review { grid-area: review; background: var(--gold-bg); border: 1px solid var(--gold-lt); color: var(--text); }
+    .hub-caption { text-align: center; font-size: 13px; color: var(--text-mid); font-style: italic; margin-top: 22px; max-width: 560px; margin-left: auto; margin-right: auto; line-height: 1.55; }
+
+    /* CONTEXT HYGIENE CHECKLIST */
+    .hygiene-section { margin-bottom: 60px; }
+    .checklist-card { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px 26px; box-shadow: var(--shadow-sm); }
+    .checklist { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    .checklist li { display: flex; align-items: flex-start; gap: 12px; }
+    .checklist label { display: flex; align-items: flex-start; gap: 12px; cursor: pointer; font-size: 14px; color: var(--text); line-height: 1.5; width: 100%; }
+    .checklist input[type="checkbox"] {
+      appearance: none; -webkit-appearance: none;
+      width: 18px; height: 18px; border: 2px solid var(--border); border-radius: 5px;
+      flex-shrink: 0; margin-top: 1px; cursor: pointer; position: relative;
+      background: var(--white); transition: border-color 0.15s, background 0.15s;
+    }
+    .checklist input[type="checkbox"]:checked { background: var(--teal); border-color: var(--teal); }
+    .checklist input[type="checkbox"]:checked::after {
+      content: ''; position: absolute; left: 4px; top: 2px;
+      width: 7px; height: 4px;
+      border-left: 2px solid var(--white); border-bottom: 2px solid var(--white);
+      transform: rotate(-45deg);
+    }
+    .checklist label:has(input:checked) span { text-decoration: line-through; color: var(--text-light); }
+
+    /* SHARE GRID */
+    .share-section { margin-bottom: 60px; }
+    .share-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    @media (max-width: 700px) { .share-grid { grid-template-columns: 1fr; } }
+    .share-card { border-radius: var(--radius); padding: 18px; }
+    .share-card:nth-child(1) { background: var(--teal-bg); }
+    .share-card:nth-child(2) { background: var(--lavender-bg); }
+    .share-card:nth-child(3) { background: var(--peach-bg); }
+    .share-label { font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 700; margin-bottom: 8px; }
+    .share-card:nth-child(1) .share-label { color: var(--teal); }
+    .share-card:nth-child(2) .share-label { color: var(--lavender); }
+    .share-card:nth-child(3) .share-label { color: var(--peach); }
+    .share-desc { font-size: 13px; color: var(--text-mid); line-height: 1.5; }
+
+    /* REFLECTION */
+    .reflection-section { margin-bottom: 60px; }
+    .reflection-card { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px; box-shadow: var(--shadow-sm); }
+    .reflection-nudge { font-size: 15px; color: var(--text-mid); font-style: italic; line-height: 1.65; margin-bottom: 16px; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
+    .reflection-area { width: 100%; min-height: 96px; border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 12px 14px; font-family: 'DM Sans', sans-serif; font-size: 14px; color: var(--text); background: var(--cream); resize: vertical; line-height: 1.55; outline: none; transition: border-color 0.2s; }
+    .reflection-area:focus { border-color: var(--teal); }
+    .reflection-area::placeholder { color: var(--text-light); font-style: italic; }
+    .reflect-note { font-size: 11.5px; color: var(--text-light); margin-top: 8px; font-style: italic; }
+
+    /* HERO CLOSER */
+    .hero-closer { background: var(--navy); border-radius: var(--radius); padding: 52px 44px; text-align: center; position: relative; overflow: hidden; }
+    .hero-closer::before { content: ''; position: absolute; bottom: -60px; left: -60px; width: 260px; height: 260px; border-radius: 50%; background: var(--teal); opacity: 0.15; }
+    .hero-closer::after { content: ''; position: absolute; top: -30px; right: -30px; width: 160px; height: 160px; border-radius: 50%; background: var(--gold); opacity: 0.16; }
+    .hero-closer-eyebrow { font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-bottom: 14px; font-weight: 600; position: relative; }
+    .hero-closer-text { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(26px, 4.2vw, 40px); color: var(--white); line-height: 1.25; font-weight: 900; position: relative; }
+    .hero-closer-text em { color: var(--gold-lt); font-style: italic; }
+
+    /* SERIES RECAP */
+    .series-recap { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 18px; margin-top: 24px; }
+    .recap-item { font-size: 12.5px; color: var(--text-light); display: flex; align-items: center; gap: 6px; }
+    .recap-item::before { content: '✓'; color: var(--teal); font-weight: 700; }
+
+    /* FOOTER */
+    .site-footer { background: var(--navy); color: rgba(255,255,255,0.35); padding: 28px 40px; font-size: 12px; letter-spacing: 0.04em; text-align: center; }
+    .site-footer span { color: var(--teal-lt); }
+
+    /* MODAL */
+    .modal-overlay { position: fixed; inset: 0; background: rgba(30,43,74,0.72); z-index: 100; display: flex; align-items: center; justify-content: center; padding: 20px; opacity: 0; pointer-events: none; transition: opacity 0.22s; }
+    .modal-overlay.open { opacity: 1; pointer-events: all; }
+    .modal-panel { background: var(--white); border-radius: var(--radius); box-shadow: var(--shadow-lg); width: 100%; max-width: 620px; max-height: 88vh; overflow-y: auto; transform: translateY(16px) scale(0.98); transition: transform 0.22s; }
+    .modal-overlay.open .modal-panel { transform: translateY(0) scale(1); }
+    .modal-header { background: var(--navy); padding: 22px 24px 18px; position: sticky; top: 0; z-index: 10; display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+    .modal-header-text { flex: 1; }
+    .modal-eyebrow { font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--teal-lt); margin-bottom: 6px; font-weight: 600; }
+    .modal-title { font-family: 'Playfair Display', Georgia, serif; font-size: 19px; color: var(--white); font-weight: 700; }
+    .modal-close { background: rgba(255,255,255,0.12); border: none; color: rgba(255,255,255,0.7); width: 30px; height: 30px; border-radius: 50%; font-size: 17px; line-height: 1; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; transition: background 0.15s, color 0.15s; }
+    .modal-close:hover { background: rgba(255,255,255,0.22); color: var(--white); }
+    .modal-body { padding: 24px; }
+    .modal-context { font-size: 13.5px; color: var(--text-mid); margin-bottom: 18px; line-height: 1.6; }
+    .prompt-wrap { background: var(--cream); border: 1px solid var(--border); border-radius: var(--radius-sm); overflow: hidden; margin-bottom: 14px; }
+    .prompt-header { background: var(--navy); padding: 10px 16px; }
+    .prompt-label { font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.45); font-weight: 600; }
+    .prompt-body { padding: 16px; }
+    .prompt-text { font-family: 'Courier New', monospace; font-size: 13px; line-height: 1.7; color: var(--text); white-space: pre-wrap; word-break: break-word; }
+    .copy-btn { background: var(--teal); color: var(--white); border: none; padding: 9px 16px; border-radius: var(--radius-sm); font-size: 12px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; transition: background 0.18s; margin-top: 12px; }
+    .copy-btn:hover { background: var(--navy-mid); }
+    .copy-btn.copied { background: #4A9C8C; }
+    .modal-use { background: var(--gold-bg); border: 1px solid var(--gold-lt); border-left: 3px solid var(--gold); border-radius: var(--radius-sm); padding: 12px 14px; font-size: 13px; color: var(--text-mid); line-height: 1.55; }
+    .modal-use strong { color: var(--text); }
+    .modal-panel::-webkit-scrollbar { width: 6px; }
+    .modal-panel::-webkit-scrollbar-track { background: transparent; }
+    .modal-panel::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="index.html" class="back-link">← Workshop Hub</a>
+    <div class="series-tag">Blueprint AI Workshop · Using Projects · Video 4 of 4</div>
+    <h1 class="site-title">The <span>Scale-Up.</span></h1>
+    <p class="site-subtitle">Project Brief · Starter Prompt Library · Hygiene &amp; Sharing</p>
+  </div>
+</header>
+
+<div class="intro-strip">
+  <p>Use this after watching Part 4 — the final video in the series. Six moves that keep a Project useful as it grows, plus the prompt library to run it like a repeatable process.</p>
+</div>
+
+<main>
+
+  <div class="moves-section">
+    <div class="section-label">Six moves</div>
+    <div class="moves-row">
+      <div class="move-pill"><span class="move-pill-num">1</span><strong>Project Brief</strong></div>
+      <div class="move-pill"><span class="move-pill-num">2</span><strong>Starter Prompts</strong></div>
+      <div class="move-pill"><span class="move-pill-num">3</span><strong>Source Discipline</strong></div>
+      <div class="move-pill"><span class="move-pill-num">4</span><strong>Hub &amp; Spoke</strong></div>
+      <div class="move-pill"><span class="move-pill-num">5</span><strong>Context Hygiene</strong></div>
+      <div class="move-pill"><span class="move-pill-num">6</span><strong>Share Deliberately</strong></div>
+    </div>
+  </div>
+
+  <div class="leverage-section">
+    <div class="section-label">Highest-leverage move</div>
+    <div class="leverage-card">
+      <div class="leverage-header">
+        <div class="leverage-eyebrow">Build this first</div>
+        <div class="leverage-headline">The Project Brief — a living doc so context stops scattering across chats.</div>
+      </div>
+      <div class="leverage-body">
+        <p class="leverage-intro">Provide it as context in the Project's knowledge, and update it often — it's the one document that keeps every thread pointed at the same reality.</p>
+        <div class="leverage-fields">
+          <div class="leverage-field">Goal</div>
+          <div class="leverage-field">Current phase</div>
+          <div class="leverage-field">Approved sources</div>
+          <div class="leverage-field">Key decisions</div>
+          <div class="leverage-field">Open questions</div>
+        </div>
+        <p class="leverage-note">If you only do one thing from this video, do this.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="library-section">
+    <div class="section-label">The starter prompt library</div>
+    <div class="section-sub">A saved menu, not a folder you re-figure-out each time. Keep it open while you work.</div>
+    <div class="cards-grid">
+
+      <div class="level-card">
+        <div class="card-header">
+          <div class="level-badge"><span class="level-num">1</span><span class="level-tag">Switching threads</span></div>
+          <div class="card-title">Handoff</div>
+        </div>
+        <div class="card-body">
+          <p class="card-desc">Summarizes where a Project stands so the next thread — or the next person — doesn't start from zero.</p>
+          <div class="card-when"><strong>Use when:</strong> moving between chats, or handing the Project to someone else.</div>
+          <button class="steal-btn" onclick="openModal('modal1')">Steal the prompt</button>
+        </div>
+      </div>
+
+      <div class="level-card">
+        <div class="card-header">
+          <div class="level-badge"><span class="level-num">2</span><span class="level-tag">Before you answer</span></div>
+          <div class="card-title">Research</div>
+        </div>
+        <div class="card-body">
+          <p class="card-desc">Separates what the files can already answer from what needs outside verification.</p>
+          <div class="card-when"><strong>Use when:</strong> anything where staleness or accuracy matters. Blocks the "confidently wrong" failure mode.</div>
+          <button class="steal-btn" onclick="openModal('modal2')">Steal the prompt</button>
+        </div>
+      </div>
+
+      <div class="level-card">
+        <div class="card-header">
+          <div class="level-badge"><span class="level-num">3</span><span class="level-tag">First draft</span></div>
+          <div class="card-title">Draft</div>
+        </div>
+        <div class="card-body">
+          <p class="card-desc">Matches your established voice and asks for what's missing instead of inventing a placeholder.</p>
+          <div class="card-when"><strong>Use when:</strong> any recurring content type where you've set the voice once and don't want to re-explain it.</div>
+          <button class="steal-btn" onclick="openModal('modal3')">Steal the prompt</button>
+        </div>
+      </div>
+
+      <div class="level-card">
+        <div class="card-header">
+          <div class="level-badge"><span class="level-num">4</span><span class="level-tag">Before it ships</span></div>
+          <div class="card-title">Review</div>
+        </div>
+        <div class="card-body">
+          <p class="card-desc">Problems first, then what's working — plus a clear adopt / modify / reject call, no hedging.</p>
+          <div class="card-when"><strong>Use when:</strong> pressure-testing anything before it ships. A real second opinion, not a mirror.</div>
+          <button class="steal-btn" onclick="openModal('modal4')">Steal the prompt</button>
+        </div>
+      </div>
+
+      <div class="level-card">
+        <div class="card-header">
+          <div class="level-badge"><span class="level-num">5</span><span class="level-tag">Living documents</span></div>
+          <div class="card-title">Update</div>
+        </div>
+        <div class="card-body">
+          <p class="card-desc">The smallest edit that does the job, with changes shown — not a silent full rewrite.</p>
+          <div class="card-when"><strong>Use when:</strong> documents that get touched repeatedly, where silent rewrites cost you review time.</div>
+          <button class="steal-btn" onclick="openModal('modal5')">Steal the prompt</button>
+        </div>
+      </div>
+
+      <div class="level-card">
+        <div class="card-header">
+          <div class="level-badge"><span class="level-num">6</span><span class="level-tag">Universal</span></div>
+          <div class="card-title">Accuracy</div>
+        </div>
+        <div class="card-body">
+          <p class="card-desc">The baseline every Project should carry, on top of the task-specific prompts above.</p>
+          <div class="card-when"><strong>Use when:</strong> always. Layer this on top of every other prompt in this Project.</div>
+          <button class="steal-btn" onclick="openModal('modal6')">Steal the prompt</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="discipline-section">
+    <div class="section-label">Source discipline</div>
+    <div class="section-sub">Make it show its work. Add any of these to a prompt or to standing instructions.</div>
+    <div class="chips-col">
+      <div class="chip-quote"><span class="chip-quote-text">"Use only files in this Project."</span><button class="chip-copy-btn" onclick="copyChip(this, 'Use only files in this Project.')">Copy</button></div>
+      <div class="chip-quote"><span class="chip-quote-text">"Name the file behind each claim."</span><button class="chip-copy-btn" onclick="copyChip(this, 'Name the file behind each claim.')">Copy</button></div>
+      <div class="chip-quote"><span class="chip-quote-text">"Tell me when the sources don't answer this."</span><button class="chip-copy-btn" onclick="copyChip(this, 'Tell me when the sources don\'t answer this.')">Copy</button></div>
+    </div>
+  </div>
+
+  <div class="hub-section">
+    <div class="section-label">Hub &amp; spoke</div>
+    <div class="section-sub">Organize around workstreams, not one sprawling thread.</div>
+    <div class="hub-diagram">
+      <div class="hub-node research">Research</div>
+      <div class="hub-node drafting">Drafting</div>
+      <div class="hub-node brief">Project<br>Brief</div>
+      <div class="hub-node critique">Critique</div>
+      <div class="hub-node review">Review</div>
+    </div>
+    <p class="hub-caption">A short handoff prompt when you move between chats keeps decisions from getting stranded in a dead thread — that's the Handoff card above, not a new tool to learn.</p>
+  </div>
+
+  <div class="hygiene-section">
+    <div class="section-label">Context hygiene</div>
+    <div class="section-sub">The desk gets messy too.</div>
+    <div class="checklist-card">
+      <ul class="checklist">
+        <li><label><input type="checkbox" /><span>Remove obsolete material</span></label></li>
+        <li><label><input type="checkbox" /><span>Date your files</span></label></li>
+        <li><label><input type="checkbox" /><span>Keep one labeled source of truth</span></label></li>
+        <li><label><input type="checkbox" /><span>Split Projects that have drifted into more than one job</span></label></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="share-section">
+    <div class="section-label">Check before you hit share</div>
+    <div class="share-grid">
+      <div class="share-card">
+        <div class="share-label">Access</div>
+        <div class="share-desc">Who can view — and who can edit?</div>
+      </div>
+      <div class="share-card">
+        <div class="share-label">Visibility</div>
+        <div class="share-desc">What becomes visible to them once they're in?</div>
+      </div>
+      <div class="share-card">
+        <div class="share-label">Confidential</div>
+        <div class="share-desc">Does it hold anything sensitive?</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="reflection-section">
+    <div class="section-label">Reflect</div>
+    <div class="reflection-card">
+      <div class="reflection-nudge">Name one task you keep re-explaining from scratch to AI. What would go in a one-paragraph brief for it?</div>
+      <textarea class="reflection-area" id="reflectArea" placeholder="Write here — your notes stay in this tab..." oninput="saveReflection()"></textarea>
+      <p class="reflect-note">Nothing is saved anywhere except this browser tab.</p>
+    </div>
+  </div>
+
+  <div class="hero-closer">
+    <div class="hero-closer-eyebrow">If you remember nothing else from this video</div>
+    <div class="hero-closer-text">Name one task you keep re-explaining.<br><em>Build it this week.</em></div>
+    <div class="series-recap">
+      <span class="recap-item">The Desk</span>
+      <span class="recap-item">The Build</span>
+      <span class="recap-item">The Tune-Up</span>
+      <span class="recap-item">The Scale-Up</span>
+    </div>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  Blueprint AI Workshops &nbsp;&middot;&nbsp; <span>Using Projects</span> &nbsp;&middot;&nbsp; Video 4 of 4 — End of series
+</footer>
+
+
+<!-- MODALS -->
+<div class="modal-overlay" id="modal1" onclick="handleOverlayClick(event, 'modal1')">
+  <div class="modal-panel">
+    <div class="modal-header">
+      <div class="modal-header-text"><div class="modal-eyebrow">Starter Prompt · 1 of 6</div><div class="modal-title">Handoff</div></div>
+      <button class="modal-close" onclick="closeModal('modal1')">&#x2715;</button>
+    </div>
+    <div class="modal-body">
+      <p class="modal-context">Run this before you switch chats or hand the Project to someone else — it forces a clean separation between what's confirmed and what's still just an idea.</p>
+      <div class="prompt-wrap">
+        <div class="prompt-header"><span class="prompt-label">Paste this</span></div>
+        <div class="prompt-body">
+          <pre class="prompt-text" id="prompt1">Create a handoff summary for the next person or chat working on this Project. Organize it into: Confirmed facts, Decisions made, Assumptions, Unresolved questions, Relevant source files, Requirements for the next task, Recommended updates to the Project Brief or Decision Log. Do not treat brainstormed ideas as confirmed decisions.</pre>
+          <button class="copy-btn" id="cb1" onclick="copyPrompt('prompt1','cb1')">Copy prompt</button>
+        </div>
+      </div>
+      <div class="modal-use"><strong>Use when:</strong> moving between chats, or handing this Project to someone else — keeps decisions from getting stranded in a dead thread.</div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal2" onclick="handleOverlayClick(event, 'modal2')">
+  <div class="modal-panel">
+    <div class="modal-header">
+      <div class="modal-header-text"><div class="modal-eyebrow">Starter Prompt · 2 of 6</div><div class="modal-title">Research</div></div>
+      <button class="modal-close" onclick="closeModal('modal2')">&#x2715;</button>
+    </div>
+    <div class="modal-body">
+      <p class="modal-context">The point is separating known from unknown before it answers — not letting it quietly fill a gap with training data and present it as current.</p>
+      <div class="prompt-wrap">
+        <div class="prompt-header"><span class="prompt-label">Paste this</span></div>
+        <div class="prompt-body">
+          <pre class="prompt-text" id="prompt2">When I ask you to research something, first tell me what you can answer from the files already in this project, then what you'd need outside sources for. If you don't have web access in the conversation, say so explicitly and tell me what to go verify. Don't quietly fill the gap with your training data and present it as current.</pre>
+          <button class="copy-btn" id="cb2" onclick="copyPrompt('prompt2','cb2')">Copy prompt</button>
+        </div>
+      </div>
+      <div class="modal-use"><strong>Use when:</strong> anything where staleness or accuracy matters. Blocks the "confidently wrong" failure mode.</div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal3" onclick="handleOverlayClick(event, 'modal3')">
+  <div class="modal-panel">
+    <div class="modal-header">
+      <div class="modal-header-text"><div class="modal-eyebrow">Starter Prompt · 3 of 6</div><div class="modal-title">Draft</div></div>
+      <button class="modal-close" onclick="closeModal('modal3')">&#x2715;</button>
+    </div>
+    <div class="modal-body">
+      <p class="modal-context">The uncertainty callout up front is what keeps this honest — it surfaces the missing piece instead of quietly inventing one.</p>
+      <div class="prompt-wrap">
+        <div class="prompt-header"><span class="prompt-label">Paste this</span></div>
+        <div class="prompt-body">
+          <pre class="prompt-text" id="prompt3">When I ask you to draft something, match the tone, structure, and formatting conventions already established in this project's files. If you're missing a concrete example, story, or number you'd need to write this well, ask for it. Don't invent a placeholder and hope I don't notice. Tell me one thing you're uncertain about before you start.</pre>
+          <button class="copy-btn" id="cb3" onclick="copyPrompt('prompt3','cb3')">Copy prompt</button>
+        </div>
+      </div>
+      <div class="modal-use"><strong>Use when:</strong> any recurring content type where you've set the voice once and don't want to re-explain it.</div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal4" onclick="handleOverlayClick(event, 'modal4')">
+  <div class="modal-panel">
+    <div class="modal-header">
+      <div class="modal-header-text"><div class="modal-eyebrow">Starter Prompt · 4 of 6</div><div class="modal-title">Review</div></div>
+      <button class="modal-close" onclick="closeModal('modal4')">&#x2715;</button>
+    </div>
+    <div class="modal-body">
+      <p class="modal-context">Problems first, then what's working, then a clear adopt / modify / reject verdict — no hedging with "it depends."</p>
+      <div class="prompt-wrap">
+        <div class="prompt-header"><span class="prompt-label">Paste this</span></div>
+        <div class="prompt-body">
+          <pre class="prompt-text" id="prompt4">When I ask you to review something, don't default to praise. Tell me what's actually wrong or weak first, then what's working. Flag anything that contradicts the standards or examples already in this project. If you'd adopt it as-is, modify it, or reject it, say which. Don't hedge with "it depends."</pre>
+          <button class="copy-btn" id="cb4" onclick="copyPrompt('prompt4','cb4')">Copy prompt</button>
+        </div>
+      </div>
+      <div class="modal-use"><strong>Use when:</strong> feedback loops — pressure-testing anything before it ships. A real second opinion, not a mirror.</div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal5" onclick="handleOverlayClick(event, 'modal5')">
+  <div class="modal-panel">
+    <div class="modal-header">
+      <div class="modal-header-text"><div class="modal-eyebrow">Starter Prompt · 5 of 6</div><div class="modal-title">Update</div></div>
+      <button class="modal-close" onclick="closeModal('modal5')">&#x2715;</button>
+    </div>
+    <div class="modal-body">
+      <p class="modal-context">Smallest edit, changes shown — not a silent full rewrite that costs you a re-read of the whole document.</p>
+      <div class="prompt-wrap">
+        <div class="prompt-header"><span class="prompt-label">Paste this</span></div>
+        <div class="prompt-body">
+          <pre class="prompt-text" id="prompt5">When I ask you to update something, make the smallest edit that accomplishes the ask. Don't regenerate the whole document. Show me what changed — bracket it, bold it, or list it separately — rather than handing back a clean rewrite.</pre>
+          <button class="copy-btn" id="cb5" onclick="copyPrompt('prompt5','cb5')">Copy prompt</button>
+        </div>
+      </div>
+      <div class="modal-use"><strong>Use when:</strong> living documents that get touched repeatedly, where silent rewrites cost you review time.</div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal6" onclick="handleOverlayClick(event, 'modal6')">
+  <div class="modal-panel">
+    <div class="modal-header">
+      <div class="modal-header-text"><div class="modal-eyebrow">Starter Prompt · 6 of 6</div><div class="modal-title">Accuracy</div></div>
+      <button class="modal-close" onclick="closeModal('modal6')">&#x2715;</button>
+    </div>
+    <div class="modal-body">
+      <p class="modal-context">This is the baseline every Project should carry, on top of the task-specific prompts above.</p>
+      <div class="prompt-wrap">
+        <div class="prompt-header"><span class="prompt-label">Paste this</span></div>
+        <div class="prompt-body">
+          <pre class="prompt-text" id="prompt6">Never state a fact, number, quote, or detail as true unless it's either in this project's files or something I told you directly in this conversation. If you're inferring or estimating, say so in the same sentence. If you don't know, say "I don't have that." Don't round up to something plausible.</pre>
+          <button class="copy-btn" id="cb6" onclick="copyPrompt('prompt6','cb6')">Copy prompt</button>
+        </div>
+      </div>
+      <div class="modal-use"><strong>Use when:</strong> universal — layer this on top of every other prompt in this Project.</div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function openModal(id) { document.getElementById(id).classList.add('open'); document.body.style.overflow = 'hidden'; }
+  function closeModal(id) { document.getElementById(id).classList.remove('open'); document.body.style.overflow = ''; }
+  function handleOverlayClick(e, id) { if (e.target === document.getElementById(id)) closeModal(id); }
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') { ['modal1','modal2','modal3','modal4','modal5','modal6'].forEach(function(id) { closeModal(id); }); }
+  });
+
+  function copyPrompt(preId, btnId) {
+    var text = document.getElementById(preId).textContent;
+    navigator.clipboard.writeText(text).then(function() {
+      var btn = document.getElementById(btnId), orig = btn.innerHTML;
+      btn.innerHTML = '✓ Copied!';
+      btn.classList.add('copied');
+      setTimeout(function() { btn.innerHTML = orig; btn.classList.remove('copied'); }, 2000);
+    }).catch(function() {
+      var ta = document.createElement('textarea'); ta.value = text; ta.style.cssText = 'position:fixed;opacity:0';
+      document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
+    });
+  }
+
+  function copyChip(btn, text) {
+    navigator.clipboard.writeText(text).then(function() {
+      var orig = btn.textContent;
+      btn.textContent = 'Copied!';
+      btn.classList.add('copied');
+      setTimeout(function() { btn.textContent = orig; btn.classList.remove('copied'); }, 2000);
+    }).catch(function() {
+      var ta = document.createElement('textarea'); ta.value = text; ta.style.cssText = 'position:fixed;opacity:0';
+      document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
+    });
+  }
+
+  function saveReflection() { try { localStorage.setItem('bp-proj-p4-reflect', document.getElementById('reflectArea').value); } catch(e) {} }
+  (function() { try { var s = localStorage.getItem('bp-proj-p4-reflect'); if (s) document.getElementById('reflectArea').value = s; } catch(e) {} })();
+</script>
+</body>
+</html>
