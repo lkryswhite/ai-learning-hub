@@ -5,47 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AI for Task Management — Blueprint</title>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="shared.css">
 <style>
   /* ── TOKENS ── */
-  :root {
-    --cream:        #F5EFE0;
-    --cream-dark:   #EDE4CE;
-    --navy:         #1E2B4A;
-    --navy-mid:     #2D3F6B;
-    --lavender:     #9B8EC4;
-    --lavender-lt:  #C8C0E2;
-    --lavender-bg:  #EAE6F5;
-    --teal:         #7BBFB0;
-    --teal-lt:      #A8D5CC;
-    --teal-bg:      #E2F2EF;
-    --peach:        #E8A882;
-    --peach-lt:     #F2C9AE;
-    --peach-bg:     #FAF0E8;
-    --gold:         #D4A843;
-    --gold-lt:      #E8C87A;
-    --gold-bg:      #FBF3DC;
-    --text:         #1E2B4A;
-    --text-mid:     #4A5568;
-    --text-light:   #8896A8;
-    --border:       #D8CEBC;
-    --white:        #FFFFFF;
-    --shadow-sm:    0 1px 4px rgba(30,43,74,0.08);
-    --shadow-md:    0 4px 20px rgba(30,43,74,0.12);
-    --shadow-lg:    0 8px 40px rgba(30,43,74,0.18);
-    --radius:       12px;
-    --radius-sm:    8px;
-  }
 
   /* ── RESET ── */
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    font-family: 'DM Sans', system-ui, sans-serif;
-    background: var(--cream);
-    color: var(--text);
-    line-height: 1.6;
-    min-height: 100vh;
-  }
-  button { cursor: pointer; font-family: inherit; border: none; }
 
   /* ── HEADER ── */
   .site-header {
@@ -82,7 +46,6 @@
     color: var(--white); line-height: 1.05; margin-bottom: 10px;
     letter-spacing: -0.02em;
   }
-  .site-subtitle { font-size: 15px; color: rgba(255,255,255,0.4); font-style: italic; }
 
   /* ── INTRO STRIP ── */
   .intro-strip {

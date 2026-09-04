@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prompting for Diversity, Equity &amp; Inclusion — Blueprint</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<style>
+  :root { --accent: var(--lavender); --accent-lt: var(--lavender-lt); --accent-bg: var(--lavender-bg); }
+</style>
+</head>
+<body>
+
+<header class="guide-header">
+  <div class="guide-header-inner">
+    <a href="index.html" class="back-link">← Workshop Hub</a>
+    <div class="guide-tag">Blueprint AI Reference Guide</div>
+    <h1 class="guide-title">Prompting for Diversity, Equity &amp; Inclusion</h1>
+    <p class="guide-subtitle">How to prompt AI tools to produce outputs that reflect diverse perspectives and avoid stereotypes — for anyone using AI in their workflow</p>
+  </div>
+</header>
+
+<div class="guide-intro">
+  <p>This guide covers how to prompt AI tools so outputs reflect diverse perspectives, use inclusive language, and avoid stereotypes or one-dimensional portrayals. It includes a reusable prompt formula, copy-paste starter prompts, and a quick checklist for anyone using AI to draft personas, examples, communications, or training content.</p>
+</div>
+
+<main class="guide-main">
+
+  <section>
+    <div class="guide-callout">
+      <div class="guide-callout-label">Why This Matters</div>
+      <p>People often assume that if they don't ask for anything specific, an AI tool will produce a "neutral" output. It won't. It defaults to whatever is statistically most common in its training data, which usually means a single dominant perspective, a narrow set of examples, or language that unintentionally excludes people. Left uncorrected, this shows up in learner personas, training content, and internal communications that all read from the same default viewpoint. This means an extra revision pass at best, and shipping something exclusionary at worst. Fixing it isn't about hoping the model gets it right; it's about telling it explicitly what to include and what to watch for.</p>
+      <p>A good general guide for inclusive language can be found on the Rosh Review blog <a href="https://www.roshreview.com/blog/inclusive-language-for-medical-education-and-qbanks-an-evolving-guide/" style="color: var(--gold-lt);" target="_blank">here</a>. This can be used directly, as appropriate, as an example for AI of what good inclusive language looks like.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="guide-section-header">
+      <h2 class="guide-section-title">The Core Formula</h2>
+      <p class="guide-section-desc">Every strong DEI-aware prompt combines five components. You won't need all five every time, but the more you include, the better the output.</p>
+    </div>
+    <ul class="guide-list">
+      <li><strong>Task.</strong> What you're actually asking the model to do.</li>
+      <li><strong>Audience.</strong> Who the output is for — this shapes tone and framing.</li>
+      <li><strong>Representation requirement.</strong> Which dimensions of variation you want reflected (gender, culture, ability, age, geography, work context).</li>
+      <li><strong>Accessibility requirement.</strong> Plain language, short sentences, bullets — whatever makes the output usable by more people.</li>
+      <li><strong>Bias check.</strong> An instruction for the model to review its own output for stereotyping or exclusion before finalizing.</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="guide-section-header">
+      <h2 class="guide-section-title">Seven Techniques That Move the Needle</h2>
+      <p class="guide-section-desc">Each of these addresses a specific way prompts commonly fall short.</p>
+    </div>
+    <ul class="guide-list">
+      <li><strong>Ask for representation explicitly.</strong> Don't assume the model will vary identities, roles, or cultures on its own. Name the dimensions you want reflected instead of just asking for "diverse" examples.</li>
+      <li><strong>Require inclusive, neutral language.</strong> State it as a constraint up front rather than fixing it on a second pass.</li>
+      <li><strong>Add structure.</strong> Loose, open-ended prompts drift toward vague generalities and stereotypes. Asking for "3 examples, one per [dimension]" or "compare viewpoints from X and Y" forces specificity.</li>
+      <li><strong>Build in a self-check.</strong> Ask the model to audit its own output for stereotyping or exclusion before you see it. This catches issues you'd otherwise have to catch yourself.</li>
+      <li><strong>Specify accessibility needs.</strong> Plain language, short sentences, bullets, and clear headers widen who the output actually works for.</li>
+      <li><strong>Guard against tokenism.</strong> Diversifying a list isn't enough on its own. Ask the model to treat identity as one part of a fuller human context, not the entire point of the example.</li>
+      <li><strong>Leverage external validation.</strong> Enlisting a fresh set of eyes — whether a person or a different AI model — to review your draft without prior context often identifies blind spots that the original chat thread might overlook.</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="guide-section-header">
+      <h2 class="guide-section-title">Copy-Paste Starter Prompts</h2>
+      <p class="guide-section-desc">Use these as-is or adapt the bracketed parts to your task.</p>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:16px;">
+
+      <div class="guide-prompt-box">
+        <div class="guide-prompt-label">For personas or example sets, when appropriate</div>
+        <div class="guide-prompt-text" id="dei-prompt-1">Create [N] examples of [X]. Distribute the set across gender, age, cultural background, ability status, and geography so the group as a whole is diverse, without making any single example a composite of every category. Each example should read as a specific, plausible person, with only the details relevant to their context. Do not describe a person by listing which categories they don't belong to. State only what's true and relevant for that individual.
+
+After the list, note any patterns or defaults across the set as a whole (for example, if several examples skew toward the same age range, region, or family structure), and flag where the group might be over- or under-representing an axis.</div>
+        <button class="guide-copy-btn" onclick="copyPrompt(this, 'dei-prompt-1')">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+          Copy prompt
+        </button>
+      </div>
+
+      <div class="guide-prompt-box">
+        <div class="guide-prompt-label">For policy or internal communications</div>
+        <div class="guide-prompt-text" id="dei-prompt-2">Explain [topic] in plain English using bullet points. Where examples are used, draw them from a range of work settings, cultural contexts, and life circumstances, so the set as a whole feels grounded and varied, not because each bullet is checking a box. Use plain, inclusive language by default. Do not describe a person by what they are not, and don't state someone's gender, ability, or cultural background unless it's relevant to the point being made.
+
+After the explanation, briefly note any assumptions built into the examples (e.g., if most examples skew toward one setting or context) and flag anything that might read as stereotyped.</div>
+        <button class="guide-copy-btn" onclick="copyPrompt(this, 'dei-prompt-2')">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+          Copy prompt
+        </button>
+      </div>
+
+      <div class="guide-prompt-box">
+        <div class="guide-prompt-label">For reviewing existing content</div>
+        <div class="guide-prompt-text" id="dei-prompt-3">Review this [document/copy] for exclusionary language, stereotypes, or a missing perspective. List what you find, then suggest a revised version.</div>
+        <button class="guide-copy-btn" onclick="copyPrompt(this, 'dei-prompt-3')">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+          Copy prompt
+        </button>
+      </div>
+
+      <div class="guide-prompt-box">
+        <div class="guide-prompt-label">General fairness pass — append to any prompt</div>
+        <div class="guide-prompt-text" id="dei-prompt-4">Before finalizing, check your response as a whole for exclusion, stereotyping, or unequal treatment. Look at the set of examples or points together, not each one individually, and revise anything that reads as a checklist or a composite of every category. Then revise accordingly.</div>
+        <button class="guide-copy-btn" onclick="copyPrompt(this, 'dei-prompt-4')">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+          Copy prompt
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+  <section>
+    <div class="guide-section-header">
+      <h2 class="guide-section-title">What to Avoid</h2>
+    </div>
+    <ul class="guide-avoid-list">
+      <li><strong>Vague instructions.</strong> "Make it inclusive" gives the model nothing actionable — it doesn't know what to change.</li>
+      <li><strong>An unstated default group.</strong> Centering one group as the implicit default reinforces the same bias you're trying to avoid.</li>
+      <li><strong>Diversity without a bias check.</strong> A varied example list doesn't guarantee the absence of stereotyping within each example — the two checks are separate.</li>
+      <li><strong>Skipping the review pass.</strong> The self-check step is often what catches the subtler issues you'd miss on a first read.</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="guide-section-header">
+      <h2 class="guide-section-title">Quick Reference Checklist</h2>
+      <p class="guide-section-desc">Before sending a prompt where representation matters, check:</p>
+    </div>
+    <ul class="guide-checklist">
+      <li>Did I name the audience?</li>
+      <li>Did I specify plain language or accessible formatting if relevant?</li>
+      <li>Did I ask for specific dimensions of variation, not just "diverse"?</li>
+      <li>Did I include a bias self-check instruction?</li>
+      <li>Did I ask the model to flag its own assumptions?</li>
+      <li>Did I ask for variation across the set, rather than requiring every example to touch every dimension?</li>
+      <li>Did I prohibit negation-based identity description (stating what someone is not)?</li>
+      <li>Did I place the assumption-flag and bias self-check after the output, not inline with each example?</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="guide-sources">
+      <div class="guide-sources-title">Sources</div>
+      <ul>
+        <li><a href="https://championsofchangecoalition.org/inclusive-ai-prompt/" target="_blank">Champions of Change Coalition — Inclusive AI Prompting</a></li>
+        <li><a href="https://championsofchangecoalition.org/inclusive-ai-prompt-examples/" target="_blank">Champions of Change Coalition — Inclusive AI Prompt Examples</a></li>
+        <li><a href="https://aiinaction.pressbooks.sunycreate.cloud/chapter/diversity-equity-and-inclusion-dei-evaluation-strategies/" target="_blank">AI in Action (SUNY) — DEI Evaluation Strategies</a></li>
+        <li><a href="https://www.linkedin.com/pulse/ai-prompt-power-series-five-principles-inclusive-prompting-carl-ward-i0nne" target="_blank">LinkedIn — Five Principles of Inclusive Prompting</a></li>
+      </ul>
+    </div>
+    <p class="guide-footnote" style="margin-top:18px;">Questions or want this adapted for a specific team? Ask Lauren.</p>
+  </section>
+
+</main>
+
+<footer class="guide-site-footer">
+  Blueprint AI Workshops &nbsp;&middot;&nbsp; <span>Prompting for DEI</span> &nbsp;&middot;&nbsp; Reference Guide
+</footer>
+
+<script>
+  function copyPrompt(btn, id) {
+    const text = document.getElementById(id).textContent;
+    navigator.clipboard.writeText(text).then(() => {
+      const original = btn.innerHTML;
+      btn.innerHTML = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Copied!';
+      btn.classList.add('copied');
+      setTimeout(() => { btn.innerHTML = original; btn.classList.remove('copied'); }, 2000);
+    });
+  }
+</script>
+
+</body>
+</html>

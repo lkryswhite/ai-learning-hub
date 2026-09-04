@@ -5,36 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Blueprint AI Workshops</title>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="shared.css">
   <style>
     :root {
-      --cream:        #F5EFE0;
-      --cream-dark:   #EDE4CE;
-      --navy:         #1E2B4A;
-      --navy-mid:     #2D3F6B;
-      --lavender:     #9B8EC4;
-      --lavender-lt:  #C8C0E2;
-      --lavender-bg:  #EAE6F5;
-      --teal:         #7BBFB0;
-      --teal-lt:      #A8D5CC;
-      --teal-bg:      #E2F2EF;
-      --peach:        #E8A882;
-      --peach-lt:     #F2C9AE;
-      --peach-bg:     #FAF0E8;
-      --gold:         #D4A843;
-      --gold-lt:      #E8C87A;
-      --gold-bg:      #FBF3DC;
-      --text:         #1E2B4A;
-      --text-mid:     #4A5568;
-      --text-light:   #8896A8;
-      --border:       #D8CEBC;
-      --white:        #FFFFFF;
-      --shadow-sm:    0 1px 4px rgba(30,43,74,0.08);
+      /* hub page uses a slightly larger radius + softer shadow than the handouts */
       --shadow-md:    0 6px 24px rgba(30,43,74,0.13);
       --radius:       14px;
-      --radius-sm:    8px;
     }
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: 'DM Sans', system-ui, sans-serif; background: var(--cream); color: var(--text); line-height: 1.6; }
     a { text-decoration: none; color: inherit; }
 
     /* ── HEADER ── */
@@ -140,6 +117,7 @@
     <a href="#projects" class="nav-link" style="--nav-accent: #7BBFB0;"><span class="nav-dot"></span>Using Projects</a>
     <a href="#automating" class="nav-link" style="--nav-accent: #E8A882;"><span class="nav-dot"></span>Automating Your Work</a>
     <a href="#building" class="nav-link" style="--nav-accent: #D4A843;"><span class="nav-dot"></span>Building with AI</a>
+    <a href="#guides" class="nav-link" style="--nav-accent: #C97A6D;"><span class="nav-dot"></span>Reference Guides</a>
   </div>
 </nav>
 
@@ -337,6 +315,64 @@
             <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8" fill="currentColor" stroke="none"/></svg>
             Recording
           </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ TOPIC 5: REFERENCE GUIDES ══════════════ -->
+  <section class="topic-section" id="guides" style="--accent: #C97A6D; --accent-bg: #F8E6E1;">
+    <div class="topic-header">
+      <div class="topic-icon">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
+      </div>
+      <div>
+        <div class="topic-title-row">
+          <span class="topic-title">Reference Guides</span>
+          <span class="topic-count">4 guides</span>
+        </div>
+        <p class="topic-desc">Short, standing references to check whenever a question comes up — vocabulary, cost habits, inclusive prompting, and what's safe to paste where.</p>
+      </div>
+    </div>
+
+    <div class="topic-grid">
+      <div class="standalone-card">
+        <div class="standalone-top">
+          <div class="standalone-title">AI Glossary of Terms</div>
+          <div class="standalone-desc">The foundational vocabulary used throughout AI discussions and applications — LLM, context window, token, prompt, and more.</div>
+        </div>
+        <div class="standalone-actions">
+          <a href="ai-glossary-of-terms.html" class="btn-handout">Open guide <span>→</span></a>
+        </div>
+      </div>
+
+      <div class="standalone-card">
+        <div class="standalone-top">
+          <div class="standalone-title">Minimizing AI Subscription Costs</div>
+          <div class="standalone-desc">Which tool to reach for first, how usage and length limits actually work, and the day-to-day habits that keep cost in check.</div>
+        </div>
+        <div class="standalone-actions">
+          <a href="minimizing-ai-subscription-costs.html" class="btn-handout">Open guide <span>→</span></a>
+        </div>
+      </div>
+
+      <div class="standalone-card">
+        <div class="standalone-top">
+          <div class="standalone-title">Prompting for Diversity, Equity &amp; Inclusion</div>
+          <div class="standalone-desc">A reusable prompt formula, seven techniques, and copy-paste starter prompts for outputs that reflect diverse perspectives.</div>
+        </div>
+        <div class="standalone-actions">
+          <a href="prompting-for-dei.html" class="btn-handout">Open guide <span>→</span></a>
+        </div>
+      </div>
+
+      <div class="standalone-card">
+        <div class="standalone-top">
+          <div class="standalone-title">Protecting PII and Sensitive Data</div>
+          <div class="standalone-desc">How to decide what's safe to paste into an AI tool — before you paste it — plus what to do if you already have.</div>
+        </div>
+        <div class="standalone-actions">
+          <a href="protecting-pii-sensitive-data.html" class="btn-handout">Open guide <span>→</span></a>
         </div>
       </div>
     </div>

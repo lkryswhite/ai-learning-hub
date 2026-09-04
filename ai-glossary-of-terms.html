@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Glossary of Terms — Blueprint</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<style>
+  :root { --accent: var(--teal); --accent-lt: var(--teal-lt); --accent-bg: var(--teal-bg); }
+
+  .glossary-list { list-style: none; display: flex; flex-direction: column; }
+  .glossary-item { padding: 16px 0; border-bottom: 1px solid var(--border); }
+  .glossary-item:first-child { padding-top: 0; }
+  .glossary-item:last-child { border-bottom: none; }
+  .glossary-term { font-size: 14.5px; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
+  .glossary-def { font-size: 14px; color: var(--text-mid); line-height: 1.65; }
+</style>
+</head>
+<body>
+
+<header class="guide-header">
+  <div class="guide-header-inner">
+    <a href="index.html" class="back-link">← Workshop Hub</a>
+    <div class="guide-tag">Blueprint AI Reference Guide</div>
+    <h1 class="guide-title">AI Glossary of Terms</h1>
+    <p class="guide-subtitle">The foundational vocabulary used throughout AI discussions and applications at Blueprint</p>
+  </div>
+</header>
+
+<div class="guide-intro">
+  <p>This glossary defines the foundational terms and core vocabulary utilized throughout AI discussions and applications. These baseline concepts are essential for understanding how to effectively operate and maximize the potential of AI tools. If there are terms not defined here that would be helpful, please reach out to Lauren White to get them added!</p>
+</div>
+
+<main class="guide-main">
+
+  <section>
+    <div class="guide-section-header">
+      <h2 class="guide-section-title">Terms</h2>
+    </div>
+    <ul class="glossary-list">
+      <li class="glossary-item">
+        <div class="glossary-term">Generative AI</div>
+        <div class="glossary-def">The broader category of AI that creates new content — text, images, code — rather than just retrieving existing information. This is the umbrella term for everything covered in these sessions.</div>
+      </li>
+      <li class="glossary-item">
+        <div class="glossary-term">LLM (Large Language Model)</div>
+        <div class="glossary-def">The type of AI model behind tools like Claude, ChatGPT, and Gemini. It's trained on huge amounts of text to predict and generate language.</div>
+      </li>
+      <li class="glossary-item">
+        <div class="glossary-term">Model</div>
+        <div class="glossary-def">The specific AI system doing the work — e.g., Claude, GPT, Gemini. Different models have different strengths, so "the model" isn't interchangeable across tools.</div>
+      </li>
+      <li class="glossary-item">
+        <div class="glossary-term">Training data</div>
+        <div class="glossary-def">The huge body of text (and other content) a model learned from before it was released. It shapes what the model knows and how it writes, but it isn't the same as the specific facts you feed it in a prompt.</div>
+      </li>
+      <li class="glossary-item">
+        <div class="glossary-term">Fine-tuning</div>
+        <div class="glossary-def">Additional training done on top of a model to make it better at a specific task or style. Most day-to-day AI use doesn't involve this — it's a step some companies take when building a specialized tool.</div>
+      </li>
+      <li class="glossary-item">
+        <div class="glossary-term">Context window</div>
+        <div class="glossary-def">The amount of text a model can "see" and remember at one time within a conversation. Once you're past it, earlier parts of the conversation start getting dropped.</div>
+      </li>
+      <li class="glossary-item">
+        <div class="glossary-term">Token</div>
+        <div class="glossary-def">A chunk of text (roughly a word or part of a word) that a model reads and generates one at a time. Context window limits and some pricing are measured in tokens, not words.</div>
+      </li>
+      <li class="glossary-item">
+        <div class="glossary-term">Chatbot</div>
+        <div class="glossary-def">A conversational interface for talking to a model — the chat window where you type a prompt and get a response.</div>
+      </li>
+      <li class="glossary-item">
+        <div class="glossary-term">System prompt</div>
+        <div class="glossary-def">Standing instructions that shape every response a model gives, as opposed to a one-off prompt typed into a single conversation.</div>
+      </li>
+      <li class="glossary-item">
+        <div class="glossary-term">AI agent / Agentic AI</div>
+        <div class="glossary-def">An AI system that can take multiple steps or actions on its own toward a goal — e.g., browsing the web, using tools, or completing a task with less step-by-step guidance — rather than just responding to a single prompt.</div>
+      </li>
+      <li class="glossary-item">
+        <div class="glossary-term">Prompt</div>
+        <div class="glossary-def">The instructions you give an AI model to get a specific output.</div>
+      </li>
+      <li class="glossary-item">
+        <div class="glossary-term">Hallucination</div>
+        <div class="glossary-def">When AI generates confident-sounding information that's wrong or made up.</div>
+      </li>
+      <li class="glossary-item">
+        <div class="glossary-term">PRD (Product Requirements Document)</div>
+        <div class="glossary-def">A short brief describing what you want built, why, and what "done" looks like — used before building or automating anything.</div>
+      </li>
+      <li class="glossary-item">
+        <div class="glossary-term">No-code / low-code</div>
+        <div class="glossary-def">Building tools or automations by describing what you want in plain language instead of writing code.</div>
+      </li>
+      <li class="glossary-item">
+        <div class="glossary-term">API</div>
+        <div class="glossary-def">A way for two software systems (like a spreadsheet and an AI model) to talk to each other directly.</div>
+      </li>
+      <li class="glossary-item">
+        <div class="glossary-term">Iteration</div>
+        <div class="glossary-def">Going back and forth with the AI to refine an output, rather than accepting the first draft.</div>
+      </li>
+      <li class="glossary-item">
+        <div class="glossary-term">Built-in AI vs. External AI</div>
+        <div class="glossary-def">Built-in AI is a feature already inside a tool you use (like Gemini in Sheets); external AI is a separate chatbot you copy and paste to and from.</div>
+      </li>
+      <li class="glossary-item">
+        <div class="glossary-term">Context (in a prompt)</div>
+        <div class="glossary-def">Background information the model doesn't already have but needs to do the task well.</div>
+      </li>
+      <li class="glossary-item">
+        <div class="glossary-term">Role vs. Audience</div>
+        <div class="glossary-def">Role tells the model who it's acting as; audience tells it who it's writing for. Naming a specific audience does more work than naming a role.</div>
+      </li>
+      <li class="glossary-item">
+        <div class="glossary-term">Format (in a prompt)</div>
+        <div class="glossary-def">Instructions on length, structure, and tone for the output.</div>
+      </li>
+      <li class="glossary-item">
+        <div class="glossary-term">Vibe coding</div>
+        <div class="glossary-def">Building working prototypes or tools by describing what you want to an AI, without writing code yourself.</div>
+      </li>
+      <li class="glossary-item">
+        <div class="glossary-term">JSON</div>
+        <div class="glossary-def">A structured text format that automation tools like n8n use to represent a workflow.</div>
+      </li>
+    </ul>
+  </section>
+
+</main>
+
+<footer class="guide-site-footer">
+  Blueprint AI Workshops &nbsp;&middot;&nbsp; <span>AI Glossary of Terms</span> &nbsp;&middot;&nbsp; Reference Guide
+</footer>
+
+</body>
+</html>

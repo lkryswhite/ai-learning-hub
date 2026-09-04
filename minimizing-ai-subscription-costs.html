@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Minimizing AI Subscription Costs — Blueprint</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<style>
+  :root { --accent: var(--gold); --accent-lt: var(--gold-lt); --accent-bg: var(--gold-bg); }
+</style>
+</head>
+<body>
+
+<header class="guide-header">
+  <div class="guide-header-inner">
+    <a href="index.html" class="back-link">← Workshop Hub</a>
+    <div class="guide-tag">Blueprint AI Reference Guide</div>
+    <h1 class="guide-title">Minimizing AI Subscription Costs</h1>
+    <p class="guide-subtitle">A working guide for using Gemini, Claude, and ChatGPT efficiently at Blueprint</p>
+  </div>
+</header>
+
+<div class="guide-intro">
+  <p>AI subscriptions are a real line item, and the tools we pay for on top of what's already included in our Google Workspace account should be reserved for work that actually needs them. This guide covers which tool to reach for first, how Claude and ChatGPT usage limits actually work (most people have never hit one and don't know what's driving it), and the day-to-day habits that keep both quality and cost in check.</p>
+</div>
+
+<main class="guide-main">
+
+  <section>
+    <div class="guide-section-header">
+      <h2 class="guide-section-title">Tool Priority: Use What's Already Included First</h2>
+    </div>
+    <div class="guide-body">
+      <p>Google Gemini is included in our Google Workspace account at no additional cost. It should be the default for most everyday AI-assisted work.</p>
+    </div>
+    <ul class="guide-list">
+      <li><strong>Start with Gemini for:</strong> drafting, summarizing, rewriting, brainstorming, quick research synthesis, and anything happening inside Docs, Sheets, or Slides. Gemini also has surprisingly robust image generation skills, so even if you have grown used to another engine, it is worth checking Gemini to see if it will fit your needs.</li>
+      <li><strong>Move to Claude or ChatGPT when:</strong> the task needs a capability Gemini doesn't cover well for your use case, like deep multi-step reasoning, long-document or multi-file analysis, coding, or a workflow you've already built in one of those tools (e.g., an existing Project, GPT, or skill).</li>
+      <li><strong>Rule of thumb:</strong> if Gemini can do it well, do it in Gemini — and if it's something you built over a year ago as a workflow in GPT or Claude, try it out in Gemini as models evolve quickly. Save your Claude and ChatGPT usage for the work that specifically benefits from them.</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="guide-callout">
+      <div class="guide-callout-label">Why This Matters</div>
+      <p>If you've never hit a wall in Claude or ChatGPT, it's easy to assume they work like Google Search: unlimited, no cost per use. They don't. Both tools cap how much each person can use them, and separately, cap how much a single conversation can hold. Neither cap is visible until you hit it, and both quietly translate into real cost: waiting it out costs your time, and pushing past it costs the company money, in the form of purchased usage credits or upgraded seats. The rest of this guide exists so that cost stays a deliberate choice, not a surprise.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="guide-section-header">
+      <h2 class="guide-section-title">Usage Habits</h2>
+    </div>
+    <ul class="guide-list">
+      <li><strong>Plan prompts better so you need fewer follow-up turns.</strong> One well-scoped prompt is usually cheaper than several rounds of back-and-forth refinement.</li>
+      <li><strong>Front-load context in your first message:</strong> goal, audience, format, constraints, and an example of what "good" looks like. This cuts down on trial-and-error turns and shortens the whole conversation.</li>
+      <li><strong>Keep chats focused.</strong> Start a new thread when a discussion gets long or drifts off-topic. Long conversations consume more of your allowance, especially once the tool has to start compressing earlier parts of the chat to keep going.</li>
+      <li><strong>Match effort to the task.</strong> Use lighter/faster modes for simple work, and turn off "extended thinking" or lower the reasoning effort level for routine tasks that don't need the most thorough response. Save the strongest settings for problems that actually need them.</li>
+      <li><strong>Pick the right model tier, not just the top one.</strong> Prioritize lighter versions, such as Claude Sonnet or standard GPT models, for routine summaries and drafting. A smart habit is beginning with Sonnet and only graduating to Opus or specialized reasoning engines for intricate logic that standard tiers cannot handle. Given that Sonnet costs significantly less, test your prompt there even for complex tasks; only upgrade if output quality falls short. The most advanced models don't just take longer — they consume your conversation budget significantly faster, making them an inefficient choice for routine work.</li>
+      <li><strong>Turn off tools you're not using.</strong> Web search, Research mode, and connected apps (MCP connectors) all draw on your usage even when they aren't adding value to the current chat — disable the ones you don't need for a given conversation.</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="guide-section-header">
+      <h2 class="guide-section-title">File and Context Control</h2>
+    </div>
+    <ul class="guide-list">
+      <li><strong>Trim files before uploading.</strong> Keep only the pages or sections that matter. Cleaner inputs mean fewer tokens burned and fewer clarification rounds.</li>
+      <li><strong>Reuse fixed instructions via Projects.</strong> Save recurring background and instructions in a Project instead of retyping them every time. Projects are also smarter about large files — they pull in only the parts relevant to your question instead of loading everything, which saves both space and usage.</li>
+      <li><strong>Keep project instructions short.</strong> Use them for general context and ground rules; put task-specific detail in the chat itself.</li>
+      <li><strong>Clear out stale material.</strong> Delete unused project files so the model isn't carrying extra baggage into every response.</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="guide-section-header">
+      <h2 class="guide-section-title">Understanding Usage and Length Limits</h2>
+      <p class="guide-section-desc">Both Claude and ChatGPT have two separate limits that work differently, and mixing them up is the most common source of confusion.</p>
+    </div>
+    <div class="guide-card-grid">
+      <div class="guide-card">
+        <div class="guide-card-title">Usage Limits — Your Conversation Budget</div>
+        <p style="font-size:13.5px; color:var(--text-mid); line-height:1.65;">This is how much you can use Claude or ChatGPT across a rolling time window (not a hard daily reset) before you have to wait. What counts against it: how long and complex your conversations are, which model you're chatting with, the reasoning effort level you've selected, and extra features like extended thinking, web search, and connectors. Every surface (Claude chat, Claude Code, and Claude Cowork, for example) draws from the same shared pool, so a long coding session and a normal chat are competing for the same budget.<br><br>Paid plans get a higher allowance than free, but every plan has a ceiling. Hitting it means one of three things: wait for the reset, purchase additional usage credits, or move to a plan with a higher allowance. All of these cost either time or money.</p>
+      </div>
+      <div class="guide-card">
+        <div class="guide-card-title">Length Limits — How Much One Conversation Can Hold</div>
+        <p style="font-size:13.5px; color:var(--text-mid); line-height:1.65;">Separately, every individual conversation has a size ceiling called the context window — think of it as the short-term memory for that one chat. Depending on the model, paid plans support different token counts, with a portion always reserved for the model's response. Once a conversation gets close to that ceiling, the model has to start summarizing or dropping earlier parts of the conversation to keep going. A conversation that triggers this compression also burns through your usage limit faster. Length and usage limits compound each other, which is the real argument for starting a new chat instead of letting one run too long.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="guide-section-header">
+      <h2 class="guide-section-title">What to Do When You Hit One</h2>
+    </div>
+    <ul class="guide-list">
+      <li><strong>Hit your usage limit?</strong> Wait for the reset, or talk to your manager or the AI working group about usage credits or a plan upgrade. Retrying the same prompt repeatedly doesn't help and just burns more of the budget once it resets.</li>
+      <li><strong>Hit a length limit?</strong> Start a fresh conversation, or move the material into a Project so Claude only loads what's relevant instead of the whole document every time.</li>
+    </ul>
+    <p class="guide-footnote" style="margin-top:18px;">Questions on which tool to use for a given task? Ask in #ai_workingroup.</p>
+  </section>
+
+</main>
+
+<footer class="guide-site-footer">
+  Blueprint AI Workshops &nbsp;&middot;&nbsp; <span>Minimizing AI Subscription Costs</span> &nbsp;&middot;&nbsp; Reference Guide
+</footer>
+
+</body>
+</html>

@@ -5,36 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>How to Prompt · Video 2 · Four Moves</title>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="shared.css">
   <style>
-    :root {
-      --cream:        #F5EFE0;
-      --cream-dark:   #EDE4CE;
-      --navy:         #1E2B4A;
-      --navy-mid:     #2D3F6B;
-      --lavender:     #9B8EC4;
-      --lavender-lt:  #C8C0E2;
-      --lavender-bg:  #EAE6F5;
-      --teal:         #7BBFB0;
-      --teal-lt:      #A8D5CC;
-      --teal-bg:      #E2F2EF;
-      --peach:        #E8A882;
-      --peach-lt:     #F2C9AE;
-      --peach-bg:     #FAF0E8;
-      --gold:         #D4A843;
-      --gold-lt:      #E8C87A;
-      --gold-bg:      #FBF3DC;
-      --text:         #1E2B4A;
-      --text-mid:     #4A5568;
-      --text-light:   #8896A8;
-      --border:       #D8CEBC;
-      --white:        #FFFFFF;
-      --shadow-sm:    0 1px 4px rgba(30,43,74,0.08);
-      --radius:       12px;
-      --radius-sm:    8px;
-    }
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: 'DM Sans', system-ui, sans-serif; background: var(--cream); color: var(--text); line-height: 1.6; }
-    button { cursor: pointer; font-family: inherit; border: none; }
 
     .site-header { background: var(--navy); padding: 48px 40px 44px; position: relative; overflow: hidden; }
     .site-header::before { content: ''; position: absolute; top: -60px; right: -60px; width: 280px; height: 280px; border-radius: 50%; background: var(--teal); opacity: 0.14; }
@@ -43,15 +15,12 @@
     .series-tag { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--teal); margin-bottom: 16px; font-weight: 600; }
     .site-title { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(32px, 4.5vw, 52px); font-weight: 900; color: var(--white); line-height: 1.1; margin-bottom: 10px; letter-spacing: -0.02em; }
     .site-title span { color: var(--peach); }
-    .site-subtitle { font-size: 15px; color: rgba(255,255,255,0.4); font-style: italic; }
 
     .intro-strip { background: var(--teal-bg); border-bottom: 2px solid var(--teal-lt); padding: 16px 40px; }
-    .intro-strip p { max-width: 960px; margin: 0 auto; font-size: 14px; color: var(--text-mid); }
 
     main { max-width: 960px; margin: 0 auto; padding: 56px 24px 80px; }
 
     .section-label { font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--text-light); margin-bottom: 22px; font-weight: 600; display: flex; align-items: center; gap: 10px; }
-    .section-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
 
     .back-link { display:inline-flex; align-items:center; gap:5px; font-size:11px; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; color:rgba(255,255,255,0.4); text-decoration:none; margin-bottom:18px; transition:color 0.15s; }
     .back-link:hover { color:rgba(255,255,255,0.85); }
@@ -139,17 +108,12 @@
 
     /* REFLECTION */
     .reflection-section { margin-bottom: 64px; }
-    .reflection-card { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px; box-shadow: var(--shadow-sm); }
     .reflection-nudge { font-size: 15px; color: var(--text-mid); font-style: italic; line-height: 1.65; margin-bottom: 16px; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
-    .reflection-area { width: 100%; min-height: 96px; border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 12px 14px; font-family: 'DM Sans', sans-serif; font-size: 14px; color: var(--text); background: var(--cream); resize: vertical; line-height: 1.55; outline: none; transition: border-color 0.2s; }
     .reflection-area:focus { border-color: var(--lavender); }
-    .reflection-area::placeholder { color: var(--text-light); font-style: italic; }
 
     /* HERO CLOSER */
-    .hero-closer { background: var(--navy); border-radius: var(--radius); padding: 52px 44px; text-align: center; position: relative; overflow: hidden; }
     .hero-closer::before { content: ''; position: absolute; bottom: -60px; right: -60px; width: 260px; height: 260px; border-radius: 50%; background: var(--teal); opacity: 0.15; }
     .hero-closer::after { content: ''; position: absolute; top: -30px; left: -30px; width: 150px; height: 150px; border-radius: 50%; background: var(--lavender); opacity: 0.18; }
-    .hero-closer-eyebrow { font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-bottom: 14px; font-weight: 600; position: relative; }
     .hero-closer-text { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(26px, 4vw, 40px); color: var(--white); line-height: 1.2; font-weight: 900; position: relative; }
     .hero-closer-text em { color: var(--gold-lt); font-style: italic; }
   </style>

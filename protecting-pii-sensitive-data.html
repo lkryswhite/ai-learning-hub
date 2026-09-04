@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Protecting PII and Sensitive Data — Blueprint</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<style>
+  :root { --accent: var(--rose); --accent-lt: var(--rose-lt); --accent-bg: var(--rose-bg); }
+</style>
+</head>
+<body>
+
+<header class="guide-header">
+  <div class="guide-header-inner">
+    <a href="index.html" class="back-link">← Workshop Hub</a>
+    <div class="guide-tag">Blueprint AI Reference Guide</div>
+    <h1 class="guide-title">Protecting PII and Sensitive Data</h1>
+    <p class="guide-subtitle">How to decide what's safe to paste into an AI tool — before you paste it</p>
+    <div class="guide-updated">Last updated: August 7, 2026</div>
+  </div>
+</header>
+
+<div class="guide-intro">
+  <p>This guide helps you decide, in the ten seconds before you paste something into an AI tool, whether that content is safe to send. It covers what counts as sensitive, a quick test to run first, the habits that keep exposure low, and what to do if you've already sent something you shouldn't have. It is the practical companion to Responsible Use of AI at Blueprint, which remains the authority on what's permitted.</p>
+</div>
+
+<main class="guide-main">
+
+  <section>
+    <div class="guide-callout">
+      <div class="guide-callout-label">Why This Matters</div>
+      <p>Most people assume that logging in with a Blueprint email makes a tool a Blueprint tool. It doesn't. What protects our data is a commercial contract with the vendor, and that protection is invisible from inside the chat window. A personal ChatGPT account and our ChatGPT Business workspace look identical while you're typing.</p>
+      <p>The difference is what happens after you hit enter. OpenAI states that consumer versions of ChatGPT feed model training, while business accounts don't by default; Anthropic draws the same line between its consumer and commercial plans. Paste a student's name into the wrong one and it isn't a mistake you can take back.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="guide-section-header">
+      <h2 class="guide-section-title">What Counts as Sensitive</h2>
+      <p class="guide-section-desc">The categories that cause real problems. When something sits on the line, treat it as sensitive.</p>
+    </div>
+    <ul class="guide-list">
+      <li><strong>Student and customer PII.</strong> Names, emails, phone numbers, addresses, payment details, and support-ticket contents. Anything that identifies a specific person, directly or in combination with other details.</li>
+      <li><strong>Employee PII.</strong> Compensation, performance notes, health or accommodation details, home addresses, and personnel matters.</li>
+      <li><strong>Source code.</strong> Blueprint's code is proprietary intellectual property, and that includes config files, API keys, and database schemas, not just application logic.</li>
+      <li><strong>Internal strategy and financials.</strong> Roadmaps, pricing models, board materials, enrollment numbers, vendor contracts, and anything unreleased.</li>
+      <li><strong>Third-party copyrighted material.</strong> Licensed content, competitor materials, and published passages need written permission from the owner first.</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="guide-section-header">
+      <h2 class="guide-section-title">Before You Paste: The Quick Test</h2>
+      <p class="guide-section-desc">If any answer comes back wrong, stop and adjust before you send.</p>
+    </div>
+    <ul class="guide-list">
+      <li><strong>Am I in a Blueprint-contracted account?</strong> Blueprint holds Claude Team, ChatGPT Business, and Gemini through Google Workspace. A personal account carries none of those protections, and signing up for a free tier with your Blueprint email does not create coverage.</li>
+      <li><strong>Does this content identify a real person?</strong> If so, de-identify first — swap names for roles, strip contact details, and remove anything that would let someone reconstruct who it is.</li>
+      <li><strong>Would I be comfortable with an administrator reading this?</strong> Work accounts are not private. Assume every conversation is readable by someone at Blueprint.</li>
+      <li><strong>Rule of thumb.</strong> If you're weighing whether something is sensitive enough to matter, the hesitation is your answer. De-identify it, or ask in #ai_workingroup.</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="guide-section-header">
+      <h2 class="guide-section-title">Rating a Chat Sends the Whole Conversation</h2>
+      <p class="guide-section-desc">This is the one that catches people, because it doesn't feel like sharing data.</p>
+    </div>
+    <ul class="guide-list">
+      <li><strong>What happens.</strong> On both Claude and ChatGPT, the thumbs-up and thumbs-down buttons are an explicit opt-in. Submitting feedback sends the vendor the entire conversation, content included, and permits its use for model training — even on a commercial account that otherwise trains on nothing.</li>
+      <li><strong>Why it matters here.</strong> Everything else here protects you at the moment you paste. This undoes that protection later, on a chat you'd stopped thinking about, with one reflexive click on a bad answer.</li>
+      <li><strong>What to do.</strong> If a conversation contained anything sensitive, don't rate it. Raise the quality problem in #ai_workingroup instead.</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="guide-section-header">
+      <h2 class="guide-section-title">Safe Habits</h2>
+      <p class="guide-section-desc">Adjustments that cut exposure without slowing you down.</p>
+    </div>
+    <ul class="guide-list">
+      <li><strong>De-identify before you paste, not after.</strong> The model doesn't need real names to rewrite an email or spot a support pattern. Roles and placeholders get the same answer with none of the risk.</li>
+      <li><strong>Screenshots and uploads send more than you meant.</strong> Notification banners, browser tabs, and adjacent spreadsheet rows ride along with a screenshot; an attachment sends the whole file, not the section you asked about. Crop tightly and trim before you attach.</li>
+      <li><strong>Gemini inherits your Drive access, including the parts you forgot about.</strong> Gemini in Workspace can only reach content you already have permission to open, and doesn't share it outside Blueprint. But stale access to an old HR folder means Gemini can pull from it into whatever you're drafting. Audit your own access occasionally.</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="guide-section-header">
+      <h2 class="guide-section-title">What to Avoid</h2>
+      <p class="guide-section-desc">None of these look reckless in the moment.</p>
+    </div>
+    <ul class="guide-avoid-list">
+      <li><strong>Pasting a support ticket wholesale.</strong> Tickets arrive pre-loaded with a name, an email, an order number, and often a payment issue. Summarize the problem instead of pasting the thread.</li>
+      <li><strong>Uploading a roster to "clean it up."</strong> Reformatting a spreadsheet of student names and emails is exactly the kind of tedious task AI is good at, and exactly the kind of data that shouldn't leave a contracted account. Strip the identifying columns, or do it in Sheets with Gemini.</li>
+      <li><strong>Using whichever account is already open.</strong> Last night's personal ChatGPT tab is the most common way work data lands somewhere uncovered. Check the account before the first message, not after.</li>
+      <li><strong>Assuming deleting the chat fixes it.</strong> Deletion clears your history right away, but vendors purge backend copies on a delay, and chats flagged by automated safety systems are kept far longer regardless. Delete anyway — just don't treat it as an undo.</li>
+      <li><strong>Dropping a meeting transcript in for a summary.</strong> One internal transcript is strategy, personnel talk, and named customers in a single paste. Pull the section you actually need and leave the rest.</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="guide-section-header">
+      <h2 class="guide-section-title">If You've Already Pasted Something</h2>
+      <p class="guide-section-desc">One door, and use it fast. Nobody is in trouble for reporting this quickly.</p>
+    </div>
+    <ul class="guide-list">
+      <li><strong>Delete the conversation.</strong> It won't undo the exposure, but it starts the vendor's deletion clock.</li>
+      <li><strong>Write down what went where.</strong> Which tool, which account, roughly what content, roughly when. Two minutes, and it's the first thing anyone helping you will ask for.</li>
+      <li><strong>Tell your manager.</strong> That is the single entry point. Don't post it in a public channel and don't work out who else needs to know. Your manager can help determine next steps.</li>
+      <li><strong>Don't try to fix it by prompting.</strong> Telling the model to forget does nothing to data already stored.</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="guide-section-header">
+      <h2 class="guide-section-title">Quick Reference Checklist</h2>
+      <p class="guide-section-desc">Before you hit paste:</p>
+    </div>
+    <ul class="guide-checklist">
+      <li>Am I in a Blueprint-contracted account, not a personal one?</li>
+      <li>Does this content name or identify a real person?</li>
+      <li>Have I trimmed the file or cropped the screenshot to only what's needed?</li>
+      <li>Would I be fine with an administrator reading this conversation?</li>
+      <li>Am I about to rate a chat that has sensitive content in it?</li>
+      <li>If this is a new tool, has it been through the vetting form?</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="guide-sources">
+      <div class="guide-sources-title">Sources</div>
+      <ul>
+        <li><a href="https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training" target="_blank">Anthropic — Is my data used for model training? (commercial products)</a></li>
+        <li><a href="https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data" target="_blank">Anthropic — How long do you store my data?</a></li>
+        <li><a href="https://openai.com/enterprise-privacy/" target="_blank">OpenAI — Enterprise privacy</a></li>
+        <li><a href="https://knowledge.workspace.google.com/admin/generative-ai/generative-ai-in-google-workspace-privacy-hub" target="_blank">Google — Generative AI in Google Workspace Privacy Hub</a></li>
+        <li><a href="https://docs.google.com/presentation/d/1ZFCd809e89M2a3PxiPhafwdzuzPpR5t3/edit" target="_blank">Blueprint — Approved AI tools list</a></li>
+        <li><a href="https://forms.gle/nMCCLnG3FxE56Zms5" target="_blank">Blueprint — New AI tool request form</a></li>
+      </ul>
+    </div>
+    <p class="guide-footnote" style="margin-top:18px;">Questions about whether something is safe to paste? Ask in #ai_workingroup or reach out to Lauren White.</p>
+  </section>
+
+</main>
+
+<footer class="guide-site-footer">
+  Blueprint AI Workshops &nbsp;&middot;&nbsp; <span>Protecting PII and Sensitive Data</span> &nbsp;&middot;&nbsp; Reference Guide
+</footer>
+
+</body>
+</html>
