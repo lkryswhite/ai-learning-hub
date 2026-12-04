@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Installing and Using Skills — Blueprint</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<!-- Standalone fallback: a copy of shared.css so this page renders correctly even when opened on its own.
+     On the site, shared.css below loads after this and wins. -->
+<style>
+/* Blueprint AI Workshops — shared design tokens & base styles
+   Linked by every handout + the hub page. Page-specific layout/content
+   styles stay inline in each page's own <style> block. */
+
+:root {
+  --cream:        #F5EFE0;
+  --cream-dark:   #EDE4CE;
+  --navy:         #1E2B4A;
+  --navy-mid:     #2D3F6B;
+  --lavender:     #9B8EC4;
+  --lavender-lt:  #C8C0E2;
+  --lavender-bg:  #EAE6F5;
+  --teal:         #7BBFB0;
+  --teal-lt:      #A8D5CC;
+  --teal-bg:      #E2F2EF;
+  --peach:        #E8A882;
+  --peach-lt:     #F2C9AE;
+  --peach-bg:     #FAF0E8;
+  --gold:         #D4A843;
+  --gold-lt:      #E8C87A;
+  --gold-bg:      #FBF3DC;
+  --text:         #1E2B4A;
+  --text-mid:     #4A5568;
+  --text-light:   #8896A8;
+  --border:       #D8CEBC;
+  --white:        #FFFFFF;
+  --rose:         #C97A6D;
+  --rose-lt:      #E3AFA4;
+  --rose-bg:      #F8E6E1;
+  --shadow-sm:    0 1px 4px rgba(30,43,74,0.08);
+  --shadow-md:    0 4px 20px rgba(30,43,74,0.12);
+  --shadow-lg:    0 8px 40px rgba(30,43,74,0.18);
+  --radius:       12px;
+  --radius-sm:    8px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'DM Sans', system-ui, sans-serif; background: var(--cream); color: var(--text); line-height: 1.6; min-height: 100vh; }
+button { cursor: pointer; font-family: inherit; border: none; }
+
+/* Shared handout components — used verbatim across the workshop pages */
+.site-subtitle { font-size: 15px; color: rgba(255,255,255,0.4); font-style: italic; }
+.intro-strip p { max-width: 960px; margin: 0 auto; font-size: 14px; color: var(--text-mid); }
+.section-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+.reflection-card { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px; box-shadow: var(--shadow-sm); }
+.reflection-area { width: 100%; min-height: 96px; border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 12px 14px; font-family: 'DM Sans', sans-serif; font-size: 14px; color: var(--text); background: var(--cream); resize: vertical; line-height: 1.55; outline: none; transition: border-color 0.2s; }
+.reflection-area::placeholder { color: var(--text-light); font-style: italic; }
+.reflect-note { font-size: 11.5px; color: var(--text-light); margin-top: 8px; font-style: italic; }
+
+.hero-closer { background: var(--navy); border-radius: var(--radius); padding: 52px 44px; text-align: center; position: relative; overflow: hidden; }
+.hero-closer-eyebrow { font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-bottom: 14px; font-weight: 600; position: relative; }
+
+/* ── REFERENCE GUIDE COMPONENTS ──
+   Shared across the standalone reference guides (glossary, cost guide,
+   DEI prompting, PII handling). Each guide page sets --accent/--accent-lt/
+   --accent-bg to pick its color; page-specific content stays inline. */
+.guide-header { background: var(--navy); padding: 48px 40px 44px; position: relative; overflow: hidden; }
+.guide-header::before { content: ''; position: absolute; top: -60px; right: -60px; width: 280px; height: 280px; border-radius: 50%; background: var(--accent, var(--teal)); opacity: 0.16; }
+.guide-header::after { content: ''; position: absolute; bottom: -30px; right: 160px; width: 120px; height: 120px; border-radius: 50%; background: var(--accent, var(--teal)); opacity: 0.22; }
+.guide-header-inner { max-width: 760px; margin: 0 auto; position: relative; }
+.guide-tag { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent-lt, var(--teal-lt)); margin-bottom: 16px; font-weight: 600; }
+.guide-title { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(30px, 4.4vw, 44px); font-weight: 900; color: var(--white); line-height: 1.15; margin-bottom: 10px; letter-spacing: -0.01em; }
+.guide-subtitle { font-size: 14.5px; color: rgba(255,255,255,0.55); font-style: italic; max-width: 580px; line-height: 1.5; }
+.guide-updated { font-size: 11.5px; color: rgba(255,255,255,0.35); margin-top: 16px; letter-spacing: 0.02em; }
+
+.guide-intro { background: var(--accent-bg, var(--teal-bg)); border-bottom: 2px solid var(--accent-lt, var(--teal-lt)); padding: 18px 40px; }
+.guide-intro p { max-width: 760px; margin: 0 auto; font-size: 14px; color: var(--text-mid); line-height: 1.6; }
+
+.guide-main { max-width: 760px; margin: 0 auto; padding: 48px 24px 80px; display: flex; flex-direction: column; gap: 46px; }
+.guide-section-header { margin-bottom: 20px; padding-bottom: 14px; border-bottom: 1px solid var(--border); }
+.guide-section-title { font-family: 'Playfair Display', Georgia, serif; font-size: 22px; color: var(--navy); }
+.guide-section-desc { font-size: 13px; color: var(--text-light); margin-top: 4px; }
+.guide-body p { font-size: 14.5px; color: var(--text-mid); line-height: 1.7; margin-bottom: 14px; }
+.guide-body p:last-child { margin-bottom: 0; }
+.guide-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+.guide-list li { font-size: 14px; color: var(--text-mid); line-height: 1.65; padding-left: 20px; position: relative; }
+.guide-list li::before { content: '—'; position: absolute; left: 0; color: var(--accent, var(--teal)); font-weight: 700; }
+.guide-list li strong { color: var(--text); font-weight: 700; }
+
+.guide-callout { background: var(--navy); border-radius: var(--radius); padding: 32px 36px; position: relative; overflow: hidden; }
+.guide-callout::before { content: ''; position: absolute; top: -40px; right: -40px; width: 180px; height: 180px; border-radius: 50%; background: var(--accent, var(--teal)); opacity: 0.18; }
+.guide-callout-label { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent-lt, var(--teal-lt)); margin-bottom: 12px; font-weight: 700; position: relative; }
+.guide-callout p { font-size: 14.5px; color: rgba(255,255,255,0.85); line-height: 1.7; position: relative; margin-bottom: 12px; }
+.guide-callout p:last-child { margin-bottom: 0; }
+
+.guide-card-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+@media (max-width: 640px) { .guide-card-grid { grid-template-columns: 1fr; } }
+.guide-card { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px 24px; box-shadow: var(--shadow-sm); }
+.guide-card-title { font-size: 13px; font-weight: 700; color: var(--accent, var(--teal)); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 10px; }
+
+.guide-checklist { list-style: none; display: flex; flex-direction: column; gap: 10px; background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px 28px; box-shadow: var(--shadow-sm); }
+.guide-checklist li { font-size: 13.5px; color: var(--text-mid); line-height: 1.5; padding-left: 28px; position: relative; }
+.guide-checklist li::before { content: ''; position: absolute; left: 0; top: 1px; width: 15px; height: 15px; border: 1.5px solid var(--accent, var(--teal)); border-radius: 4px; }
+
+.guide-prompt-box { background: var(--cream); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 18px 20px; position: relative; }
+.guide-prompt-label { font-size: 11px; font-weight: 700; color: var(--accent, var(--teal)); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 10px; }
+.guide-prompt-text { font-size: 13.5px; color: var(--text-mid); line-height: 1.65; white-space: pre-wrap; font-family: 'DM Sans', sans-serif; }
+.guide-copy-btn { margin-top: 14px; display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; color: var(--accent, var(--teal)); background: none; border: 1px solid var(--accent-lt, var(--teal-lt)); border-radius: 8px; padding: 6px 14px; cursor: pointer; transition: all 0.15s; }
+.guide-copy-btn:hover { background: var(--accent-bg, var(--teal-bg)); }
+.guide-copy-btn.copied { color: #22c55e; border-color: #22c55e; }
+
+.guide-avoid-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+.guide-avoid-list li { font-size: 14px; color: var(--text-mid); line-height: 1.65; padding-left: 22px; position: relative; }
+.guide-avoid-list li::before { content: '✕'; position: absolute; left: 0; top: 1px; color: #dc6b6b; font-weight: 700; font-size: 12px; }
+.guide-avoid-list li strong { color: var(--text); font-weight: 700; }
+
+.guide-sources { background: var(--cream-dark); border-radius: var(--radius); padding: 24px 28px; }
+.guide-sources-title { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-light); font-weight: 700; margin-bottom: 14px; }
+.guide-sources ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.guide-sources a { color: var(--navy-mid); font-size: 13px; text-decoration: underline; text-decoration-color: var(--border); }
+.guide-sources a:hover { text-decoration-color: var(--navy-mid); }
+.guide-footnote { font-size: 13px; color: var(--text-light); font-style: italic; margin-top: -8px; }
+
+.guide-site-footer { background: var(--navy); padding: 28px 32px; text-align: center; font-size: 13px; color: rgba(255,255,255,0.4); letter-spacing: 0.04em; }
+.guide-site-footer span { color: var(--accent-lt, var(--teal-lt)); }
+</style>
+<link rel="stylesheet" href="shared.css">
+<style>
+  :root { --accent: var(--peach); --accent-lt: var(--peach-lt); --accent-bg: var(--peach-bg); }
+  .back-link { display:inline-flex; align-items:center; gap:5px; font-size:11px; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; color:rgba(255,255,255,0.4); text-decoration:none; margin-bottom:18px; transition:color 0.15s; }
+  .back-link:hover { color:rgba(255,255,255,0.85); }
+  .pdf-btn { display:inline-flex; align-items:center; gap:8px; margin-top:14px; background: var(--navy); color: var(--white); text-decoration:none; font-size:13px; font-weight:600; padding:10px 16px; border-radius: var(--radius-sm); transition: background 0.15s; }
+  .pdf-btn:hover { background: var(--navy-mid); }
+  .guide-intro .pdf-btn { margin-left: 0; }
+  .intro-wrap { max-width: 760px; margin: 0 auto; }
+  .guide-card p { font-size: 13.5px; color: var(--text-mid); line-height: 1.6; }
+  .guide-card p strong { color: var(--text); }
+</style>
+</head>
+<body>
+
+<header class="guide-header">
+  <div class="guide-header-inner">
+    <a href="index.html" class="back-link">← Workshop Hub</a>
+    <div class="guide-tag">Blueprint AI Reference Guide</div>
+    <h1 class="guide-title">Installing and Using Skills</h1>
+    <p class="guide-subtitle">A skill is a folder you hand the AI. Install it once, then reuse it on work you repeat.</p>
+    <div class="guide-updated">Last updated: December 4, 2026</div>
+  </div>
+</header>
+
+<div class="guide-intro">
+  <div class="intro-wrap">
+    <p>A quick reference for installing a skill, running it, and checking that it worked, in Claude or ChatGPT. Keep it open the first few times you install one. For the full walkthrough, including building and testing your own skill, see the Using Skills series on the hub.</p>
+    <a class="pdf-btn" href="skills-quick-reference.pdf" download>
+      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      Download the one-sheet (PDF)
+    </a>
+  </div>
+</div>
+
+<main class="guide-main">
+
+  <section>
+    <div class="guide-section-header">
+      <h2 class="guide-section-title">What a Skill Is</h2>
+      <p class="guide-section-desc">Reusable instructions, examples, and checks for one task. It doesn't retrain the AI or change it for anyone else.</p>
+    </div>
+    <ul class="guide-list">
+      <li><strong>Name.</strong> What you call it.</li>
+      <li><strong>Description.</strong> What the AI reads first to decide if it fits.</li>
+      <li><strong>Instructions.</strong> Loaded only when the task matches.</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="guide-callout">
+      <div class="guide-callout-label">Skill, Project, or Prompt?</div>
+      <p>A prompt covers this request. A Project or custom GPT is the desk for ongoing work. A skill is the procedure you bring to any task.</p>
+      <p>If you don't repeat the work, a saved prompt is enough.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="guide-section-header">
+      <h2 class="guide-section-title">Before You Install: Ask Four Questions</h2>
+      <p class="guide-section-desc">Run these on any skill someone else made.</p>
+    </div>
+    <ul class="guide-checklist">
+      <li>Who made it?</li>
+      <li>What does it do?</li>
+      <li>What files, tools, or services does it need?</li>
+      <li>Does it draft a result, or take an action?</li>
+    </ul>
+    <p class="guide-footnote" style="margin-top:14px;">Unfamiliar executable files or service access? Send it for review first to Lauren White.</p>
+  </section>
+
+  <section>
+    <div class="guide-callout">
+      <div class="guide-callout-label">Data Rule</div>
+      <p>Approved tools and accounts only. No confidential or student information in practice material.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="guide-section-header">
+      <h2 class="guide-section-title">Install and Run It</h2>
+      <p class="guide-section-desc">Five steps, in order.</p>
+    </div>
+    <ul class="guide-list">
+      <li><strong>1. Get it.</strong> Download it and note where it's saved.</li>
+      <li><strong>2. Install.</strong> Use the route for your platform, below.</li>
+      <li><strong>3. Confirm.</strong> Check that it shows as available.</li>
+      <li><strong>4. Start fresh.</strong> Open a new conversation so earlier messages can't change the result.</li>
+      <li><strong>5. Run it.</strong> Type <strong>/</strong> in Claude or <strong>@</strong> in ChatGPT, pick the skill, paste your notes, and make your request.</li>
+    </ul>
+    <div class="guide-card-grid" style="margin-top:22px;">
+      <div class="guide-card">
+        <div class="guide-card-title">Claude</div>
+        <p>Go to <strong>Customize &gt; Skills</strong>, click the <strong>+</strong> button, then upload a skill.</p>
+      </div>
+      <div class="guide-card">
+        <div class="guide-card-title">ChatGPT in a browser</div>
+        <p>Go to <strong>Plugins &gt; Skills</strong>, click the <strong>Add</strong> button, then upload from your computer.</p>
+      </div>
+    </div>
+    <ul class="guide-avoid-list" style="margin-top:22px;">
+      <li><strong>Pasting instructions into a chat is not installing a skill.</strong></li>
+      <li><strong>Leaving two versions installed.</strong> Building your own? Put a version in the name (my-task-skill-v1) and replace the old one.</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="guide-section-header">
+      <h2 class="guide-section-title">Did It Actually Run?</h2>
+      <p class="guide-section-desc">A good-looking answer is not proof.</p>
+    </div>
+    <ul class="guide-list">
+      <li><strong>Look for the indicator.</strong> Check for your platform's indicator of skill use.</li>
+      <li><strong>No indicator? Add a test line.</strong> Add a temporary line to the skill, such as ending with "Skill check: newsletter," then remove it.</li>
+      <li><strong>Check it yourself.</strong> A skill can tell the AI to check itself. Only you can confirm the result.</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="guide-section-header">
+      <h2 class="guide-section-title">If Something Goes Wrong</h2>
+      <p class="guide-section-desc">Match what you see to what to check.</p>
+    </div>
+    <div class="guide-card-grid">
+      <div class="guide-card">
+        <div class="guide-card-title">Skill unavailable</div>
+        <p>Check installation, enabling, and a duplicate older version.</p>
+      </div>
+      <div class="guide-card">
+        <div class="guide-card-title">Available but not used</div>
+        <p>Select it explicitly. The description may not match how you phrased the request.</p>
+      </div>
+      <div class="guide-card">
+        <div class="guide-card-title">Used, but output is poor</div>
+        <p>Check your input, the instructions, and the examples.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <p class="guide-footnote">Questions about a skill? Reach out to Lauren White. For the full series, start with <a href="using-skills-v1-the-gate.html" style="color:var(--navy-mid);">The Gate</a>.</p>
+  </section>
+
+</main>
+
+<footer class="guide-site-footer">
+  Blueprint AI Workshops &nbsp;&middot;&nbsp; <span>Installing and Using Skills</span> &nbsp;&middot;&nbsp; Reference Guide
+</footer>
+
+</body>
+</html>

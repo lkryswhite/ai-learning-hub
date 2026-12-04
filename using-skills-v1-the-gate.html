@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Using Skills · Video 1 · The Gate</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <!-- Standalone fallback: a copy of shared.css so this page renders correctly even when opened on its own
+       (chat previews, email attachments). On the site, shared.css below loads after this and wins. -->
+  <style>
+/* Blueprint AI Workshops — shared design tokens & base styles
+   Linked by every handout + the hub page. Page-specific layout/content
+   styles stay inline in each page's own <style> block. */
+
+:root {
+  --cream:        #F5EFE0;
+  --cream-dark:   #EDE4CE;
+  --navy:         #1E2B4A;
+  --navy-mid:     #2D3F6B;
+  --lavender:     #9B8EC4;
+  --lavender-lt:  #C8C0E2;
+  --lavender-bg:  #EAE6F5;
+  --teal:         #7BBFB0;
+  --teal-lt:      #A8D5CC;
+  --teal-bg:      #E2F2EF;
+  --peach:        #E8A882;
+  --peach-lt:     #F2C9AE;
+  --peach-bg:     #FAF0E8;
+  --gold:         #D4A843;
+  --gold-lt:      #E8C87A;
+  --gold-bg:      #FBF3DC;
+  --text:         #1E2B4A;
+  --text-mid:     #4A5568;
+  --text-light:   #8896A8;
+  --border:       #D8CEBC;
+  --white:        #FFFFFF;
+  --rose:         #C97A6D;
+  --rose-lt:      #E3AFA4;
+  --rose-bg:      #F8E6E1;
+  --shadow-sm:    0 1px 4px rgba(30,43,74,0.08);
+  --shadow-md:    0 4px 20px rgba(30,43,74,0.12);
+  --shadow-lg:    0 8px 40px rgba(30,43,74,0.18);
+  --radius:       12px;
+  --radius-sm:    8px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'DM Sans', system-ui, sans-serif; background: var(--cream); color: var(--text); line-height: 1.6; min-height: 100vh; }
+button { cursor: pointer; font-family: inherit; border: none; }
+
+/* Shared handout components — used verbatim across the workshop pages */
+.site-subtitle { font-size: 15px; color: rgba(255,255,255,0.4); font-style: italic; }
+.intro-strip p { max-width: 960px; margin: 0 auto; font-size: 14px; color: var(--text-mid); }
+.section-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+.reflection-card { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px; box-shadow: var(--shadow-sm); }
+.reflection-area { width: 100%; min-height: 96px; border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 12px 14px; font-family: 'DM Sans', sans-serif; font-size: 14px; color: var(--text); background: var(--cream); resize: vertical; line-height: 1.55; outline: none; transition: border-color 0.2s; }
+.reflection-area::placeholder { color: var(--text-light); font-style: italic; }
+.reflect-note { font-size: 11.5px; color: var(--text-light); margin-top: 8px; font-style: italic; }
+
+.hero-closer { background: var(--navy); border-radius: var(--radius); padding: 52px 44px; text-align: center; position: relative; overflow: hidden; }
+.hero-closer-eyebrow { font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-bottom: 14px; font-weight: 600; position: relative; }
+
+/* ── REFERENCE GUIDE COMPONENTS ──
+   Shared across the standalone reference guides (glossary, cost guide,
+   DEI prompting, PII handling). Each guide page sets --accent/--accent-lt/
+   --accent-bg to pick its color; page-specific content stays inline. */
+.guide-header { background: var(--navy); padding: 48px 40px 44px; position: relative; overflow: hidden; }
+.guide-header::before { content: ''; position: absolute; top: -60px; right: -60px; width: 280px; height: 280px; border-radius: 50%; background: var(--accent, var(--teal)); opacity: 0.16; }
+.guide-header::after { content: ''; position: absolute; bottom: -30px; right: 160px; width: 120px; height: 120px; border-radius: 50%; background: var(--accent, var(--teal)); opacity: 0.22; }
+.guide-header-inner { max-width: 760px; margin: 0 auto; position: relative; }
+.guide-tag { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent-lt, var(--teal-lt)); margin-bottom: 16px; font-weight: 600; }
+.guide-title { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(30px, 4.4vw, 44px); font-weight: 900; color: var(--white); line-height: 1.15; margin-bottom: 10px; letter-spacing: -0.01em; }
+.guide-subtitle { font-size: 14.5px; color: rgba(255,255,255,0.55); font-style: italic; max-width: 580px; line-height: 1.5; }
+.guide-updated { font-size: 11.5px; color: rgba(255,255,255,0.35); margin-top: 16px; letter-spacing: 0.02em; }
+
+.guide-intro { background: var(--accent-bg, var(--teal-bg)); border-bottom: 2px solid var(--accent-lt, var(--teal-lt)); padding: 18px 40px; }
+.guide-intro p { max-width: 760px; margin: 0 auto; font-size: 14px; color: var(--text-mid); line-height: 1.6; }
+
+.guide-main { max-width: 760px; margin: 0 auto; padding: 48px 24px 80px; display: flex; flex-direction: column; gap: 46px; }
+.guide-section-header { margin-bottom: 20px; padding-bottom: 14px; border-bottom: 1px solid var(--border); }
+.guide-section-title { font-family: 'Playfair Display', Georgia, serif; font-size: 22px; color: var(--navy); }
+.guide-section-desc { font-size: 13px; color: var(--text-light); margin-top: 4px; }
+.guide-body p { font-size: 14.5px; color: var(--text-mid); line-height: 1.7; margin-bottom: 14px; }
+.guide-body p:last-child { margin-bottom: 0; }
+.guide-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+.guide-list li { font-size: 14px; color: var(--text-mid); line-height: 1.65; padding-left: 20px; position: relative; }
+.guide-list li::before { content: '—'; position: absolute; left: 0; color: var(--accent, var(--teal)); font-weight: 700; }
+.guide-list li strong { color: var(--text); font-weight: 700; }
+
+.guide-callout { background: var(--navy); border-radius: var(--radius); padding: 32px 36px; position: relative; overflow: hidden; }
+.guide-callout::before { content: ''; position: absolute; top: -40px; right: -40px; width: 180px; height: 180px; border-radius: 50%; background: var(--accent, var(--teal)); opacity: 0.18; }
+.guide-callout-label { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent-lt, var(--teal-lt)); margin-bottom: 12px; font-weight: 700; position: relative; }
+.guide-callout p { font-size: 14.5px; color: rgba(255,255,255,0.85); line-height: 1.7; position: relative; margin-bottom: 12px; }
+.guide-callout p:last-child { margin-bottom: 0; }
+
+.guide-card-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+@media (max-width: 640px) { .guide-card-grid { grid-template-columns: 1fr; } }
+.guide-card { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px 24px; box-shadow: var(--shadow-sm); }
+.guide-card-title { font-size: 13px; font-weight: 700; color: var(--accent, var(--teal)); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 10px; }
+
+.guide-checklist { list-style: none; display: flex; flex-direction: column; gap: 10px; background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px 28px; box-shadow: var(--shadow-sm); }
+.guide-checklist li { font-size: 13.5px; color: var(--text-mid); line-height: 1.5; padding-left: 28px; position: relative; }
+.guide-checklist li::before { content: ''; position: absolute; left: 0; top: 1px; width: 15px; height: 15px; border: 1.5px solid var(--accent, var(--teal)); border-radius: 4px; }
+
+.guide-prompt-box { background: var(--cream); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 18px 20px; position: relative; }
+.guide-prompt-label { font-size: 11px; font-weight: 700; color: var(--accent, var(--teal)); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 10px; }
+.guide-prompt-text { font-size: 13.5px; color: var(--text-mid); line-height: 1.65; white-space: pre-wrap; font-family: 'DM Sans', sans-serif; }
+.guide-copy-btn { margin-top: 14px; display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; color: var(--accent, var(--teal)); background: none; border: 1px solid var(--accent-lt, var(--teal-lt)); border-radius: 8px; padding: 6px 14px; cursor: pointer; transition: all 0.15s; }
+.guide-copy-btn:hover { background: var(--accent-bg, var(--teal-bg)); }
+.guide-copy-btn.copied { color: #22c55e; border-color: #22c55e; }
+
+.guide-avoid-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+.guide-avoid-list li { font-size: 14px; color: var(--text-mid); line-height: 1.65; padding-left: 22px; position: relative; }
+.guide-avoid-list li::before { content: '✕'; position: absolute; left: 0; top: 1px; color: #dc6b6b; font-weight: 700; font-size: 12px; }
+.guide-avoid-list li strong { color: var(--text); font-weight: 700; }
+
+.guide-sources { background: var(--cream-dark); border-radius: var(--radius); padding: 24px 28px; }
+.guide-sources-title { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-light); font-weight: 700; margin-bottom: 14px; }
+.guide-sources ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.guide-sources a { color: var(--navy-mid); font-size: 13px; text-decoration: underline; text-decoration-color: var(--border); }
+.guide-sources a:hover { text-decoration-color: var(--navy-mid); }
+.guide-footnote { font-size: 13px; color: var(--text-light); font-style: italic; margin-top: -8px; }
+
+.guide-site-footer { background: var(--navy); padding: 28px 32px; text-align: center; font-size: 13px; color: rgba(255,255,255,0.4); letter-spacing: 0.04em; }
+.guide-site-footer span { color: var(--accent-lt, var(--teal-lt)); }
+  </style>
+  <link rel="stylesheet" href="shared.css">
+  <style>
+
+    :root { --acc: var(--lavender); --acc-lt: var(--lavender-lt); --acc-bg: var(--lavender-bg); --acc-ink: #4B3F7A; }
+
+    .site-header { background: var(--navy); padding: 48px 40px 44px; position: relative; overflow: hidden; }
+    .site-header::before { content: ''; position: absolute; top: -60px; right: -60px; width: 280px; height: 280px; border-radius: 50%; background: var(--acc); opacity: 0.2; }
+    .site-header::after { content: ''; position: absolute; bottom: -30px; right: 160px; width: 120px; height: 120px; border-radius: 50%; background: var(--gold); opacity: 0.2; }
+    .header-inner { max-width: 960px; margin: 0 auto; position: relative; }
+    .back-link { display:inline-flex; align-items:center; gap:5px; font-size:11px; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; color:rgba(255,255,255,0.4); text-decoration:none; margin-bottom:18px; transition:color 0.15s; }
+    .back-link:hover { color:rgba(255,255,255,0.85); }
+    .series-tag { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--acc-lt); margin-bottom: 16px; font-weight: 600; }
+    .site-title { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(38px, 5.5vw, 60px); font-weight: 900; color: var(--white); line-height: 1.05; margin-bottom: 10px; letter-spacing: -0.02em; }
+    .site-title span { color: var(--gold-lt); }
+
+    .intro-strip { background: var(--acc-bg); border-bottom: 2px solid var(--acc-lt); padding: 16px 40px; }
+
+    main { max-width: 960px; margin: 0 auto; padding: 56px 24px 80px; }
+    .block { margin-bottom: 60px; }
+
+    .section-label { font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--text-light); margin-bottom: 8px; font-weight: 600; display: flex; align-items: center; gap: 10px; }
+    .section-sub { font-size: 13px; color: var(--text-light); font-style: italic; margin-bottom: 22px; }
+    .section-label + .reframe-block, .section-label + .quote-banner { margin-top: 14px; }
+
+    /* REFRAME */
+    .reframe-block { background: var(--navy); border-radius: var(--radius); padding: 44px 48px; position: relative; overflow: hidden; }
+    .reframe-block::before { content: ''; position: absolute; top: -50px; right: -50px; width: 240px; height: 240px; border-radius: 50%; background: var(--acc); opacity: 0.18; }
+    .reframe-block::after { content: ''; position: absolute; bottom: -20px; right: 100px; width: 100px; height: 100px; border-radius: 50%; background: var(--gold); opacity: 0.18; }
+    .reframe-eyebrow { font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold-lt); margin-bottom: 14px; font-weight: 600; position: relative; }
+    .reframe-headline { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(22px, 3vw, 32px); color: var(--white); line-height: 1.25; margin-bottom: 28px; font-weight: 700; position: relative; }
+    .reframe-headline em { color: var(--gold-lt); font-style: normal; }
+    .reframe-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; position: relative; }
+    @media (max-width: 560px) { .reframe-cols { grid-template-columns: 1fr; } .reframe-block { padding: 32px 26px; } }
+    .reframe-col { border-radius: var(--radius-sm); padding: 18px 20px; }
+    .reframe-col.left { background: rgba(255,255,255,0.07); }
+    .reframe-col.right { background: rgba(155,142,196,0.24); }
+    .reframe-col-label { font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.45); margin-bottom: 8px; font-weight: 600; }
+    .reframe-col.right .reframe-col-label { color: var(--acc-lt); }
+    .reframe-col-text { font-size: 14px; color: rgba(255,255,255,0.78); line-height: 1.55; }
+    .reframe-col.right .reframe-col-text { color: rgba(255,255,255,0.92); }
+    .reframe-col-text code, .mono { font-family: 'Courier New', monospace; font-size: 0.95em; }
+
+    /* TABLE */
+    .anatomy-table { width: 100%; border-collapse: separate; border-spacing: 0; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-sm); }
+    .anatomy-table thead tr { background: var(--navy); }
+    .anatomy-table thead th { padding: 14px 20px; text-align: left; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.45); font-weight: 600; }
+    .anatomy-table thead th:first-child { color: var(--gold-lt); }
+    .anatomy-table tbody tr { background: var(--white); }
+    .anatomy-table tbody tr:nth-child(even) { background: #FAFAF8; }
+    .anatomy-table tbody tr:hover { background: var(--acc-bg); }
+    .anatomy-table td { padding: 16px 20px; font-size: 13.5px; vertical-align: top; line-height: 1.55; border-top: 1px solid var(--border); color: var(--text-mid); }
+    .anatomy-table td:first-child { font-weight: 700; color: var(--acc-ink); font-size: 12px; letter-spacing: 0.04em; white-space: nowrap; }
+    .anatomy-table td.ex { font-style: italic; color: var(--text-light); font-size: 13px; }
+    @media (max-width: 600px) { .anatomy-table td, .anatomy-table thead th { padding: 12px 12px; } .anatomy-table td:first-child { white-space: normal; } }
+    .table-note { font-size: 13px; color: var(--text-mid); line-height: 1.6; background: var(--white); border: 1px solid var(--border); border-left: 3px solid var(--gold); border-radius: var(--radius-sm); padding: 12px 14px; margin-top: 14px; }
+    .table-note strong { color: var(--text); }
+
+    /* PROCESS STEPS */
+    .process-row { display: grid; grid-template-columns: repeat(var(--cols, 3), 1fr); gap: 16px; }
+    @media (max-width: 780px) { .process-row { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 520px) { .process-row { grid-template-columns: 1fr; } }
+    .process-step { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px 20px 20px; box-shadow: var(--shadow-sm); }
+    .process-step.gate { border: 2px solid var(--gold); }
+    .step-num { width: 28px; height: 28px; border-radius: 50%; background: var(--acc); color: var(--white); font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-bottom: 12px; }
+    .process-step.gate .step-num { background: var(--gold); }
+    .step-kicker { font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); font-weight: 700; margin-bottom: 4px; }
+    .step-title { font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 6px; line-height: 1.35; }
+    .step-body { font-size: 13.5px; color: var(--text-mid); line-height: 1.55; }
+
+    /* FOUR-COLOR CARDS */
+    .qcards-grid { display: grid; grid-template-columns: repeat(var(--cols, 4), 1fr); gap: 14px; }
+    @media (max-width: 780px) { .qcards-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 460px) { .qcards-grid { grid-template-columns: 1fr; } }
+    .qcard { border-radius: var(--radius); padding: 18px; }
+    .qcard:nth-child(4n+1) { background: var(--teal-bg); }
+    .qcard:nth-child(4n+2) { background: var(--lavender-bg); }
+    .qcard:nth-child(4n+3) { background: var(--peach-bg); }
+    .qcard:nth-child(4n+4) { background: var(--gold-bg); }
+    .qcard-label { font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 700; margin-bottom: 8px; }
+    .qcard:nth-child(4n+1) .qcard-label { color: #3E8576; }
+    .qcard:nth-child(4n+2) .qcard-label { color: #6B5FA0; }
+    .qcard:nth-child(4n+3) .qcard-label { color: #B86B42; }
+    .qcard:nth-child(4n+4) .qcard-label { color: #9C7A22; }
+    .qcard-title { font-size: 14.5px; font-weight: 700; color: var(--text); margin-bottom: 6px; line-height: 1.35; }
+    .qcard-desc { font-size: 13px; color: var(--text-mid); line-height: 1.5; }
+
+    /* DECISION CARDS */
+    .decision-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    @media (max-width: 640px) { .decision-grid { grid-template-columns: 1fr; } }
+    .decision-card { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 26px; box-shadow: var(--shadow-sm); transition: box-shadow 0.2s; }
+    .decision-card:hover { box-shadow: var(--shadow-md); }
+    .decision-icon { width: 42px; height: 42px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 20px; margin-bottom: 16px; background: var(--acc-bg); }
+    .decision-card.alt .decision-icon { background: var(--cream-dark); }
+    .decision-title { font-family: 'Playfair Display', Georgia, serif; font-size: 18px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+    .decision-sub { font-size: 12px; color: var(--text-light); font-style: italic; margin-bottom: 16px; }
+    .decision-list { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+    .decision-list li { font-size: 13.5px; color: var(--text-mid); line-height: 1.5; padding-left: 20px; position: relative; }
+    .decision-list li::before { content: '✓'; position: absolute; left: 0; top: 1px; color: var(--acc); font-weight: 700; font-size: 12px; }
+    .decision-card.alt .decision-list li::before { content: '✕'; color: #C97A6D; font-size: 11px; top: 2px; }
+    ol.decision-list { counter-reset: s; }
+    ol.decision-list li { counter-increment: s; padding-left: 28px; }
+    ol.decision-list li::before, .decision-card.alt ol.decision-list li::before { content: counter(s); width: 19px; height: 19px; border-radius: 5px; background: var(--navy); color: var(--white); font-size: 11px; display: flex; align-items: center; justify-content: center; top: 1px; }
+
+    /* BEFORE → AFTER */
+    .negation-box { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px 28px; box-shadow: var(--shadow-sm); }
+    .negation-title { font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--text-light); margin-bottom: 14px; font-weight: 600; }
+    .negation-row { display: grid; grid-template-columns: 1fr 32px 1fr; gap: 10px; align-items: center; }
+    .negation-row + .negation-row { margin-top: 12px; }
+    @media (max-width: 560px) { .negation-row { grid-template-columns: 1fr; } .neg-arrow { transform: rotate(90deg); } }
+    .neg-pill { padding: 12px 16px; border-radius: var(--radius-sm); font-size: 13.5px; line-height: 1.45; }
+    .neg-pill.bad { background: #FEF2F2; border: 1px solid #FECACA; color: #991B1B; }
+    .neg-pill.good { background: var(--acc-bg); border: 1px solid var(--acc-lt); color: var(--acc-ink); font-weight: 600; }
+    .neg-tag { display: block; font-size: 9.5px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 700; opacity: 0.7; margin-bottom: 3px; }
+    .neg-arrow { text-align: center; color: var(--text-light); font-size: 18px; font-weight: bold; }
+    .negation-note { font-size: 12.5px; color: var(--text-light); margin-top: 14px; font-style: italic; }
+
+    /* PROMPT / STEAL CARD */
+    .steal-card { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow-md); overflow: hidden; }
+    .steal-card-header { background: var(--navy); padding: 22px 26px; position: relative; overflow: hidden; }
+    .steal-card-header::after { content: ''; position: absolute; top: -20px; right: -20px; width: 100px; height: 100px; border-radius: 50%; background: var(--gold); opacity: 0.18; }
+    .steal-eyebrow { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold-lt); font-weight: 600; margin-bottom: 8px; position: relative; }
+    .steal-headline { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(18px, 2.3vw, 23px); color: var(--white); font-weight: 700; line-height: 1.3; position: relative; }
+    .steal-card-body { padding: 26px; }
+    .steal-intro { font-size: 13.5px; color: var(--text-mid); line-height: 1.6; margin-bottom: 18px; }
+    .prompt-wrap { background: var(--cream); border: 1px solid var(--border); border-radius: var(--radius-sm); overflow: hidden; }
+    .prompt-wrap + .prompt-wrap, .prompt-wrap + details { margin-top: 16px; }
+    .prompt-header { background: var(--navy); padding: 10px 16px; }
+    .prompt-label { font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.5); font-weight: 600; }
+    .prompt-body { padding: 18px; }
+    .prompt-text { font-family: 'Courier New', monospace; font-size: 13.5px; line-height: 1.7; color: var(--text); white-space: pre-wrap; word-break: break-word; }
+    .copy-btn { background: var(--acc); color: var(--white); border: none; padding: 9px 16px; border-radius: var(--radius-sm); font-size: 12px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; transition: background 0.18s; margin-top: 14px; }
+    .copy-btn:hover { background: var(--navy-mid); }
+    .copy-btn.copied { background: #4A9C8C; }
+    .steal-note { font-size: 12.5px; color: var(--text-light); font-style: italic; margin-top: 16px; line-height: 1.55; }
+    details.example { margin-top: 16px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--white); }
+    details.example summary { cursor: pointer; padding: 12px 16px; font-size: 13px; font-weight: 600; color: var(--acc-ink); list-style: none; }
+    details.example summary::-webkit-details-marker { display: none; }
+    details.example summary::before { content: '▸ '; }
+    details.example[open] summary::before { content: '▾ '; }
+    details.example .prompt-wrap { margin: 0 16px 16px; }
+
+    /* CALLOUT GUARDRAILS */
+    .guardrails-grid { display: grid; grid-template-columns: repeat(var(--cols, 2), 1fr); gap: 16px; }
+    @media (max-width: 700px) { .guardrails-grid { grid-template-columns: 1fr; } }
+    .guardrail-card { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px 22px; box-shadow: var(--shadow-sm); }
+    .guardrail-card.warn { border-left: 3px solid var(--peach); }
+    .guardrail-card.tip  { border-left: 3px solid var(--acc); }
+    .guardrail-card.gold { border-left: 3px solid var(--gold); }
+    .guardrail-icon { font-size: 20px; margin-bottom: 8px; }
+    .guardrail-title { font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+    .guardrail-body { font-size: 13.5px; color: var(--text-mid); line-height: 1.55; }
+
+    /* INTERACTIVE CHECKLIST */
+    .checklist-card { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px 26px; box-shadow: var(--shadow-sm); }
+    .checklist { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    .checklist label { display: flex; align-items: flex-start; gap: 12px; cursor: pointer; font-size: 14px; color: var(--text); line-height: 1.5; width: 100%; }
+    .checklist input[type="checkbox"] { appearance: none; -webkit-appearance: none; width: 18px; height: 18px; border: 2px solid var(--border); border-radius: 5px; flex-shrink: 0; margin-top: 2px; cursor: pointer; position: relative; background: var(--white); transition: border-color 0.15s, background 0.15s; }
+    .checklist input[type="checkbox"]:checked { background: var(--acc); border-color: var(--acc); }
+    .checklist input[type="checkbox"]:checked::after { content: ''; position: absolute; left: 4px; top: 2px; width: 7px; height: 4px; border-left: 2px solid var(--white); border-bottom: 2px solid var(--white); transform: rotate(-45deg); }
+    .checklist label:has(input:checked) span { text-decoration: line-through; color: var(--text-light); }
+    .checklist-note { font-size: 12.5px; color: var(--text-light); font-style: italic; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border); line-height: 1.55; }
+    .checklist-note strong { color: var(--text-mid); font-style: normal; }
+
+    /* QUOTE */
+    .quote-banner { background: var(--navy); border-radius: var(--radius); padding: 40px 48px; text-align: center; position: relative; overflow: hidden; }
+    .quote-banner::before { content: ''; position: absolute; top: -40px; left: -40px; width: 180px; height: 180px; border-radius: 50%; background: var(--gold); opacity: 0.14; }
+    .quote-banner::after { content: ''; position: absolute; bottom: -30px; right: -20px; width: 140px; height: 140px; border-radius: 50%; background: var(--acc); opacity: 0.2; }
+    .quote-text { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(19px, 2.6vw, 26px); color: var(--white); line-height: 1.4; font-weight: 700; position: relative; max-width: 660px; margin: 0 auto; }
+    .quote-text em { color: var(--gold-lt); font-style: italic; }
+    .quote-attr { font-size: 12px; color: rgba(255,255,255,0.45); font-style: italic; margin-top: 16px; position: relative; }
+
+    /* NOTE BOX (gold) */
+    .note-box { background: var(--gold-bg); border-left: 3px solid var(--gold); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; padding: 14px 18px; font-size: 13.5px; color: var(--text-mid); line-height: 1.6; margin-top: 18px; }
+    .note-box strong { color: var(--text); }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+    @media (max-width: 700px) { .two-col { grid-template-columns: 1fr; } }
+
+    /* ITER CARDS (three colored moves) */
+    .iter-cards { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
+    @media (max-width: 680px) { .iter-cards { grid-template-columns: 1fr; } }
+    .iter-card { border-radius: var(--radius); padding: 22px; }
+    .iter-card:nth-child(1) { background: var(--lavender-bg); }
+    .iter-card:nth-child(2) { background: var(--teal-bg); }
+    .iter-card:nth-child(3) { background: var(--peach-bg); }
+    .iter-num { width: 28px; height: 28px; border-radius: 50%; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-bottom: 12px; color: var(--white); }
+    .iter-card:nth-child(1) .iter-num { background: var(--lavender); }
+    .iter-card:nth-child(2) .iter-num { background: var(--teal); }
+    .iter-card:nth-child(3) .iter-num { background: var(--peach); }
+    .iter-title { font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+    .iter-desc { font-size: 13px; color: var(--text-mid); line-height: 1.5; }
+    .iter-example { margin-top: 10px; font-size: 12.5px; font-style: italic; color: var(--text-light); line-height: 1.5; padding-top: 10px; border-top: 1px solid rgba(30,43,74,0.1); }
+
+    /* DO THIS TODAY */
+    .today-block { background: var(--navy); border-radius: var(--radius); padding: 36px 40px; position: relative; overflow: hidden; }
+    .today-block::before { content: ''; position: absolute; top: -60px; right: -60px; width: 220px; height: 220px; border-radius: 50%; background: var(--gold); opacity: 0.12; }
+    .today-eyebrow { font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold-lt); margin-bottom: 10px; font-weight: 600; position: relative; }
+    .today-headline { font-family: 'Playfair Display', Georgia, serif; font-size: 20px; color: var(--white); font-weight: 700; margin-bottom: 22px; line-height: 1.3; position: relative; }
+    .today-steps { list-style: none; display: flex; flex-direction: column; gap: 12px; position: relative; }
+    .today-step { display: flex; align-items: flex-start; gap: 14px; }
+    .today-num { width: 24px; height: 24px; border-radius: 50%; background: var(--gold); color: var(--navy); font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; }
+    .today-step span { font-size: 14px; color: rgba(255,255,255,0.85); line-height: 1.55; }
+    @media (max-width: 560px) { .today-block { padding: 28px 24px; } }
+
+    /* QUIZ (same pattern as Automating Repetitive Tasks) */
+    .quiz-section { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow-sm); overflow: hidden; }
+    .quiz-intro-bar { background: var(--navy); padding: 20px 28px 18px; position: relative; overflow: hidden; }
+    .quiz-intro-bar::after { content: ''; position: absolute; top: -30px; right: -30px; width: 120px; height: 120px; border-radius: 50%; background: var(--acc); opacity: 0.2; }
+    .quiz-intro-heading { font-family: 'Playfair Display', Georgia, serif; font-size: 18px; color: var(--white); font-weight: 700; margin-bottom: 4px; position: relative; }
+    .quiz-intro-sub { font-size: 13px; color: rgba(255,255,255,0.45); font-style: italic; position: relative; }
+    .quiz-questions { padding: 8px 0; }
+    .quiz-item { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 28px; border-bottom: 1px solid var(--border); transition: background 0.15s; }
+    .quiz-item:last-child { border-bottom: none; }
+    .quiz-item.answered-yes { background: var(--acc-bg); }
+    .quiz-item.answered-no  { background: var(--cream); }
+    .quiz-q { font-size: 14.5px; color: var(--text); line-height: 1.45; flex: 1; }
+    .quiz-q-num { font-size: 11px; font-weight: 700; color: var(--text-light); margin-right: 10px; letter-spacing: 0.05em; }
+    .quiz-gate { font-size: 9.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); margin-left: 8px; }
+    .quiz-btns { display: flex; gap: 6px; flex-shrink: 0; }
+    .quiz-btn { padding: 7px 18px; border-radius: 20px; font-size: 13px; font-weight: 600; border: 1.5px solid var(--border); background: var(--white); color: var(--text-mid); transition: all 0.15s; }
+    .quiz-btn:hover { border-color: var(--acc); color: var(--acc); }
+    .quiz-btn.selected-yes { background: var(--acc); border-color: var(--acc); color: var(--white); }
+    .quiz-btn.selected-no  { background: var(--cream-dark); border-color: var(--border); color: var(--text-light); }
+    @media (max-width: 520px) { .quiz-item { flex-direction: column; align-items: flex-start; padding: 14px 20px; } }
+    .quiz-result-area { border-top: 2px solid var(--border); padding: 22px 28px 24px; background: var(--cream); }
+    .quiz-score-row { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+    .quiz-score-label { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-light); white-space: nowrap; }
+    .quiz-score-track { flex: 1; height: 8px; background: var(--border); border-radius: 4px; overflow: hidden; }
+    .quiz-score-fill { height: 100%; border-radius: 4px; background: var(--acc); transition: width 0.35s cubic-bezier(.4,0,.2,1); width: 0%; }
+    .quiz-score-num { font-size: 18px; font-weight: 700; color: var(--text); white-space: nowrap; min-width: 36px; text-align: right; }
+    .quiz-verdict { border-radius: var(--radius-sm); padding: 14px 18px; font-size: 14.5px; line-height: 1.55; display: none; }
+    .quiz-verdict.visible { display: block; }
+    .quiz-verdict-title { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 5px; }
+    .quiz-verdict-body { color: var(--text-mid); }
+    .quiz-verdict.v-low  { background: var(--peach-bg); border: 1px solid var(--peach-lt); }
+    .quiz-verdict.v-low .quiz-verdict-title { color: #B86B42; }
+    .quiz-verdict.v-mid  { background: var(--gold-bg); border: 1px solid var(--gold-lt); }
+    .quiz-verdict.v-mid .quiz-verdict-title { color: #9C7A22; }
+    .quiz-verdict.v-high { background: var(--teal-bg); border: 1px solid var(--teal-lt); }
+    .quiz-verdict.v-high .quiz-verdict-title { color: #3E8576; }
+    .quiz-reset-btn { margin-top: 14px; background: none; border: 1.5px solid var(--border); color: var(--text-light); font-size: 12px; padding: 6px 14px; border-radius: 20px; display: none; }
+    .quiz-reset-btn.visible { display: inline-flex; }
+    .quiz-reset-btn:hover { border-color: var(--text-mid); color: var(--text-mid); }
+
+    /* REFLECTION */
+    .reflection-nudge { font-size: 15px; color: var(--text-mid); font-style: italic; line-height: 1.65; margin-bottom: 16px; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
+    .reflection-area:focus { border-color: var(--acc); }
+
+    /* HERO CLOSER */
+    .hero-closer::before { content: ''; position: absolute; bottom: -60px; left: -60px; width: 260px; height: 260px; border-radius: 50%; background: var(--acc); opacity: 0.18; }
+    .hero-closer::after { content: ''; position: absolute; top: -30px; right: -30px; width: 160px; height: 160px; border-radius: 50%; background: var(--gold); opacity: 0.16; }
+    .hero-closer-text { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(28px, 4.5vw, 44px); color: var(--white); line-height: 1.2; font-weight: 900; position: relative; }
+    .hero-closer-text em { color: var(--gold-lt); font-style: italic; }
+    .hero-closer-sub { font-size: 15px; color: rgba(255,255,255,0.55); font-style: italic; margin-top: 14px; position: relative; }
+    .hero-next { display: inline-block; margin-top: 26px; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 700; color: var(--acc-lt); text-decoration: none; position: relative; border-bottom: 1px solid rgba(200,192,226,0.4); padding-bottom: 3px; }
+    .hero-next:hover { color: var(--white); }
+    .series-recap { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 18px; margin-top: 24px; position: relative; }
+    .recap-item { font-size: 12.5px; color: rgba(255,255,255,0.5); display: flex; align-items: center; gap: 6px; }
+    .recap-item::before { content: '✓'; color: var(--acc-lt); font-weight: 700; }
+
+    /* FOOTER */
+    .site-footer { background: var(--navy); color: rgba(255,255,255,0.35); padding: 28px 40px; font-size: 12px; letter-spacing: 0.04em; text-align: center; }
+    .site-footer span { color: var(--acc-lt); }
+
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="index.html" class="back-link">← Workshop Hub</a>
+    <div class="series-tag">Blueprint AI Workshop · Skills in Claude &amp; ChatGPT · Video 1 of 4</div>
+    <h1 class="site-title">The <span>Gate.</span></h1>
+    <p class="site-subtitle">What a Skill Is · Is It a Skill? · The Task Brief</p>
+  </div>
+</header>
+
+<div class="intro-strip">
+  <p>Use this after watching Part 1. It covers what a skill is, how to tell whether a task deserves one, and the brief you'll build from. Come back to it any time you're deciding between a skill, a Project, and a saved prompt.</p>
+</div>
+
+<main>
+
+  <div class="block">
+    <div class="section-label">The reframe</div>
+    <div class="reframe-block">
+      <div class="reframe-eyebrow">The core idea</div>
+      <div class="reframe-headline">A Project is the desk.<br>A skill is <em>the written procedure you bring to it.</em></div>
+      <div class="reframe-cols">
+        <div class="reframe-col left">
+          <div class="reframe-col-label">A Project</div>
+          <div class="reframe-col-text">Context, materials, and instructions for one ongoing body of work. It stays in one place.</div>
+        </div>
+        <div class="reframe-col right">
+          <div class="reframe-col-label">A skill</div>
+          <div class="reframe-col-text">A folder you hand the AI: reusable instructions, examples, and checks for one task. It goes with you to any conversation, and you can share it.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="section-label">What's in the folder</div>
+    <table class="anatomy-table" style="margin-top:14px">
+      <thead><tr><th>Piece</th><th>What it does</th><th>Newsletter example</th></tr></thead>
+      <tbody>
+        <tr><td>Name</td><td>What the skill is called. Keep it the same in every version.</td><td class="ex">newsletter</td></tr>
+        <tr><td>Description</td><td>The short text the AI reads to decide whether to use the skill. It says what the skill is for <strong>and what it's not for</strong>.</td><td class="ex">Drafts monthly newsletter blurbs from project notes. Not for marketing copy.</td></tr>
+        <tr><td>Instructions</td><td>The procedure: rules, format, and checks. Loaded only when the skill is used.</td><td class="ex">Keep stage words like "pilot" and "planned" exactly as the notes say.</td></tr>
+        <tr><td>Examples</td><td>A <span style="font-family:'Courier New',monospace">references/</span> file with good past results to copy the structure from.</td><td class="ex">Past blurbs that hit the mark.</td></tr>
+      </tbody>
+    </table>
+    <div class="note-box"><strong>How it gets used:</strong> the AI sees every skill's short description. When your request seems to match one, it loads the full instructions. You can also pick a skill yourself. A skill guides the AI when it's in use. It doesn't retrain the AI or change it for anyone else.</div>
+  </div>
+
+  <div class="block">
+    <div class="section-label">Is this a skill?</div>
+    <div class="quiz-section" style="margin-top:14px">
+      <div class="quiz-intro-bar">
+        <div class="quiz-intro-heading">Pick a task. Answer four questions.</div>
+        <div class="quiz-intro-sub">These are prompts for judgment, not a scoring rule.</div>
+      </div>
+      <div class="quiz-questions">
+      <div class="quiz-item">
+        <span class="quiz-q"><span class="quiz-q-num">01</span>Does the task recur?</span>
+        <div class="quiz-btns">
+          <button class="quiz-btn" onclick="answerQuiz(0, true, this)">Yes</button>
+          <button class="quiz-btn" onclick="answerQuiz(0, false, this)">No</button>
+        </div>
+      </div>
+      <div class="quiz-item">
+        <span class="quiz-q"><span class="quiz-q-num">02</span>Do the method, decisions, or format matter?</span>
+        <div class="quiz-btns">
+          <button class="quiz-btn" onclick="answerQuiz(1, true, this)">Yes</button>
+          <button class="quiz-btn" onclick="answerQuiz(1, false, this)">No</button>
+        </div>
+      </div>
+      <div class="quiz-item">
+        <span class="quiz-q"><span class="quiz-q-num">03</span>Do you repeat the same instructions or corrections?</span>
+        <div class="quiz-btns">
+          <button class="quiz-btn" onclick="answerQuiz(2, true, this)">Yes</button>
+          <button class="quiz-btn" onclick="answerQuiz(2, false, this)">No</button>
+        </div>
+      </div>
+      <div class="quiz-item">
+        <span class="quiz-q"><span class="quiz-q-num">04</span>Can you recognize an acceptable result?<span class="quiz-gate">The gate</span></span>
+        <div class="quiz-btns">
+          <button class="quiz-btn" onclick="answerQuiz(3, true, this)">Yes</button>
+          <button class="quiz-btn" onclick="answerQuiz(3, false, this)">No</button>
+        </div>
+      </div>
+      </div>
+      <div class="quiz-result-area">
+        <div class="quiz-score-row">
+          <span class="quiz-score-label">Yes count</span>
+          <div class="quiz-score-track"><div class="quiz-score-fill" id="quizScoreFill"></div></div>
+          <span class="quiz-score-num" id="quizScoreNum">— / 4</span>
+        </div>
+        <div class="quiz-verdict v-low" id="verdictGate">
+          <div class="quiz-verdict-title">Define "good" first</div>
+          <div class="quiz-verdict-body">If you can't recognize an acceptable result, nothing else matters yet. Write down what good looks like before you package the process.</div>
+        </div>
+        <div class="quiz-verdict v-mid" id="verdictPrompt">
+          <div class="quiz-verdict-title">A saved prompt is probably enough</div>
+          <div class="quiz-verdict-body">Nothing here needs to travel across conversations or be shared as a unit. Save the prompt, and come back if the task starts recurring or you keep making the same corrections.</div>
+        </div>
+        <div class="quiz-verdict v-high" id="verdictSkill">
+          <div class="quiz-verdict-title">Build a skill</div>
+          <div class="quiz-verdict-body">Four for four, same as the newsletter. Fill out the task brief below. It becomes your starter prompt in Part 3.</div>
+        </div>
+        <button class="quiz-reset-btn" id="quizResetBtn" onclick="resetQuiz()">↺ Reset</button>
+      </div>
+    </div>
+    <div class="note-box"><strong>Good candidates:</strong> monthly newsletter blurbs, meeting follow-ups, recurring updates, reviews against a checklist. <strong>Poor candidates:</strong> a one-off analysis of a unique document, or "write something creative and different every time."</div>
+  </div>
+
+  <div class="block">
+    <div class="section-label">Write the task brief</div>
+    <div class="section-sub">Your brief becomes your skill. Write it before you build anything.</div>
+    <div class="prompt-wrap">
+          <div class="prompt-header"><span class="prompt-label">Task brief template</span></div>
+          <div class="prompt-body">
+            <pre class="prompt-text" id="p-brief">TASK BRIEF: [name of the recurring task]
+
+1. Recurring task: [what you do, and how often]
+2. Inputs and finished output: [what you start with → what you hand off]
+3. Observable requirements (2–3): [things you could check against the output]
+4. Current workflow and time: [how you do it today, and roughly how long it takes]
+5. Realistic input: [one real example of what you start with]
+6. Acceptable result: [one example of output you&#x27;d accept]
+7. Success criteria: [how you&#x27;ll know the skill is working]
+
+Leave alone: [one nearby task this skill should NOT handle]</pre>
+            <button class="copy-btn" id="cb-brief" onclick="copyPrompt('p-brief','cb-brief')"><svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg> Copy template</button>
+          </div>
+        </div>
+    <div class="negation-box" style="margin-top:20px">
+      <div class="negation-title">Key nuance: requirements you can check</div>
+      <div class="negation-row">
+        <div class="neg-pill bad" style="text-decoration:line-through">"Make it professional."</div>
+        <div class="neg-arrow">→</div>
+        <div class="neg-pill good">"List an owner only when one is stated in the notes."</div>
+      </div>
+      <p class="negation-note">Write down how long the task takes you today (item 4). That's your baseline for testing in Part 4. Without it, you're guessing.</p>
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="section-label">Know your data rules</div>
+    <div class="guardrails-grid" style="--cols:3; margin-top:14px">
+      <div class="guardrail-card gold"><div class="guardrail-icon">✅</div><div class="guardrail-title">Approved tools only</div><div class="guardrail-body">Use only AI tools Blueprint has approved.</div></div>
+      <div class="guardrail-card gold"><div class="guardrail-icon">🔑</div><div class="guardrail-title">Your Blueprint account</div><div class="guardrail-body">Sign in with your blueprintprep.com account.</div></div>
+      <div class="guardrail-card warn"><div class="guardrail-icon">🔒</div><div class="guardrail-title">No confidential data</div><div class="guardrail-body">Don't paste confidential or student information. Use fictional or cleared material for practice.</div></div>
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="section-label">Do this today</div>
+    <div class="today-block" style="margin-top:14px">
+      <div class="today-eyebrow">Try It</div>
+      <div class="today-headline">Pick one recurring task from your own work and run it through the gate.</div>
+      <ul class="today-steps">
+        <li class="today-step"><span class="today-num">1</span><span>Answer the four questions above for that task. Be honest about question 4.</span></li>
+        <li class="today-step"><span class="today-num">2</span><span>If it passes, copy the task brief template and fill it in.</span></li>
+        <li class="today-step"><span class="today-num">3</span><span>Time yourself the next time you do the task the old way. That's your baseline.</span></li>
+        <li class="today-step"><span class="today-num">4</span><span>Save one realistic input and one result you'd accept. You'll need both in Part 3.</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="section-label">Reflect</div>
+    <div class="reflection-card" style="margin-top:14px">
+      <div class="reflection-nudge">Think of a task where you keep making the same correction to AI output. What's the correction, and could you write it as a rule?</div>
+      <textarea class="reflection-area" id="reflectArea" placeholder="Write here — your notes stay in this tab..." oninput="saveReflection()"></textarea>
+      <p class="reflect-note">Nothing is saved anywhere except this browser tab.</p>
+    </div>
+  </div>
+
+  <div class="hero-closer">
+    <div class="hero-closer-eyebrow">If you remember nothing else from this video</div>
+    <div class="hero-closer-text">Build a skill for work you repeat<br><em>and can judge.</em></div>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  Blueprint AI Workshops &nbsp;&middot;&nbsp; <span>Skills in Claude &amp; ChatGPT</span> &nbsp;&middot;&nbsp; Video 1 of 4
+</footer>
+
+<script>
+  function copyPrompt(preId, btnId) {
+    var text = document.getElementById(preId).textContent;
+    var btn = document.getElementById(btnId), orig = btn.innerHTML;
+    function done() {
+      btn.innerHTML = '<svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg> Copied!';
+      btn.classList.add('copied');
+      setTimeout(function() { btn.innerHTML = orig; btn.classList.remove('copied'); }, 2000);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(fallback);
+    } else { fallback(); }
+    function fallback() {
+      var ta = document.createElement('textarea'); ta.value = text; ta.style.cssText = 'position:fixed;opacity:0';
+      document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); done(); } catch (e) {} document.body.removeChild(ta);
+    }
+  }
+  function saveReflection() { try { localStorage.setItem('bp-skills-p1-reflect', document.getElementById('reflectArea').value); } catch(e) {} }
+  (function() { try { var s = localStorage.getItem('bp-skills-p1-reflect'); if (s) document.getElementById('reflectArea').value = s; } catch(e) {} })();
+</script>
+
+<script>
+  var qa = [null, null, null, null];
+  function answerQuiz(i, yes, btn) {
+    qa[i] = yes;
+    var row = btn.closest('.quiz-item'), b = row.querySelectorAll('.quiz-btn');
+    b[0].className = 'quiz-btn' + (yes ? ' selected-yes' : '');
+    b[1].className = 'quiz-btn' + (!yes ? ' selected-no' : '');
+    row.className = 'quiz-item ' + (yes ? 'answered-yes' : 'answered-no');
+    renderQuiz();
+  }
+  function renderQuiz() {
+    var answered = qa.filter(function(a) { return a !== null; }).length;
+    var yes = qa.filter(function(a) { return a === true; }).length;
+    document.getElementById('quizScoreFill').style.width = (yes / 4 * 100) + '%';
+    document.getElementById('quizScoreNum').textContent = answered ? yes + ' / 4' : '— / 4';
+    ['verdictGate', 'verdictPrompt', 'verdictSkill'].forEach(function(id) { document.getElementById(id).classList.remove('visible'); });
+    document.getElementById('quizResetBtn').classList.toggle('visible', answered > 0);
+    if (qa[3] === false) { document.getElementById('verdictGate').classList.add('visible'); return; }
+    if (answered < 4) return;
+    document.getElementById(yes === 4 ? 'verdictSkill' : 'verdictPrompt').classList.add('visible');
+  }
+  function resetQuiz() {
+    qa = [null, null, null, null];
+    document.querySelectorAll('.quiz-item').forEach(function(r) { r.className = 'quiz-item'; r.querySelectorAll('.quiz-btn').forEach(function(b) { b.className = 'quiz-btn'; }); });
+    renderQuiz();
+  }
+</script>
+
+</body>
+</html>
