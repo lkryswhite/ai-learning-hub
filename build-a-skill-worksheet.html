@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Build a Skill Worksheet — Blueprint</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* Standalone version of the "Build a Skill Worksheet" Claude artifact.
+   Cream ground, navy ink, coral accent, mint/lilac/yellow/peach step bands (Skills series deck palette). */
+:root{color-scheme:light dark;--bg:light-dark(#F6EFE1,#121a33);--ink:light-dark(#1A2547,#EDE6D6);--soft:light-dark(#5A6380,#A9B0C7);--card:light-dark(#FFFDF8,#1b2544);--line:light-dark(#CFC6B3,#34406a);--navy:#1A2547;--cream:#F6EFE1;--coral:#FF7A59;--red:light-dark(#C23A16,#FF9C80);--mint:light-dark(#BEE5D3,#1f4a3b);--lilac:light-dark(#CDC1EE,#3b3366);--yellow:light-dark(#F7E7A3,#4d4320);--peach:light-dark(#FBCFB4,#5a3826)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+img{max-width:100%}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Space Grotesk",system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(24px,3.5vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+header.band{background:var(--navy);color:var(--cream);padding-top:calc(env(safe-area-inset-top,0px) + 2.5rem)}
+.back-link{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.5);text-decoration:none;margin-bottom:18px}
+.back-link:hover{color:rgba(255,255,255,.9)}
+h1{font-size:clamp(34px,5vw,50px);line-height:1.05;letter-spacing:-.02em;margin:0 0 10px}
+header p{margin:0;max-width:62ch;color:#d9d2c3}
+.save{margin-top:14px;font-size:14px;color:#d9d2c3;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.step{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;padding:14px 18px;margin:0 0 18px}
+.step h2{font-size:24px;line-height:1.1;letter-spacing:-.01em;margin:0}
+.step span{font-size:14px;color:var(--ink);opacity:.8}
+.mint{background:var(--mint)}.lilac{background:var(--lilac)}.yellow{background:var(--yellow)}.peach{background:var(--peach)}
+.grid2{display:grid;gap:14px 18px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:640px){.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+label{display:block;font-weight:700;font-size:15px;margin-bottom:4px}
+.hint{display:block;font-weight:400;font-size:14px;color:var(--soft);margin-top:1px}
+.slot{font-family:"JetBrains Mono",monospace;color:var(--red);font-size:14px;margin-right:6px}
+textarea,input{width:100%;font:16px/1.45 "Space Grotesk",system-ui,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:9px 11px;resize:vertical}
+textarea:focus,input:focus{outline:2px solid var(--coral);outline-offset:1px;border-color:transparent}
+.f{margin-bottom:14px}
+.build{display:grid;gap:24px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.build{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}.sticky{position:sticky;top:16px}}
+.lead{margin:0 0 14px;max-width:66ch}
+.prompt{background:var(--navy);color:var(--cream);border-radius:8px;padding:18px 18px 16px}
+.prompt .top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.prompt h3{margin:0;font-size:17px;color:var(--coral)}
+.prompt pre{margin:0;font:14px/1.6 "JetBrains Mono",monospace;white-space:pre-wrap;overflow-wrap:anywhere;max-height:min(68vh,640px);overflow:auto}
+.prompt .ph{color:#8f97b3}
+.prompt .tip{font-size:14px;color:#c9c2b3;margin:12px 0 0}
+button{font:700 15px "Space Grotesk",system-ui,sans-serif;border-radius:6px;padding:10px 16px;min-height:44px;cursor:pointer;border:1px solid transparent}
+.copy{background:var(--coral);color:var(--navy)}
+.copy:hover{filter:brightness(1.06)}
+.ghost{background:transparent;color:inherit;border-color:currentColor;padding:8px 12px;min-height:40px;font-size:14px}
+.ghost:hover{background:color-mix(in srgb,currentColor 12%,transparent)}
+button:focus-visible{outline:2px solid var(--coral);outline-offset:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:0 0 16px}
+.note{font-size:14px;color:var(--soft)}
+dl{display:grid;grid-template-columns:minmax(0,1fr);gap:0;margin:0}
+@media(min-width:700px){dl{grid-template-columns:minmax(0,11rem) minmax(0,1fr)}}
+dt,dd{margin:0;padding:10px 12px;border-top:1px solid var(--line)}
+dt{font-weight:700}
+@media(max-width:699px){dd{border-top:0;padding-top:0}}
+footer{font-size:14px;color:var(--soft)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="wrap">
+    <a href="index.html" class="back-link">← Workshop Hub</a>
+    <h1>Build a skill</h1>
+    <p>Your worksheet for the Skills series. Fill it in as you watch. Your notes in Step 2 turn into the starter prompt as you type, ready to copy. Fictional or cleared material only: no confidential or student information.</p>
+    <div class="save"><span id="saved">Saved in this browser only.</span><button class="copy" id="pdf" type="button" hidden>Export to PDF</button><button class="ghost" id="clear" type="button">Clear everything</button><span id="pdfnote" role="status"></span></div>
+  </div>
+</header>
+
+<main>
+<section class="band"><div class="wrap">
+  <div class="step mint"><h2>Step 1 · Your brief</h2><span>Part 1, slide 8</span></div>
+  <div class="grid2">
+    <div class="f" style="grid-column:1/-1"><label for="b_task">The recurring task<span class="hint">What it is and how often you do it.</span></label><textarea id="b_task" rows="2"></textarea></div>
+    <div class="f"><label for="b_in">What you start with</label><textarea id="b_in" rows="2"></textarea></div>
+    <div class="f"><label for="b_out">What the finished output looks like</label><textarea id="b_out" rows="2"></textarea></div>
+    <div class="f" style="grid-column:1/-1"><label for="b_req">Two or three observable requirements<span class="hint">Things you can check. “List an owner only when the notes state one,” not “make it professional.”</span></label><textarea id="b_req" rows="3"></textarea></div>
+    <div class="f" style="grid-column:1/-1"><label for="b_near">One nearby task your skill should leave alone<span class="hint">Sounds similar, but it’s a different job.</span></label><input id="b_near"></div>
+    <div class="f"><label for="b_how">How you do it today</label><textarea id="b_how" rows="2"></textarea></div>
+    <div class="f"><label for="b_time">Roughly how long it takes</label><input id="b_time"></div>
+    <div class="f"><label for="b_inloc">Where your realistic input is saved</label><input id="b_inloc"></div>
+    <div class="f"><label for="b_exloc">Where your acceptable result is saved</label><input id="b_exloc"></div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="step lilac"><h2>Step 2 · Notes for the starter prompt</h2><span>Part 3, slides 20–24</span></div>
+  <p class="lead"><b>You write rough notes. The AI writes the skill.</b> Most of this comes straight from Step 1. Copy the finished prompt into a fresh chat.</p>
+  <div class="row"><button class="ghost" id="fill" type="button">Start from my brief</button><span class="note" id="fillnote">Copies Step 1 into any empty slot below.</span></div>
+  <div class="build">
+    <div>
+      <div class="f"><label for="s_name"><span class="slot">NAME</span>Skill name<span class="hint">Lowercase with hyphens, like task-architect. Keep it the same in every version.</span></label><input id="s_name"></div>
+      <div class="f"><label for="s_job"><span class="slot">JOB</span>What it does</label><textarea id="s_job" rows="2"></textarea></div>
+      <div class="f"><label for="s_use"><span class="slot">USE FOR</span>When to use it</label><textarea id="s_use" rows="2"></textarea></div>
+      <div class="f"><label for="s_not"><span class="slot">NOT FOR</span>Nearby tasks to leave alone</label><textarea id="s_not" rows="2"></textarea></div>
+      <div class="f"><label for="s_rules"><span class="slot">RULES</span>Your rules<span class="hint">Your requirements, one correction you keep making, and what to do with thin or unclear input (ask one question, or list assumptions).</span></label><textarea id="s_rules" rows="5"></textarea></div>
+      <div class="f"><label for="s_fmt"><span class="slot">FORMAT</span>The structure, plus end-of-output checks</label><textarea id="s_fmt" rows="3"></textarea></div>
+      <div class="f"><label for="s_ex"><span class="slot">EXAMPLE</span>Paste one acceptable result<span class="hint">Or leave it blank and attach the file when you send the prompt.</span></label><textarea id="s_ex" rows="5"></textarea></div>
+    </div>
+    <div class="sticky">
+      <div class="prompt" aria-live="polite">
+        <div class="top"><h3>Your starter prompt</h3><button class="copy" id="copy" type="button">Copy prompt</button></div>
+        <pre id="out"></pre>
+        <p class="tip">Grey brackets are slots you haven’t filled yet. Paste into a fresh chat, and answer any questions the AI asks before it drafts.</p>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="step yellow"><h2>Step 3 · First run (v1)</h2><span>Part 3, slide 26</span></div>
+  <div class="grid2">
+    <div class="f"><label for="r_inst">How you installed it<span class="hint">From the chat, or uploaded the .zip.</span></label><input id="r_inst"></div>
+    <div class="f"><label for="r_ev">Evidence it ran<span class="hint">The app’s indicator, a marker, or none.</span></label><input id="r_ev"></div>
+    <div class="f" style="grid-column:1/-1"><label for="r_in">Input you used</label><textarea id="r_in" rows="2"></textarea></div>
+    <div class="f" style="grid-column:1/-1"><label for="r_out">What came out, compared with your brief</label><textarea id="r_out" rows="3"></textarea></div>
+    <div class="f" style="grid-column:1/-1"><label for="r_prob">Problems to bring into testing<span class="hint">A first run can reveal problems. That’s normal.</span></label><textarea id="r_prob" rows="2"></textarea></div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="step peach"><h2>Glossary</h2></div>
+  <dl id="gl"></dl>
+</div></section>
+
+<footer class="band" style="padding-top:0"><div class="wrap">For your own use. Nothing is turned in. Your notes stay in this browser on this device; they aren’t sent anywhere or shared.</div></footer>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+{
+const KEY='skills-worksheet-v1';
+const fields=[...document.querySelectorAll('main input, main textarea')];
+const $=id=>document.getElementById(id);
+const GL=[['Skill','A folder you hand the AI: instructions and examples for one recurring task. It doesn’t retrain the AI.'],
+['SKILL.md','The main text file in a skill. It holds the name, the description, and the instructions.'],
+['Description','One or two sentences on what the skill is for and not for. The AI reads it first to decide whether to use the skill. The AI drafts it from your notes.'],
+['Examples file','Your acceptable result, kept in the skill so the AI can copy its structure, never its content.'],
+['Install','Adding the skill to Claude or ChatGPT so it’s listed as available. Pasting instructions into a chat is not installing.'],
+['Select','Choosing the skill yourself, instead of waiting for the AI to recognize the task.'],
+['Fresh conversation','A new chat, outside any Project, so earlier messages can’t change the result.'],
+['Nearby task','Something that sounds similar but is a different job. A good skill stays out of the way for it.'],
+['Thin input','An input too vague or incomplete to do the job well. The skill should ask or flag the gap, not guess.'],
+['Observable requirement','Something you can check in the output. “List an owner only when the notes state one,” not “make it professional.”'],
+['Marker version','A copy of the newsletter skill that ends every output with “Skill check: newsletter,” used to check whether it ran.'],
+['Version','v1, v2, and so on. It goes in the .zip file name and the README, never in the skill’s name.'],
+['Baseline','How you do the task today, and how long it takes. What you compare the skill against.'],
+['README','A short usage note that travels with a shared skill: purpose, inputs, example, limits, owner, version, date.']];
+const gl=$('gl');
+GL.forEach(([t,d])=>{const dt=document.createElement('dt');dt.textContent=t;const dd=document.createElement('dd');dd.textContent=d;gl.append(dt,dd)});
+
+const SLOTS=[['JOB','s_job','what it does'],['USE FOR','s_use','when to use it'],['NOT FOR','s_not','nearby tasks to leave alone'],
+['RULES','s_rules','your rules, including thin input'],['FORMAT','s_fmt','the structure, plus end-of-output checks']];
+function parts(){
+  const v=id=>$(id).value.trim();
+  const p=[];
+  const name=v('s_name');
+  p.push(['Build a skill called ',0],[name||'[name]',!name],['. Draft a first version for me to review.\n\n',0]);
+  SLOTS.forEach(([k,id,ph])=>{const t=v(id);p.push([k+': ',0],[t||'['+ph+']',!t],['\n',0])});
+  const ex=v('s_ex');
+  p.push(['EXAMPLE: ',0],[ex?'\n'+ex:'[paste or attach one good result]',!ex],['\nCopy its structure only, not its content.\n\n',0]);
+  p.push(['Write SKILL.md plus one examples file. No other files.\nAsk me if any rule is unclear before you write.',0]);
+  return p;
+}
+function render(){
+  const out=$('out');out.textContent='';
+  parts().forEach(([t,ph])=>{if(ph){const s=document.createElement('span');s.className='ph';s.textContent=t;out.append(s)}else out.append(document.createTextNode(t))});
+}
+function save(){try{const d={};fields.forEach(f=>d[f.id]=f.value);localStorage.setItem(KEY,JSON.stringify(d));$('saved').textContent='Saved in this browser only.'}catch(e){$('saved').textContent='Couldn’t save in this browser. Copy your prompt before you leave.'}}
+function load(d){fields.forEach(f=>{if(d&&typeof d[f.id]==='string')f.value=d[f.id]})}
+let stored=null;try{stored=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
+load(stored);render();
+fields.forEach(f=>f.addEventListener('input',()=>{render();save()}));
+
+$('fill').addEventListener('click',()=>{
+  const map=[['s_job','b_task'],['s_use','b_in'],['s_not','b_near'],['s_rules','b_req'],['s_fmt','b_out']];
+  let n=0;map.forEach(([to,from])=>{const s=$(from).value.trim();if(!$(to).value.trim()&&s){$(to).value=s;n++}});
+  $('fillnote').textContent=n?`Filled ${n} empty slot${n>1?'s':''} from Step 1. Edit them into rough notes for the AI.`:'Nothing to copy: the slots already have notes, or Step 1 is empty.';
+  render();save();
+});
+
+$('copy').addEventListener('click',async()=>{
+  const text=parts().map(p=>p[0]).join('');const b=$('copy');
+  try{await navigator.clipboard.writeText(text);b.textContent='Copied'}
+  catch(e){const r=document.createRange();r.selectNodeContents($('out'));const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected: press Ctrl/Cmd+C'}
+  setTimeout(()=>b.textContent='Copy prompt',2200);
+});
+
+let armed=false;
+$('clear').addEventListener('click',()=>{
+  const b=$('clear');
+  if(!armed){armed=true;b.textContent='Click again to clear';setTimeout(()=>{armed=false;b.textContent='Clear everything'},3000);return}
+  fields.forEach(f=>f.value='');armed=false;b.textContent='Clear everything';render();save();
+});
+
+const LABELS=[['Step 1 · Your brief',[['The recurring task','b_task'],['What you start with','b_in'],['What the finished output looks like','b_out'],['Observable requirements','b_req'],['Nearby task to leave alone','b_near'],['How you do it today','b_how'],['Roughly how long it takes','b_time'],['Where your realistic input is saved','b_inloc'],['Where your acceptable result is saved','b_exloc']]],
+['Step 3 · First run (v1)',[['How you installed it','r_inst'],['Evidence it ran','r_ev'],['Input you used','r_in'],['What came out, compared with your brief','r_out'],['Problems to bring into testing','r_prob']]]];
+const clean=s=>s.replace(/[“”]/g,'"').replace(/[‘’]/g,"'").replace(/[–—]/g,'-').replace(/·/g,'-').replace(/[^\x09\x0A\x0D\x20-\x7E\xA0-\xFF]/g,'');
+function makePdf(){
+  const {jsPDF}=window.jspdf;const d=new jsPDF({unit:'pt',format:'letter'});
+  const W=612,M=54,CWp=W-2*M;let y=0;
+  const navy=[26,37,71],coral=[255,122,89],grey=[90,99,128];
+  const need=h=>{if(y+h>738){d.addPage();y=60}};
+  d.setFillColor(...navy);d.rect(0,0,W,96,'F');
+  d.setTextColor(255,255,255);d.setFont('helvetica','bold');d.setFontSize(24);d.text('Build a skill',M,50);
+  d.setFont('helvetica','normal');d.setFontSize(10);d.text(clean('My worksheet · '+new Date().toLocaleDateString()+($('s_name').value.trim()?' · '+$('s_name').value.trim():'')),M,72);
+  y=126;
+  const heading=t=>{need(40);d.setTextColor(...navy);d.setFont('helvetica','bold');d.setFontSize(15);d.text(clean(t),M,y);y+=8;d.setDrawColor(...coral);d.setLineWidth(1.5);d.line(M,y,M+40,y);y+=18};
+  const pair=(label,val)=>{d.setFont('helvetica','normal');d.setFontSize(10.5);const lines=d.splitTextToSize(clean(val||'(blank)'),CWp);need(16+lines.length*14);d.setFont('helvetica','bold');d.setFontSize(9.5);d.setTextColor(...grey);d.text(clean(label),M,y);y+=14;d.setFont('helvetica','normal');d.setFontSize(10.5);d.setTextColor(val?26:150,val?37:150,val?71:160);lines.forEach(l=>{need(14);d.text(l,M,y);y+=14});y+=8};
+  const sec=([t,rows])=>{heading(t);rows.forEach(([l,id])=>pair(l,$(id).value.trim()))};
+  sec(LABELS[0]);
+  heading('Step 2 · Your starter prompt');
+  d.setFont('courier','normal');d.setFontSize(9.5);
+  const pl=d.splitTextToSize(clean(parts().map(p=>p[0]).join('')),CWp-20);
+  let i=0;while(i<pl.length){need(40);const room=Math.max(1,Math.floor((738-y-16)/12.5));const chunk=pl.slice(i,i+room);const h=chunk.length*12.5+16;d.setFillColor(246,239,225);d.rect(M,y-4,CWp,h,'F');d.setTextColor(...navy);chunk.forEach((l,k)=>d.text(l,M+10,y+10+k*12.5));y+=h+10;i+=chunk.length}
+  y+=8;sec(LABELS[1]);
+  const n=d.getNumberOfPages();for(let p=1;p<=n;p++){d.setPage(p);d.setFont('helvetica','normal');d.setFontSize(8);d.setTextColor(...grey);d.text('Skills in Claude and ChatGPT - worksheet',M,770);d.text(String(p),W-M,770,{align:'right'})}
+  return d;
+}
+if(window.jspdf){
+  const b=$('pdf'),note=$('pdfnote');b.hidden=false;
+  b.addEventListener('click',()=>{
+    note.textContent='';
+    const name=($('s_name').value.trim().replace(/[^a-z0-9-]+/gi,'-').replace(/^-+|-+$/g,'')||'my-skill')+'-worksheet.pdf';
+    try{makePdf().save(name);note.textContent='PDF saved.'}
+    catch(e){note.textContent='Export didn’t work here. Use Copy prompt instead.'}
+  });
+}
+}
+</script>
+
+</body>
+</html>
